@@ -1,34 +1,47 @@
-Telecom Customer Churn Prediction
+# 📉 Telecom Customer Churn Prediction
 
-Overview
+An end-to-end machine learning pipeline that predicts customer churn for a telecom company — covering exploratory data analysis, feature engineering, model training, evaluation, and deployment as a web application. The goal is to flag customers at high risk of leaving so the business can act with proactive retention strategies before revenue is lost.
 
-This project builds an end-to-end machine learning pipeline to predict customer churn in a telecom company.
-It includes exploratory data analysis, feature engineering, model training, evaluation, and deployment as a web application.
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Model-Random%20Forest-2E8B57" alt="Model">
+  <img src="https://img.shields.io/badge/Accuracy-~79--82%25-brightgreen" alt="Accuracy">
+  <img src="https://img.shields.io/badge/Flask-Deployed-000000?logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/status-active-success" alt="Status">
+</p>
 
-The goal is to identify customers at high risk of leaving so that the business can take proactive retention measures.
+---
 
-Problem Statement
+## 📖 Overview
 
-Customer churn leads to significant revenue loss.
-By predicting which customers are likely to churn, telecom companies can:
+This project builds a complete machine learning pipeline to predict customer churn in a telecom company. It includes exploratory data analysis, feature engineering, model training and evaluation, and deployment as a working web application — taking the project from raw data all the way to a usable prediction tool.
 
-1. Improve retention strategies
-2. Reduce customer acquisition costs
-3. Increase lifetime value
+---
 
-Dataset
+## ❓ Problem Statement
 
-Telco Customer Churn Dataset
+Customer churn leads to significant revenue loss for subscription-based businesses. By predicting which customers are likely to churn, telecom companies can:
 
-Contains customer information such as:
+- Improve retention strategies
+- Reduce customer acquisition costs
+- Increase customer lifetime value
 
-1. Demographics
-2. Account details
-3. Services subscribed
-4. Monthly and total charges
-5. Churn status
+---
 
-Machine Learning Approach
+## 🗂️ Dataset
+
+**Telco Customer Churn Dataset**
+
+Contains customer information including:
+- Demographics
+- Account details
+- Services subscribed
+- Monthly and total charges
+- Churn status
+
+---
+
+## 🧠 Machine Learning Approach
 
 1. Data cleaning and preprocessing
 2. Exploratory data analysis (EDA)
@@ -37,63 +50,66 @@ Machine Learning Approach
 5. Model training using Random Forest
 6. Performance evaluation
 7. Model deployment
-8. Model Performance
 
-Algorithm: Random Forest Classifier
+---
 
-Accuracy: ~79–82% (varies slightly per run)
+## 📊 Model Performance
 
-Evaluation metrics:
+| Metric              | Value                          |
+|----------------------|---------------------------------|
+| Algorithm            | Random Forest Classifier       |
+| Accuracy             | ~79–82% (varies slightly per run) |
+| Evaluation Metrics   | Accuracy, Precision, Recall, F1-score, Confusion Matrix |
 
-1. Accuracy
-2. Precision
-3. Recall
-4. F1-score
-4. Confusion matrix
+---
 
-Key Business Insights
+## 💡 Key Business Insights
 
-1. Month-to-month contract customers have the highest churn.
-2. Higher monthly charges correlate with increased churn risk.
-3. Customers with shorter tenure are more likely to churn.
-4. Long-term contracts significantly reduce churn.
-5. Customers without add-on services churn more often.
+- Month-to-month contract customers have the highest churn rate
+- Higher monthly charges correlate with increased churn risk
+- Customers with shorter tenure are more likely to churn
+- Long-term contracts significantly reduce churn
+- Customers without add-on services churn more often
 
-Exploratory Data Analysis
+---
 
-Saved plots are available in:
+## 📈 Exploratory Data Analysis
 
-outputs/plots/
+Saved plots are available in [`outputs/plots/`](outputs/plots/), including:
 
-Includes:
+- Churn distribution
+- Monthly charges vs. churn
+- Tenure vs. churn
+- Contract type vs. churn
+- Feature importance
 
-1. Churn distribution
-2. Monthly charges vs churn
-3. Tenure vs churn
-4. Contract type vs churn
-5. Feature importance
+---
 
-Technologies Used
+## 🛠️ Technologies Used
 
-1. Python
-2. Pandas
-3. NumPy
-4. Scikit-learn
-5. Matplotlib
-6. Seaborn
-7. Flask
-8. Gunicorn
+| Category         | Tools                                   |
+|--------------------|-------------------------------------------|
+| Language          | Python                                    |
+| Data Handling     | Pandas, NumPy                             |
+| Machine Learning  | Scikit-learn                              |
+| Visualization     | Matplotlib, Seaborn                       |
+| Deployment        | Flask, Gunicorn                           |
 
-Future Improvements
+---
 
-1. Hyperparameter tuning
-2. Model comparison (XGBoost, Logistic Regression)
-3. Customer segmentation
-4. Real-time data integration
-5. Dashboard with business KPIs
+## 🗺️ Future Improvements
 
-Author
+- [ ] Hyperparameter tuning
+- [ ] Model comparison (XGBoost, Logistic Regression)
+- [ ] Customer segmentation
+- [ ] Real-time data integration
+- [ ] Dashboard with business KPIs
 
-Nihal
-B.Tech IT Student
-Aspiring Data Science Intern
+---
+
+## 👤 Author
+
+**Nihal**
+B.Tech IT Student · Aspiring Data Science Intern
+
+---
