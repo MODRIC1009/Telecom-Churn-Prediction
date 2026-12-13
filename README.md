@@ -5,8 +5,8 @@ An end-to-end machine learning pipeline that predicts customer churn for a telec
 <p align="left">
   <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Model-Random%20Forest-2E8B57" alt="Model">
-  <img src="https://img.shields.io/badge/Accuracy-~79--82%25-brightgreen" alt="Accuracy">
-  <img src="https://img.shields.io/badge/Flask-Deployed-000000?logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/Accuracy-79%25-brightgreen" alt="Accuracy">
+  <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
   <img src="https://img.shields.io/badge/status-active-success" alt="Status">
 </p>
 
@@ -58,7 +58,8 @@ Contains customer information including:
 | Metric              | Value                          |
 |----------------------|---------------------------------|
 | Algorithm            | Random Forest Classifier       |
-| Accuracy             | ~79–82% (varies slightly per run) |
+| Accuracy             | 79% |
+| Recall (churners)    | 46% |
 | Evaluation Metrics   | Accuracy, Precision, Recall, F1-score, Confusion Matrix |
 
 ---
@@ -92,8 +93,8 @@ Saved plots are available in [`outputs/plots/`](outputs/plots/), including:
 | Language          | Python                                    |
 | Data Handling     | Pandas, NumPy                             |
 | Machine Learning  | Scikit-learn                              |
+| Deployment        | Streamlit                                 |
 | Visualization     | Matplotlib, Seaborn                       |
-| Deployment        | Flask, Gunicorn                           |
 
 ---
 
