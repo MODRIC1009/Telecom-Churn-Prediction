@@ -82,6 +82,20 @@ function prices(url, s) {
       data.push([59, -1, 30, +m[1]]);
   } else if (url.includes("ooredoo.com.kw/portal/ar/")) {
     for (const m of s.matchAll(
+      /ANA Basic 100GB انترنت 5G دقائق اوريدو غير محدودة 100 دقيقة محلية صالحة لمدة 30 يوم (\d+(?:\.\d+)?) د\.ك \/ 30 يوم/g,
+    ))
+      data.push([100, 100, 30, +m[1], "ANA Basic"]);
+    for (const m of s.matchAll(
+      /ANA (All In One|Cyber Offer) (\d+)GB انترنت 5G (\d+) دقيقة محلية دقائق Ooredoo غير محدودة 2 د\.ك مكالمات دولية (\d+(?:\.\d+)?) د\.ك \/ 30 يوم/g,
+    ))
+      data.push([
+        +m[2],
+        +m[3],
+        30,
+        +m[4],
+        m[1] === "All In One" ? "ANA All in One" : "ANA Cyber Offer",
+      ]);
+    for (const m of s.matchAll(
       /ANA (?:Boost|Elite) (\d+)(GB|TB) انترنت 5G دقائق اوريدو غير محدودة (\d+) دقيقة محلية صالحة لمدة 30 يوم (\d+(?:\.\d+)?) د\.ك \/ 30 يوم/g,
     ))
       data.push([+m[1] * (m[2] === "TB" ? 1000 : 1), +m[3], 30, +m[4]]);
@@ -89,22 +103,86 @@ function prices(url, s) {
       /ANA Full Force 5G 1TB انترنت دقائق محلية غير محدودة .{0,95}? (\d+(?:\.\d+)?) د\.ك \/ 30 يوم/g,
     ))
       data.push([1000, -1, 30, +m[1]]);
+  } else if (url.includes("lebara.sa/en/bundle_category/")) {
+    for (const m of s.matchAll(
+      /SAR (\d+(?:\.\d+)?) \(incl\. VAT\) [^\s]+ Local Calls (\d+) Mins Data (\d+(?:\.\d+)?) (MB|GB) (?:(?!SAR |Valid for ).){0,200}Valid for (\d+) Days/g,
+    ))
+      data.push([+m[3] / (m[4] === "MB" ? 1000 : 1), +m[2], +m[5], +m[1]]);
+  } else if (url.includes("lebara.sa/en/support/")) {
+    const table =
+      s
+        .split("Retail Price (SAR) Price ex. VAT (SAR) ")[1]
+        ?.split(" RELATED")[0] || "";
+    for (const m of table.matchAll(/(\d+) (\d+) (\d+(?:\.\d+)?) \d+\.\d{2}/g))
+      data.push([+m[1], 0, +m[2], +m[3]]);
+  } else if (url.includes("virginmobile.sa/ar/friendi")) {
+    for (const m of s.matchAll(
+      /فليكسي \d+ \d+\.\d+ (\d+\.\d+) (\d+) يوم (\d+) (\d+) /g,
+    ))
+      data.push([+m[4], +m[3], +m[2], +m[1]]);
+  } else if (url.includes("batelco.com/monthly-local-package")) {
+    for (const m of s.matchAll(
+      /MONTHLY BD(\d+(?:\.\d+)?) Data (\d+)GB .{0,75}?Free local minutes (\d+) minutes .{0,95}?Validity (\d+) days/g,
+    ))
+      data.push([+m[2], +m[3], +m[4], +m[1]]);
+  } else if (url.includes("yaqoot.sa/en")) {
+    for (const m of s.matchAll(
+      /Voice Package (\d+) Calls(?: & SMS)? (\d+) GB Internet 4 Weeks Validity .{0,48}? (\d+\.\d+) VAT included/g,
+    ))
+      data.push([+m[2], +m[1], 28, +m[3]]);
+  } else if (url.includes("omantel.om/")) {
+    for (const m of s.matchAll(
+      /Hayyak \d+ Monthly Omani rial (\d+\.\d+) 4 Weeks Data allowance ([\d.]+) GB(?: \+ [\d.]+ GB)? Flexi Minutes\* \/ Wi-Fi Calling (\d+) Flexi Min/g,
+    ))
+      data.push([+m[2], +m[3], 28, +m[1]]);
+    for (const m of s.matchAll(
+      /Baqati \d+ Omani rial (\d+\.\d+) 12 months contract Local & GCC Data (\d+) GB Local minutes & Wi-Fi Calling (Unlimited|\d+ Min)/g,
+    ))
+      data.push([+m[2], m[3] === "Unlimited" ? -1 : parseInt(m[3]), 0, +m[1]]);
   }
+  return matching(url, data);
+}
+function matching(url, data) {
   const out = [];
-  for (const p of plans.filter((p) => p.url === url)) {
+  for (const p of plans.filter((p) => p.url.split("#")[0] === url)) {
     const hits = data.filter(
-      ([gb, m, d]) => gb === p.gb && m === p.minutes && d === p.days,
+      ([gb, m, d, , key]) =>
+        gb === p.gb &&
+        m === p.minutes &&
+        d === p.days &&
+        (!key || key === p.name),
     );
     if (
       hits.length === 1 &&
       hits[0][3] >= p.price * 0.5 &&
       hits[0][3] <= p.price * 1.5
     )
-      out.push([p.c, p.brand, p.gb, p.minutes, p.days, hits[0][3]]);
+      out.push([
+        p.c,
+        p.brand,
+        p.gb,
+        p.minutes,
+        p.days,
+        hits[0][3],
+        ...hits[0].slice(4),
+      ]);
   }
   return out;
 }
-async function inspect(url) {
+function fromPdf(url, buf, digest, baseline) {
+  if (baseline[url] !== digest) return [];
+  const proc = require("node:child_process").spawnSync(
+    process.env.GULF_PYTHON || "python",
+    ["-m", "backend.pdf_quotes", new URL(url).hostname],
+    { input: buf, timeout: 18000, maxBuffer: 65536, windowsHide: true },
+  );
+  if (proc.status !== 0) {
+    console.warn("PDF extraction skipped", new URL(url).hostname);
+    return [];
+  }
+  return matching(url, JSON.parse(proc.stdout.toString()));
+}
+async function inspect(url, baseline) {
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(18000),
@@ -145,38 +223,101 @@ async function inspect(url) {
       url,
       status: pdf ? "pdf" : "html",
       digest,
-      quotes: prices(url, s),
+      quotes: pdf ? fromPdf(url, buf, digest, baseline) : prices(url, s),
     };
   } catch {
     return { url, status: "unavailable" };
   }
 }
+
+// Render only approved public plan pages which require JavaScript.
+async function renderSources(results) {
+  const hosts = new Set([
+    "lebara.sa",
+    "virginmobile.sa",
+    "www.batelco.com",
+    "yaqoot.sa",
+    "bidbid.omantel.om",
+    "www.omantel.om",
+  ]);
+  const pages = results.filter(
+    (r) =>
+      hosts.has(new URL(r.url).hostname) &&
+      ["manual", "html"].includes(r.status) &&
+      !r.quotes?.length &&
+      plans.some((p) => p.url === r.url),
+  );
+  if (!pages.length || process.env.GULF_RENDER !== "1") return;
+  const browser = await require("@playwright/test").chromium.launch({
+    executablePath: process.env.GULF_CHROMIUM,
+  });
+  try {
+    for (const row of pages) {
+      const page = await browser.newPage({ acceptDownloads: false });
+      try {
+        const resp = await page.goto(row.url, {
+          waitUntil: "domcontentloaded",
+          timeout: 25000,
+        });
+        if (
+          !resp?.ok() ||
+          (new URL(page.url()).origin !== new URL(row.url).origin &&
+            !(new URL(row.url).hostname === "www.batelco.com" &&
+              new URL(page.url()).origin === "https://batelco.com"))
+        )
+          continue;
+        for (let i = 0; i < 10; i++) {
+          const body = await page.locator("body").innerText({ timeout: 3000 });
+          if (body.length > 300000) break;
+          const found = prices(row.url, body.replace(/\s+/g, " "));
+          if (found.length) {
+            row.quotes = found;
+            row.status = "rendered";
+            break;
+          }
+          await page.waitForTimeout(700);
+        }
+      } catch {
+        console.warn("Render skipped", new URL(row.url).hostname);
+      } finally {
+        await page.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+}
+
 async function run() {
   const queue = unique.slice(),
     results = [];
   async function worker() {
     while (queue.length) {
-      results.push(await inspect(queue.shift()));
+      results.push(await inspect(queue.shift(), baseline));
     }
   }
-  await Promise.all(Array.from({ length: 4 }, worker));
-  results.sort((a, b) => a.url.localeCompare(b.url));
+
   const baseline = fs.existsSync("data/tariff-baseline.json")
     ? JSON.parse(fs.readFileSync("data/tariff-baseline.json"))
     : {};
+  await Promise.all(Array.from({ length: 4 }, worker));
+  await renderSources(results);
+  results.sort((a, b) => a.url.localeCompare(b.url));
   const hashes = {},
     quotes = results.flatMap((r) => r.quotes || []);
   const sources = results.map(({ url, status, digest }) => {
     if (digest) hashes[url] = digest;
     return [
       url,
-      digest
-        ? baseline[url] === digest
-          ? "matched"
-          : baseline[url]
-            ? "changed"
-            : "new"
-        : status,
+      status === "rendered"
+        ? "rendered"
+        : digest
+          ? baseline[url] === digest
+            ? "matched"
+            : baseline[url]
+              ? "changed"
+              : "new"
+          : status,
     ];
   });
   fs.writeFileSync(

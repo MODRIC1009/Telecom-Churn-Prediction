@@ -52,3 +52,24 @@ test("FRiENDi pairs rates only with a matching activation code", () => {
   assert.deepEqual(prices(url, example), [["OMN", "FRiENDi", 7, 150, 28, 5]]);
   assert.deepEqual(prices(url, example.replace("Dial *303", "Dial *304")), []);
 });
+
+test("browser extraction separates VAT, roaming, bonus and local data", () => {
+  const yalla = plans.find(
+    (p) => p.brand === "Lebara" && p.minutes === 1000,
+  ).url;
+  assert.deepEqual(
+    prices(
+      yalla,
+      "SAR 172.50 (incl. VAT) ₠150 Local Calls 1000 Mins Data 70 GB Social Media Unlimited GB Data Roaming in GCC 1 GB Valid for 30 Days",
+    ),
+    [["SAU", "Lebara", 70, 1000, 30, 172.5]],
+  );
+  const hayyak = plans.find((p) => p.brand === "Omantel" && p.gb === 18).url;
+  assert.deepEqual(
+    prices(
+      hayyak,
+      "Hayyak 13 Monthly Omani rial 13.000 4 Weeks Data allowance 18 GB + 6 GB Flexi Minutes* / Wi-Fi Calling 350 Flexi Min",
+    ),
+    [["OMN", "Omantel", 18, 350, 28, 13]],
+  );
+});

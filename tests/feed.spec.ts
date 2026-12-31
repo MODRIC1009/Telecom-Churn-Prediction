@@ -69,9 +69,43 @@ test("daily report updates and restores the catalogue", async ({ page }) => {
       .filter({ hasText: "Web " })
       .getByText("3.5", { exact: true }),
   ).toBeVisible();
+  const only = page.getByRole("checkbox", { name: "Extracted offers only" });
+  await only.check();
+  await expect(page.locator("tbody tr")).toHaveCount(1);
+  await only.uncheck();
   await page.getByLabel("Market", { exact: true }).selectOption("QAT");
-  await expect(page.getByText("Snapshot · PDF unchanged").first()).toBeVisible();
+  await expect(
+    page.getByText("Snapshot · PDF unchanged").first(),
+  ).toBeVisible();
   await page.getByLabel("Market", { exact: true }).selectOption("OMN");
   await page.getByRole("button", { name: "Restore snapshot" }).click();
   await expect(page.locator("tr").filter({ hasText: "Web " })).toHaveCount(0);
+});
+
+test("reviewed PDF rows are bound to their source document and marked separately", () => {
+  const quote = ["QAT", "Ooredoo", 30, 1000, 180, 250];
+  const feed = applyReport({ ...report, quotes: [quote] });
+  const match = feed.offers.find((p) => p.name === "Hala Super 250")!;
+  expect(match.annual).toBe(750);
+  expect(match.detail).toContain(" · PDF ");
+  expect(plans.find((p) => p.name === "Hala Super 40")?.days).toBe(28);
+  expect(plans.find((p) => p.name === "Hala Super 15")?.days).toBe(7);
+  expect(() =>
+    applyReport({
+      ...report,
+      quotes: [quote],
+      sources: urls.map((u) => [u, "changed"]),
+    }),
+  ).toThrow();
+});
+
+test("same allowances require an explicit Kuwaiti plan name", () => {
+  const q = ["KWT", "Ooredoo", 100, 100, 30, 5.25];
+  expect(() => applyReport({ ...report, quotes: [q] })).toThrow();
+  const updated = applyReport({
+    ...report,
+    quotes: [[...q, "ANA Basic"]],
+  }).offers;
+  expect(updated.find((p) => p.name === "ANA Basic")?.price).toBe(5.25);
+  expect(updated.find((p) => p.name === "ANA All in One")?.price).toBe(6);
 });

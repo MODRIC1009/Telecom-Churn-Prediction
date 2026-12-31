@@ -350,9 +350,20 @@ export function Finder({ code, pick }: Props) {
   const [checking, lock] = useState(false);
   const [failed, fail] = useState(false);
   const published = feed?.offers ?? plans;
-  const catalogue = [...quotes, ...published];
+  const [onlyExtracted, limit] = useState(false);
+  const catalogue =
+    feed && onlyExtracted
+      ? published.filter((_, i) => feed.extracted.has(i))
+      : [...quotes, ...published];
+  const breakdown = codes.map((c) => ({
+    c,
+    all: plans.filter((p) => p.c === c).length,
+    parsed: plans.filter((p, i) => p.c === c && feed?.extracted.has(i)).length,
+  }));
   async function refresh() {
     lock(true);
+    limit(false);
+    F("");
     fail(false);
     try {
       const response = await fetch(
@@ -444,7 +455,8 @@ export function Finder({ code, pick }: Props) {
                   <small>{t(p.detail, localTerms(p.detail))}</small>
                   {feed &&
                     published.includes(p) &&
-                    !p.detail.includes(" · Web ") && (
+                    !p.detail.includes(" · Web ") &&
+                    !p.detail.includes(" · PDF ") && (
                       <small style={{ display: "block" }}>
                         {feed.sources.some(
                           ([u, v]) =>
@@ -618,6 +630,26 @@ export function Finder({ code, pick }: Props) {
           </p>
         )}
         {feed && (
+          <div className="toolbar">
+            <label>
+              <input
+                type="checkbox"
+                checked={onlyExtracted}
+                onChange={(e) => {
+                  limit(e.target.checked);
+                  F("");
+                }}
+              />
+              {t("Extracted offers only", "العروض المستخرجة فقط")}
+            </label>
+            {breakdown.map((r) => (
+              <small key={r.c}>
+                {r.c} {r.parsed}/{r.all}
+              </small>
+            ))}
+          </div>
+        )}
+        {feed && (
           <details>
             <summary>
               {feed.count} {t("prices parsed", "أسعار مستخرجة")} ·{" "}
@@ -625,8 +657,8 @@ export function Finder({ code, pick }: Props) {
             </summary>
             <p>
               {t(
-                "A matching page signature does not confirm the price. Changed or unreadable pages need review. Web marks automatically extracted prices.",
-                "تطابق بصمة الصفحة لا يثبت السعر. تتطلب الصفحات المتغيرة أو غير المقروءة مراجعة. تشير Web إلى الأسعار المستخرجة آلياً.",
+                "A matching page signature does not confirm the price. Changed or unreadable pages need review. Web and PDF mark extracted prices by source. The date is the check date.",
+                "تطابق بصمة الصفحة لا يثبت السعر. تتطلب الصفحات المتغيرة أو غير المقروءة مراجعة. تشير Web وPDF إلى مصدر السعر المستخرج وتاريخ الفحص.",
               )}
             </p>
             {feed.sources.map(([url, status], i) => (
@@ -676,6 +708,7 @@ export function Finder({ code, pick }: Props) {
                   new Date().toISOString().slice(0, 10),
               };
               update([quote, ...quotes]);
+              limit(false);
               B(0);
               G(0);
               M(0);

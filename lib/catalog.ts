@@ -102,11 +102,11 @@ export const tariffs: Record<Code, [string, string, string, number[][]]> = {
     "https://www.ooredoo.qa/web/wp-content/uploads/2026/05/C11-01-Prepaid-Mobile-Services-191.pdf#page=11",
     "Base allowances · 28 days",
     [
+      [40, 4, 150],
       [50, 5, 200],
       [65, 8, 240],
       [75, 10, 300],
       [125, 19, 500],
-      [250, 30, 1000],
     ],
   ],
   SAU: [

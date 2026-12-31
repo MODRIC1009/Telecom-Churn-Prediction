@@ -112,6 +112,7 @@ add(
   [
     [5, 100, 100, "ANA Basic"],
     [6, 300, 300, "ANA Boost"],
+    [6, 200, 60, "ANA Cyber Offer"],
     [6, 100, 100, "ANA All in One"],
     [10, 1000, 1000, "ANA Elite"],
     [19, 1000, -1, "ANA Full Force"],
@@ -275,8 +276,8 @@ add("OMN", "Omantel", "Hayyak", tariffs.OMN[1], 84, "Flexi", [[15, 25, 300]]);
 add("QAT", "Ooredoo", "Hala Super", tariffs.QAT[1], 7, "Local minutes", [
   [15, 1.5, 60],
 ]);
-add("QAT", "Ooredoo", "Hala Super", tariffs.QAT[1], 10, "Local minutes", [
-  [40, 4, 150],
+add("QAT", "Ooredoo", "Hala Super", tariffs.QAT[1], 180, "Local minutes", [
+  [250, 30, 1000],
 ]);
 
 add(
@@ -293,7 +294,7 @@ add(
 );
 const baqati =
   "https://bidbid.omantel.om/en/personal/mobile-postpaid/plan-new-baqati";
-add("OMN", "Omantel", "Baqati", baqati, 0, "Postpaid · no contract", [
+add("OMN", "Omantel", "Baqati", baqati, 0, "Postpaid · verify contract term", [
   [11, 20, 1000],
 ]);
 add("OMN", "Omantel", "Baqati", baqati, 0, "Postpaid · 12 months", [
@@ -448,11 +449,13 @@ add(
   "Voice",
   "https://yaqoot.sa/en",
   28,
-  "VAT included · shared call/SMS units on 1X and 2X",
+  "VAT included · shared call/SMS units except Mini X",
   [
     [67, 7, 400, "Mini X"],
     [90, 30, 300, "1X"],
     [125, 50, 500, "2X"],
+    [175, 75, 750, "Voice 75 GB"],
+    [220.57, 100, 1000, "Voice 100 GB"],
   ],
 );
 add(
@@ -534,3 +537,47 @@ for (const [days, rows] of [
     "VAT included · data add-on" + (days === 84 ? " · USSD only" : ""),
     rows,
   );
+
+const vodaCombo =
+  "https://www.vodafone.qa/en/about-us/media/document/1551519576682/260108-tariff-notification-prepaid-v1.pdf#page=5";
+for (const [price, gb, min, days] of [
+  [10, 0.1, 100, 3],
+  [15, 1, 60, 10],
+  [40, 4, 150, 28],
+])
+  add(
+    "QAT",
+    "Vodafone",
+    "Combo+",
+    vodaCombo,
+    days,
+    "Base allowances · local minutes",
+    [[price, gb, min]],
+  );
+for (const [price, gb, days, speed] of [
+  [125, 100, 7, "1 Mbps"],
+  [250, 150, 30, "512 Kbps"],
+] as const)
+  add(
+    "QAT",
+    "Ooredoo",
+    "Hala Unlimited",
+    tariffs.QAT[1].replace("page=11", "page=16"),
+    days,
+    "Full speed GB · then up to " + speed,
+    [[price, gb, 0]],
+  );
+
+add(
+  "OMN",
+  "Omantel",
+  "Hayyak",
+  tariffs.OMN[1],
+  28,
+  "Flexi · excludes bonus data",
+  [
+    [11, 12, 250],
+    [8, 8, 150],
+    [5, 3.5, 50],
+  ],
+);

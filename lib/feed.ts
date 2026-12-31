@@ -24,20 +24,21 @@ export function applyReport(raw: unknown, now = Date.now()) {
     r.sources.some(
       ([url, status]) =>
         !expected.has(url) ||
-        !/^(matched|new|changed|unavailable|redirect|oversize|manual|HTTP [0-9]{3})$/.test(
+        !/^(matched|rendered|new|changed|unavailable|redirect|oversize|manual|HTTP [0-9]{3})$/.test(
           status,
         ),
     )
   )
     throw Error("Invalid source report");
   const updated = new Map<number, number>();
-  for (const [market, name, gb, mins, days, price] of r.quotes) {
+  for (const [market, name, gb, mins, days, price, label] of r.quotes) {
     const ids = plans.flatMap((p, i) =>
       p.c === market &&
       p.brand === name &&
       p.gb === gb &&
       p.minutes === mins &&
-      p.days === days
+      p.days === days &&
+      (label === undefined || p.name === label)
         ? [i]
         : [],
     );
@@ -61,9 +62,21 @@ export function applyReport(raw: unknown, now = Date.now()) {
         "Virgin Mobile|SAU",
         "Salam Mobile|SAU",
         "Ooredoo|KWT",
+        "Ooredoo|QAT",
+        "Omantel|OMN",
+        "Lebara|SAU",
+        "Batelco|BHR",
+        "FRiENDi|SAU",
+        "Yaqoot|SAU",
+        "Vodafone|QAT",
+        "du|ARE",
       ].includes(plan.brand + "|" + plan.c) ||
       !r.sources.some(
-        ([u, s]) => u === plan.url && ["matched", "changed", "new"].includes(s),
+        ([u, s]) =>
+          u === plan.url.split("#")[0] &&
+          (u.endsWith(".pdf")
+            ? s === "matched"
+            : ["matched", "changed", "new", "rendered"].includes(s)),
       )
     )
       throw Error("Invalid price");
@@ -73,6 +86,7 @@ export function applyReport(raw: unknown, now = Date.now()) {
     checked: new Date(time).toISOString(),
     sources: r.sources,
     count: updated.size,
+    extracted: new Set(updated.keys()),
     offers: plans.map((p, i) => {
       const price = updated.get(i);
       return price === undefined
@@ -81,7 +95,9 @@ export function applyReport(raw: unknown, now = Date.now()) {
             ...p,
             price,
             detail:
-              p.detail + " · Web " + new Date(time).toISOString().slice(0, 10),
+              p.detail +
+              (p.url.includes(".pdf#") ? " · PDF " : " · Web ") +
+              new Date(time).toISOString().slice(0, 10),
             annual: price * (p.days ? Math.ceil(365 / p.days) : 12),
           };
     }),
