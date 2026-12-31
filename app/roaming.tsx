@@ -1,43 +1,7 @@
 import { useState } from "react";
 import { markets, Code, codes } from "../lib/catalog";
 import { useT, Country, Field, num } from "./common";
-const passList: {
-  c: Code;
-  name: string;
-  url: string;
-  items: [number, number, number | null][];
-}[] = [
-  {
-    c: "OMN",
-    name: "Omantel · Jawazak",
-    url: "https://www.omantel.om/en/personal/roaming/jawazak-gcc",
-    items: [
-      [72, 2.1, 2],
-      [168, 4.2, 5],
-    ],
-  },
-  {
-    c: "SAU",
-    name: "Mobily · GCC",
-    url: "https://mobily.com.sa/wps/portal/web/personal/services/details/roaming-and-international/roaming-abroad/gcc-roaming-calls-internet-bundles",
-    items: [
-      [12, 79.35, null],
-      [72, 217.35, null],
-      [168, 343.85, null],
-      [240, 458.85, null],
-    ],
-  },
-  {
-    c: "SAU",
-    name: "stc · GCC",
-    url: "https://www.stc.com.sa/en/personal/mobile/roaming/roaming-packages.html",
-    items: [
-      [48, 172.5, null],
-      [96, 287.5, null],
-      [240, 460, null],
-    ],
-  },
-];
+import { passList } from "../lib/passes";
 export function Travel() {
   const [home, H] = useState<Code>("SAU"),
     [to, T] = useState<Code>("ARE"),
@@ -48,7 +12,12 @@ export function Travel() {
   const rows = passList
     .filter((x) => x.c === home)
     .flatMap((p) =>
-      p.items.map(([valid, price, gb]) => ({ ...p, valid, price, gb })),
+      p.items.map(([valid, price, gb]) => ({
+        ...p,
+        valid,
+        price,
+        gb: p.c === "KWT" ? Math.min(7, Math.ceil(hours / 24)) * 2 : gb,
+      })),
     )
     .filter((r) => r.valid >= hours && (r.gb === null || r.gb >= data))
     .sort((a, b) => a.price - b.price);
@@ -118,8 +87,8 @@ export function Travel() {
         <h3>{t("Single passes for this trip", "الباقات الملائمة للرحلة")}</h3>
         <p>
           {t(
-            "Sample covers Saudi and Omani lines roaming in the other GCC markets. Only passes covering the full duration and data requirement are shown. Confirm partner networks, fair use, eligibility and prices. Omantel includes 5% VAT here.",
-            "تشمل العينة خطوط السعودية وعمان في باقي دول الخليج. تظهر الباقات التي تغطي كامل المدة والبيانات. تحقق من الشبكات الشريكة والاستخدام العادل والأهلية. تشمل أسعار عمانتل ضريبة ٥٪.",
+            "All six home markets are sampled. Bahrain shows GCC fair-use thresholds. Kuwait assumes up to 2 GB per started day. Check auto-renewal. Only passes covering the full duration and data requirement are shown. Confirm partner networks, fair use, eligibility and prices. Omantel includes 5% VAT here.",
+            "تشمل العينة الأسواق الستة. للبحرين نعرض حدود الاستخدام العادل وللكويت نفترض ٢ غيغابايت لكل يوم يبدأ. تحقق من التجديد التلقائي. تظهر الباقات التي تغطي كامل المدة والبيانات. تحقق من الشبكات الشريكة والاستخدام العادل والأهلية. تشمل أسعار عمانتل ضريبة ٥٪.",
           )}
         </p>
         {rows.length === 0 && (

@@ -92,7 +92,9 @@ test("local workspaces, market coverage and scenario results", async ({
     );
     if (section === "compare") {
       await page.getByRole("button", { name: /Remove/ }).click();
-      await expect(page.locator("thead th")).toHaveCount(4);
+      await expect(
+        page.locator("table").first().locator("thead th"),
+      ).toHaveCount(4);
     }
     if (section === "plans") {
       await page.locator("tbody button").first().click();

@@ -1,0 +1,74 @@
+import { test, expect } from "@playwright/test";
+import { codes, networks } from "../lib/catalog";
+import { applyReport } from "../lib/feed";
+import { plans } from "../lib/plans";
+import { passList } from "../lib/passes";
+import { evaluateReports, disclosures } from "../lib/reports";
+const urls = Array.from(
+  new Set([...plans, ...passList].map((p) => p.url.split("#")[0])),
+);
+const report = {
+  version: 1,
+  checked: new Date().toISOString(),
+  sources: urls.map((u) => [u, "matched"]),
+  quotes: [["OMN", "Ooredoo", 3, 0, 28, 3.5]],
+};
+test("all directory brands have a sourced example and all home markets have passes", () => {
+  for (const c of codes) {
+    expect(passList.some((p) => p.c === c)).toBe(true);
+    for (const [name] of networks[c])
+      expect(
+        plans.some((p) => p.c === c && p.brand === name) ||
+          passList.some((p) => p.c === c && p.name.startsWith(name + " ·")),
+      ).toBe(true);
+  }
+});
+test("prices must match the exact offer, source and freshness constraints", () => {
+  const feed = applyReport(report);
+  expect(feed.count).toBe(1);
+  expect(feed.offers.find((p) => p.detail.includes("Web "))?.annual).toBe(49);
+  for (const bad of [
+    { sources: [] },
+    { checked: "2020-01-01" },
+    { quotes: [...report.quotes, ...report.quotes] },
+    { quotes: [["OMN", "Ooredoo", 3, 0, 28, 999]] },
+    { sources: urls.map((u) => [u, "manual"]) },
+  ])
+    expect(() => applyReport({ ...report, ...bad })).toThrow();
+});
+test("rolling pooled fit excludes the predicted release", () => {
+  const rows = disclosures.map((x) => x[2]);
+  const expected = evaluateReports();
+  expect(expected.length).toBe(4);
+  for (let i = 4; i < 8; i++)
+    expect(
+      evaluateReports(rows.map((r, j) => (i === j ? [1, 9, 2] : r)))[i - 4]
+        .estimate,
+    ).toEqual(expected[i - 4].estimate);
+  console.log(
+    "MAE",
+    ["ridge", "last", "season"].map(
+      (k) =>
+        expected.reduce((s, r) => s + r[k as "ridge" | "last" | "season"], 0) /
+        4,
+    ),
+  );
+});
+test("daily report updates and restores the catalogue", async ({ page }) => {
+  await page.route(
+    "https://raw.githubusercontent.com/**/tariffs.json",
+    (route) => route.fulfill({ json: report }),
+  );
+  await page.goto("./#plans");
+  await page.getByLabel("Market", { exact: true }).selectOption("OMN");
+  await page.getByRole("button", { name: "Load daily price check" }).click();
+  await expect(page.getByText(/1 prices parsed/)).toBeVisible();
+  await expect(
+    page
+      .locator("tr")
+      .filter({ hasText: "Web " })
+      .getByText("3.5", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Restore snapshot" }).click();
+  await expect(page.locator("tr").filter({ hasText: "Web " })).toHaveCount(0);
+});

@@ -46,3 +46,15 @@ The customer value scenario discounts expected end-of-month contributions at an 
 Budget allocation uses bounded integer knapsack with binary decomposition and integer cents of expected profit per contact. Outcomes assume constant incremental retention within disjoint audiences. A negative or zero incremental gain receives no budget. Exposure to overlapping offers or unknown causal lift invalidates that interpretation.
 
 The feedback tool normalizes Arabic diacritics and selected letter forms, counts dictionary matches and reverses polarity after a nearby negation. A comment may contain several topics. This transparent baseline does not measure representative satisfaction.
+
+## Aggregate disclosure experiment
+
+The Compare view links each row to Ooredoo's commercial KPI slide. The data consist of rounded mobile churn percentages for Qatar, Kuwait and Oman in Q1, H1, nine-month and full-year releases in 2024 and 2025. These are reported snapshots with potentially overlapping measurement windows. Do not subtract the series to construct quarterly rates.
+
+At each 2025 release the model fits one pooled linear regression on all earlier adjacent release pairs, using the previous figure alone. The objective is the sum of squared percentage-point errors plus the squared slope. The unpenalized intercept centers the fit. No target-period information is used. Compare with the immediately previous disclosure and the same reporting period one year earlier. The four rolling origins yield twelve errors per method, weighted equally. This small retrospective comparison cannot establish generalization to other networks, future reports or individual subscribers.
+
+## Public tariff monitor
+
+Run npm run tariffs with Node 24 after npm ci to produce .tmp/tariffs.json and .tmp/tariff-hashes.json. Each distinct catalogue and pass URL is requested once per run before redirects. Static HTML uses a signature over visible price and allowance tokens after removing comments, scripts and styles. PDFs use whole-file SHA-256. Signature matches are change indicators only. A new or changed signature requires manual inspection before replacing the reviewed reference in data/tariff-baseline.json. Ambiguous offers, missing fields, dynamic sites and failed requests do not trigger substitutions. No access controls are bypassed.
+
+The daily public workflow scans with read permission and uses a separate publishing job to replace only tariffs.json on gh-pages. It stores no subscriber inputs. Plan finder explicitly fetches that file from raw.githubusercontent.com. It verifies schema, age (72 hours maximum), source inventory, provider, exact allowances and duration, unique matching and a 50% deviation limit. Parsers cover selected Ooredoo Oman, Virgin Mobile UAE and Kuwait, and Jawwy HTML formats. A parser can fail if providers change markup, tax treatment or eligibility. Check terms directly before purchase. Changes to the static catalogue and deployment remain manual.

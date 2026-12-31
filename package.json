@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "tariffs": "tsc lib/plans.ts lib/passes.ts --outDir .tmp/quotes --target es2022 --module commonjs --skipLibCheck && node --test tests/tariffs.test.cjs && node scripts/tariffs.cjs",
     "check": "tsc --noEmit",
     "test": "playwright test",
     "start": "node scripts/serve.cjs"

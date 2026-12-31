@@ -1,3 +1,5 @@
+import { applyReport } from "../lib/feed";
+import { Disclosures } from "./disclosures";
 import { useState } from "react";
 import { ArrowUpRight, Check, Download } from "lucide-react";
 import {
@@ -303,6 +305,7 @@ export function Compare() {
           )}
         </small>
       </section>
+      <Disclosures />
     </>
   );
 }
@@ -342,7 +345,37 @@ export function Finder({ code, pick }: Props) {
     [cart, C] = useState<Plan[]>([]),
     [sort, S] = useState("price");
   const [quotes, update] = useState<Plan[]>([]);
-  const catalogue = [...quotes, ...plans];
+
+  const [feed, replace] = useState<ReturnType<typeof applyReport>>();
+  const [checking, lock] = useState(false);
+  const [failed, fail] = useState(false);
+  const published = feed?.offers ?? plans;
+  const catalogue = [...quotes, ...published];
+  async function refresh() {
+    lock(true);
+    fail(false);
+    try {
+      const response = await fetch(
+        "https://raw.githubusercontent.com/MODRIC1009/Telecom-Churn-Prediction/gh-pages/tariffs.json",
+        {
+          credentials: "omit",
+          cache: "no-store",
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.timeout(15000),
+        },
+      );
+      if (!response.ok) throw Error();
+      replace(applyReport(await response.json()));
+      C([]);
+    } catch {
+      fail(true);
+      replace(undefined);
+      C([]);
+    } finally {
+      lock(false);
+    }
+  }
+
   const list = shortlist(code, b, g, m, d, visitor, catalogue).filter(
     (p) =>
       (!brand || p.brand === brand) &&
@@ -533,6 +566,59 @@ export function Finder({ code, pick }: Props) {
       </section>
 
       <section>
+        <div className="toolbar">
+          <button disabled={checking} onClick={refresh}>
+            {checking
+              ? t("Checking…", "جارٍ الفحص…")
+              : t("Load daily price check", "تحميل فحص الأسعار اليومي")}
+          </button>
+          {feed && (
+            <button
+              onClick={() => {
+                replace(undefined);
+                C([]);
+              }}
+            >
+              {t("Restore snapshot", "استعادة النسخة")}
+            </button>
+          )}
+        </div>
+        <p>
+          {t(
+            "Loads the latest public report from GitHub and clears your shortlist. Only matching offers update. Other prices stay at their published values.",
+            "يحمّل آخر تقرير عام من غيت هب ويمسح المفضلة. تتحدث العروض المتطابقة فقط وتبقى الأسعار الأخرى كما نُشرت.",
+          )}
+        </p>
+        {failed && (
+          <p role="alert">
+            {t(
+              "Report missing, stale or incompatible. Showing snapshot prices.",
+              "التقرير غير متوفر أو قديم أو غير متوافق. نعرض الأسعار المحفوظة.",
+            )}
+          </p>
+        )}
+        {feed && (
+          <details>
+            <summary>
+              {feed.count} {t("prices parsed", "أسعار مستخرجة")} ·{" "}
+              {feed.checked.slice(0, 16).replace("T", " ")} UTC
+            </summary>
+            <p>
+              {t(
+                "A matching page signature does not confirm the price. Changed or unreadable pages need review. Web marks automatically extracted prices.",
+                "تطابق بصمة الصفحة لا يثبت السعر. تتطلب الصفحات المتغيرة أو غير المقروءة مراجعة. تشير Web إلى الأسعار المستخرجة آلياً.",
+              )}
+            </p>
+            {feed.sources.map(([url, status], i) => (
+              <p key={url}>
+                <a href={url}>
+                  {i + 1} · {new URL(url).hostname} ↗
+                </a>{" "}
+                · {status}
+              </p>
+            ))}
+          </details>
+        )}
         <details key={code}>
           <summary>
             {t("Compare a current provider quote", "مقارنة عرض حالي من المشغل")}
@@ -643,7 +729,7 @@ export function Finder({ code, pick }: Props) {
                   type="button"
                   onClick={() => {
                     update([]);
-                    C(cart.filter((x) => plans.includes(x)));
+                    C(cart.filter((x) => published.includes(x)));
                     F("");
                   }}
                 >
@@ -683,8 +769,8 @@ export function Finder({ code, pick }: Props) {
         )}
         <p>
           {t(
-            "31 Dec 2026 source review. Annual scenario buys whole cycles to cover 365 days at the quoted price, or 12 monthly charges. A month counts as 30 days only for filtering. Excludes activation, base-plan cost for add-ons and any tax not already included. Availability can change.",
-            "مراجعة المصادر في ٣١ ديسمبر ٢٠٢٦. التكلفة التقديرية لدورات كاملة تغطي سنة أو ١٢ دفعة شهرية. الشهر ٣٠ يوماً للتصفية. تستثنى رسوم التفعيل والباقة الأساسية للإضافات والضرائب غير المدرجة.",
+            "31 Dec 2026 – 1 Jan 2027 snapshot. Annual scenario buys whole cycles to cover 365 days at the quoted price, or 12 monthly charges. A month counts as 30 days only for filtering. Excludes activation, base-plan cost for add-ons and any tax not already included. Availability can change.",
+            "لقطة ٣١ ديسمبر ٢٠٢٦ إلى ١ يناير ٢٠٢٧. التكلفة التقديرية لدورات كاملة تغطي سنة أو ١٢ دفعة شهرية. الشهر ٣٠ يوماً للتصفية. تستثنى رسوم التفعيل والباقة الأساسية للإضافات والضرائب غير المدرجة.",
           )}
         </p>
       </section>

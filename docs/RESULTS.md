@@ -1,5 +1,9 @@
 # GulfSignal | results at a glance
 
+## Ooredoo mobile churn disclosures
+
+The 2025 rolling comparison uses 12 market and release pairs in Qatar, Kuwait and Oman. Previous-report persistence had the smallest mean absolute error at 0.333 percentage points. Pooled Ridge scored 0.505 and the same period last year scored 0.583. For this sample, use the previous disclosure as the benchmark to beat. The series is small and rounded, with overlapping reporting windows. These results describe aggregate reports only. See the [source-linked observations](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) and [method](MODEL.md#aggregate-disclosure-experiment).
+
 ## Annual mobile subscription backtests
 
 Mean absolute error in subscriptions across eight one-year predictions, 2018 to 2025. Each transfer model excluded the target country from fitting. Smaller errors are better.

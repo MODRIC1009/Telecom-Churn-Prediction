@@ -422,3 +422,115 @@ add(
   "Data only",
   [[7, 14, 0]],
 );
+
+add(
+  "ARE",
+  "Virgin Mobile",
+  "Tourist",
+  "https://www.virginmobile.ae/tourist-sim/",
+  7,
+  "Visitor · 3 GB/day · local minutes or SMS · VAT excluded",
+  [[142.86, 21, 30]],
+  true,
+);
+add(
+  "SAU",
+  "Jawwy",
+  "Basic",
+  "https://www.jawwy.sa/content/jawwy/en/shop/sim-plans/jawwysim70.html",
+  30,
+  "VAT included",
+  [[80.5, 10, 500, "Jawwy 70 Basic"]],
+);
+add(
+  "SAU",
+  "Yaqoot",
+  "Voice",
+  "https://yaqoot.sa/en",
+  28,
+  "VAT included · shared call/SMS units on 1X and 2X",
+  [
+    [67, 7, 400, "Mini X"],
+    [90, 30, 300, "1X"],
+    [125, 50, 500, "2X"],
+  ],
+);
+add(
+  "SAU",
+  "Red Bull MOBILE",
+  "Mazaji",
+  "https://redbullmobile.sa/",
+  30,
+  "VAT excluded · base allowances",
+  [
+    [130, 55, 1200],
+    [120, 50, 1050],
+  ],
+);
+add(
+  "KWT",
+  "stc",
+  "go net",
+  "https://www.stc.com.kw/en/helpcenter",
+  30,
+  "Starter SIM · renewal price unconfirmed",
+  [[7, 30, 0]],
+);
+add(
+  "KWT",
+  "Virgin Mobile",
+  "Social Media",
+  "https://www.virginmobile.com.kw/en/",
+  0,
+  "Monthly cycle assumed · verify validity",
+  [[9, 110, 550]],
+);
+add(
+  "BHR",
+  "Zain",
+  "Super eeZee",
+  "https://www.bh.zain.com/Renew-More-%26-Get-More",
+  30,
+  "Activation allowance · excludes renewal bonuses",
+  [[8.5, 12, 500]],
+);
+const hala =
+  "https://www.ooredoo.om/en/personal/mobile/hala-prepaid/hala-add-ons/internet/";
+for (const [days, rows] of [
+  [
+    1,
+    [
+      [0.1, 0.2, 0],
+      [0.04, 0.05, 0],
+      [0.5, 0.25, 0],
+      [1, 1, 0],
+      [1.5, 2, 0],
+    ],
+  ],
+  [
+    7,
+    [
+      [2, 2, 0],
+      [4, 5, 0],
+    ],
+  ],
+  [
+    28,
+    [
+      [3, 3, 0],
+      [5, 6, 0],
+      [10, 15, 0],
+      [25, 100, 0],
+    ],
+  ],
+  [84, [[20, 25, 0]]],
+] as [number, Bundle[]][])
+  add(
+    "OMN",
+    "Ooredoo",
+    "Hala",
+    hala,
+    days,
+    "VAT included · data add-on" + (days === 84 ? " · USSD only" : ""),
+    rows,
+  );

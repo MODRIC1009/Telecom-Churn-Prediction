@@ -6,6 +6,14 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## Public source checks
+
+[Compare operators](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) includes a separate, rolling test on 24 Ooredoo mobile churn disclosures in Qatar, Kuwait and Oman. The figures describe markets. The [methodology](docs/MODEL.md) explains why they cannot validate personal risk.
+
+[Plan finder](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) includes 179 published examples and [roaming](https://modric1009.github.io/Telecom-Churn-Prediction/#roaming) has 16 passes. Each of the 28 directory entries has a domestic, visitor or roaming example. There is no claim of a complete current price list or registry.
+
+Use **Load daily price check** in Plan finder to fetch a public JSON report from GitHub. The report updates matching prices for this session only. The Web marker shows the check date. Expand the result for source status. Prices without the marker remain archived. [Daily monitor runs](https://github.com/MODRIC1009/Telecom-Churn-Prediction/actions/workflows/tariffs.yml) can be delayed or interrupted. No customer records are sent.
+
 ## Try the dashboard
 
 * [Batch scoring → Carrier validation](https://modric1009.github.io/Telecom-Churn-Prediction/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider, download the synthetic CSV and load it to try the workflow. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
