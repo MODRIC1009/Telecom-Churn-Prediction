@@ -1,7 +1,343 @@
 {
   "version": 1,
-  "checked": "2026-12-31T22:04:14.342Z",
+  "checked": "2026-12-31T22:08:32.982Z",
   "quotes": [
+    [
+      "OMN",
+      "FRiENDi",
+      18,
+      180,
+      28,
+      10
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      28,
+      280,
+      28,
+      15
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      7,
+      150,
+      28,
+      5
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      14,
+      300,
+      28,
+      8
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      20,
+      450,
+      28,
+      11
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      9,
+      0,
+      28,
+      5
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      24,
+      0,
+      28,
+      10
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      36,
+      0,
+      28,
+      15
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      60,
+      0,
+      28,
+      20
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      80,
+      0,
+      28,
+      25
+    ],
+    [
+      "OMN",
+      "FRiENDi",
+      14,
+      0,
+      28,
+      7
+    ],
+    [
+      "SAU",
+      "Mobily",
+      0.15,
+      0,
+      15,
+      5.75
+    ],
+    [
+      "SAU",
+      "Mobily",
+      0.5,
+      0,
+      15,
+      17.25
+    ],
+    [
+      "SAU",
+      "Mobily",
+      1,
+      0,
+      30,
+      34.5
+    ],
+    [
+      "SAU",
+      "Mobily",
+      2,
+      0,
+      30,
+      57.5
+    ],
+    [
+      "SAU",
+      "Mobily",
+      5,
+      0,
+      30,
+      86.25
+    ],
+    [
+      "SAU",
+      "Mobily",
+      36,
+      0,
+      30,
+      109.25
+    ],
+    [
+      "SAU",
+      "Mobily",
+      10,
+      0,
+      90,
+      189.75
+    ],
+    [
+      "SAU",
+      "Mobily",
+      46,
+      0,
+      30,
+      155.25
+    ],
+    [
+      "SAU",
+      "Mobily",
+      20,
+      0,
+      90,
+      253
+    ],
+    [
+      "SAU",
+      "Mobily",
+      70,
+      0,
+      60,
+      241.5
+    ],
+    [
+      "SAU",
+      "Mobily",
+      50,
+      0,
+      90,
+      299
+    ],
+    [
+      "SAU",
+      "Mobily",
+      100,
+      0,
+      30,
+      184
+    ],
+    [
+      "SAU",
+      "Mobily",
+      115,
+      0,
+      90,
+      368
+    ],
+    [
+      "SAU",
+      "Mobily",
+      300,
+      0,
+      90,
+      517.5
+    ],
+    [
+      "SAU",
+      "Mobily",
+      600,
+      0,
+      180,
+      1035
+    ],
+    [
+      "SAU",
+      "Mobily",
+      1,
+      100,
+      28,
+      30
+    ],
+    [
+      "SAU",
+      "Mobily",
+      10,
+      500,
+      28,
+      75
+    ],
+    [
+      "SAU",
+      "Mobily",
+      25,
+      1500,
+      28,
+      110
+    ],
+    [
+      "SAU",
+      "Mobily",
+      55,
+      3000,
+      28,
+      150
+    ],
+    [
+      "SAU",
+      "Mobily",
+      80,
+      -1,
+      28,
+      180
+    ],
+    [
+      "SAU",
+      "Mobily",
+      100,
+      -1,
+      28,
+      220
+    ],
+    [
+      "SAU",
+      "Mobily",
+      70,
+      1000,
+      28,
+      150
+    ],
+    [
+      "SAU",
+      "Mobily",
+      90,
+      1000,
+      28,
+      180
+    ],
+    [
+      "SAU",
+      "Mobily",
+      114,
+      1000,
+      28,
+      220
+    ],
+    [
+      "SAU",
+      "Mobily",
+      2,
+      100,
+      7,
+      25
+    ],
+    [
+      "SAU",
+      "Salam Mobile",
+      59,
+      -1,
+      30,
+      171.35
+    ],
+    [
+      "SAU",
+      "Virgin Mobile",
+      10,
+      1000,
+      30,
+      150
+    ],
+    [
+      "SAU",
+      "Virgin Mobile",
+      100,
+      5000,
+      30,
+      215
+    ],
+    [
+      "KWT",
+      "Ooredoo",
+      300,
+      300,
+      30,
+      6
+    ],
+    [
+      "KWT",
+      "Ooredoo",
+      1000,
+      1000,
+      30,
+      10
+    ],
+    [
+      "KWT",
+      "Ooredoo",
+      1000,
+      -1,
+      30,
+      19
+    ],
     [
       "OMN",
       "Ooredoo",
@@ -99,12 +435,76 @@
       20
     ],
     [
+      "ARE",
+      "Virgin Mobile",
+      21,
+      30,
+      7,
+      142.86
+    ],
+    [
       "KWT",
       "Virgin Mobile",
       110,
       550,
       0,
       9
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      6,
+      120,
+      28,
+      5
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      8,
+      150,
+      28,
+      7
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      10,
+      200,
+      28,
+      9
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      15,
+      350,
+      28,
+      13
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      20,
+      -1,
+      28,
+      17
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      30,
+      -1,
+      28,
+      20
+    ],
+    [
+      "OMN",
+      "Vodafone",
+      40,
+      -1,
+      28,
+      25
     ]
   ],
   "sources": [
@@ -150,7 +550,7 @@
     ],
     [
       "https://redbullmobile.sa/",
-      "HTTP 403"
+      "manual"
     ],
     [
       "https://salammobile.sa/en/solo-prepaid/?pnoorg=1",
@@ -178,11 +578,11 @@
     ],
     [
       "https://www.du.ae/postpaid?deviceID=Data+Sim",
-      "unavailable"
+      "manual"
     ],
     [
       "https://www.du.ae/sites/duaediscovery/common/pdfs/du-Tourist-Sim-Manual-Digital-V1.pdf",
-      "unavailable"
+      "matched"
     ],
     [
       "https://www.jawwy.sa/content/jawwy/en/shop/sim-plans/jawwysim70.html",
@@ -218,11 +618,11 @@
     ],
     [
       "https://www.stc.com.bh/mobile/prepaid-roaming",
-      "HTTP 403"
+      "matched"
     ],
     [
       "https://www.stc.com.bh/shop/buy-plans/prepaid-plans/orderprepaidvoicesim/156",
-      "HTTP 403"
+      "manual"
     ],
     [
       "https://www.stc.com.kw/en/helpcenter",
@@ -250,7 +650,7 @@
     ],
     [
       "https://www.virginmobile.ae/tourist-sim/",
-      "HTTP 403"
+      "matched"
     ],
     [
       "https://www.virginmobile.com.kw/en/",
