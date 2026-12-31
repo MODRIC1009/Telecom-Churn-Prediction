@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-31T22:08:32.982Z",
+  "checked": "2026-12-31T22:12:14.363Z",
   "quotes": [
     [
       "OMN",
@@ -435,14 +435,6 @@
       20
     ],
     [
-      "ARE",
-      "Virgin Mobile",
-      21,
-      30,
-      7,
-      142.86
-    ],
-    [
       "KWT",
       "Virgin Mobile",
       110,
@@ -550,7 +542,7 @@
     ],
     [
       "https://redbullmobile.sa/",
-      "manual"
+      "HTTP 403"
     ],
     [
       "https://salammobile.sa/en/solo-prepaid/?pnoorg=1",
@@ -578,11 +570,11 @@
     ],
     [
       "https://www.du.ae/postpaid?deviceID=Data+Sim",
-      "manual"
+      "unavailable"
     ],
     [
       "https://www.du.ae/sites/duaediscovery/common/pdfs/du-Tourist-Sim-Manual-Digital-V1.pdf",
-      "matched"
+      "unavailable"
     ],
     [
       "https://www.jawwy.sa/content/jawwy/en/shop/sim-plans/jawwysim70.html",
@@ -618,11 +610,11 @@
     ],
     [
       "https://www.stc.com.bh/mobile/prepaid-roaming",
-      "matched"
+      "HTTP 403"
     ],
     [
       "https://www.stc.com.bh/shop/buy-plans/prepaid-plans/orderprepaidvoicesim/156",
-      "manual"
+      "HTTP 403"
     ],
     [
       "https://www.stc.com.kw/en/helpcenter",
@@ -650,7 +642,7 @@
     ],
     [
       "https://www.virginmobile.ae/tourist-sim/",
-      "matched"
+      "HTTP 403"
     ],
     [
       "https://www.virginmobile.com.kw/en/",
