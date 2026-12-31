@@ -442,6 +442,26 @@ export function Finder({ code, pick }: Props) {
                   </a>
                   <br />
                   <small>{t(p.detail, localTerms(p.detail))}</small>
+                  {feed &&
+                    published.includes(p) &&
+                    !p.detail.includes(" · Web ") && (
+                      <small style={{ display: "block" }}>
+                        {feed.sources.some(
+                          ([u, v]) =>
+                            u === p.url.split("#")[0] &&
+                            v === "matched" &&
+                            u.endsWith(".pdf"),
+                        )
+                          ? t(
+                              "Snapshot · PDF unchanged",
+                              "سعر محفوظ · ملف PDF لم يتغير",
+                            )
+                          : t(
+                              "Snapshot · price unverified",
+                              "سعر محفوظ · غير متحقق منه",
+                            )}
+                      </small>
+                    )}
                 </td>
                 <td>{p.price}</td>
                 <td>{p.gb}</td>

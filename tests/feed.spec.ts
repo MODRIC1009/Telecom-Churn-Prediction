@@ -69,6 +69,9 @@ test("daily report updates and restores the catalogue", async ({ page }) => {
       .filter({ hasText: "Web " })
       .getByText("3.5", { exact: true }),
   ).toBeVisible();
+  await page.getByLabel("Market", { exact: true }).selectOption("QAT");
+  await expect(page.getByText("Snapshot · PDF unchanged").first()).toBeVisible();
+  await page.getByLabel("Market", { exact: true }).selectOption("OMN");
   await page.getByRole("button", { name: "Restore snapshot" }).click();
   await expect(page.locator("tr").filter({ hasText: "Web " })).toHaveCount(0);
 });

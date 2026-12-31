@@ -30,3 +30,25 @@ test("UAE visitor data requires the published daily cap and minutes", () => {
   ]);
   assert.deepEqual(prices(url, offer.replace("3GB", "2GB")), []);
 });
+
+test("base data excludes bonuses and repeated rows are withheld", () => {
+  const url = plans.find((p) => p.brand === "Mobily" && p.gb === 36).url;
+  const offer = "36GB + 36GB SM 30 Days SAR 109.25 7050 7052";
+  assert.deepEqual(prices(url, offer), [["SAU", "Mobily", 36, 0, 30, 109.25]]);
+  assert.deepEqual(prices(url, offer + " " + offer), []);
+  const voice = plans.find((p) => p.brand === "Mobily" && p.minutes === -1).url;
+  assert.deepEqual(
+    prices(
+      voice,
+      "Minutes Unlimited Data 100 GB Social Media Unlimited 220 SAR /4 week",
+    ),
+    [["SAU", "Mobily", 100, -1, 28, 220]],
+  );
+});
+test("FRiENDi pairs rates only with a matching activation code", () => {
+  const url = "https://friendi.om/en/";
+  const example =
+    "5.000 Valid for 28 days *303*12# content Dial *303*12# 7 GB Data 150 min Local";
+  assert.deepEqual(prices(url, example), [["OMN", "FRiENDi", 7, 150, 28, 5]]);
+  assert.deepEqual(prices(url, example.replace("Dial *303", "Dial *304")), []);
+});

@@ -55,6 +55,12 @@ export function applyReport(raw: unknown, now = Date.now()) {
         "Virgin Mobile|ARE",
         "Virgin Mobile|KWT",
         "Jawwy|SAU",
+        "Mobily|SAU",
+        "FRiENDi|OMN",
+        "Vodafone|OMN",
+        "Virgin Mobile|SAU",
+        "Salam Mobile|SAU",
+        "Ooredoo|KWT",
       ].includes(plan.brand + "|" + plan.c) ||
       !r.sources.some(
         ([u, s]) => u === plan.url && ["matched", "changed", "new"].includes(s),

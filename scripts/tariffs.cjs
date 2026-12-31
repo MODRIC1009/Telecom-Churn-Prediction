@@ -40,6 +40,55 @@ function prices(url, s) {
       /Jawwy 70 Basic [^\d]{0,6}(\d+(?:\.\d+)?) Inc\. 15% VAT 10 GB data \| 500 national minutes/gi,
     ))
       data.push([10, 500, 30, +m[1]]);
+  } else if (url.includes("mobily.com.sa/") && url.endsWith("data-bundles")) {
+    for (const m of s.matchAll(
+      /\b(\d+)(MB|GB)(?: \+ \d+GB SM)? (\d+) Days SAR (\d+(?:\.\d+)?) \d+ (?:\d+|N\/A)/g,
+    ))
+      data.push([+m[1] / (m[2] === "MB" ? 1000 : 1), 0, +m[3], +m[4]]);
+  } else if (url.endsWith("/voice-prepaid-plans")) {
+    for (const m of s.matchAll(
+      /Minutes (Unlimited|\d+) Data (\d+)(?:\+\d+)? GB Social Media (?:Unlimited|\d+(?:\+\d+)? GB) (\d+(?:\.\d+)?) SAR \/(4 week|28day|week)\b/g,
+    ))
+      data.push([
+        +m[2],
+        m[1] === "Unlimited" ? -1 : +m[1],
+        m[4] === "week" ? 7 : 28,
+        +m[3],
+      ]);
+  } else if (url === "https://friendi.om/en/") {
+    for (const m of s.matchAll(
+      /(\d+\.\d+) Valid for 28 days (\*\d+\*\d+#) .{0,500}?Dial \2 (\d+) GB Data(?: (\d+) min (?:Flexi|Local))?(?= \d+\.\d+ Valid| [A-Za-z]|$)/g,
+    ))
+      data.push([+m[3], +(m[4] || 0), 28, +m[1]]);
+  } else if (url.includes("friendi.om/en/plans/")) {
+    for (const m of s.matchAll(
+      /(\d+\.\d+) Valid for 28 days (\d+) GB Data Plan Details/g,
+    ))
+      data.push([+m[2], 0, 28, +m[1]]);
+  } else if (url.includes("vodafone.om/plans/prepaid")) {
+    for (const m of s.matchAll(
+      /RED \d+ (\d+(?:\.\d+)?) \/ 28 Days.{0,80}? (\d+) GB Local Data Enjoy browsing, closer connections, and more streaming\. (?:\d+ Flexi & (\d+) Local Minutes|Unlimited Local Calls)/gi,
+    ))
+      data.push([+m[2], m[3] ? +m[3] : -1, 28, +m[1]]);
+  } else if (url.includes("virginmobile.sa/en/social-media-offers")) {
+    for (const m of s.matchAll(
+      /Validity (\d+(?:\.\d+)?) SAR (\d+)(?:\+\d+)? GB (\d+)(?:\+\d+)? Min Unlimited 30 Days/g,
+    ))
+      data.push([+m[2], +m[3], 30, +m[1]]);
+  } else if (url.includes("salammobile.sa/en/solo-prepaid")) {
+    for (const m of s.matchAll(
+      /Solo 149 Prepaid Plan Plan Details Data 59 GB Social Media Unlimited SMS Unlimited Local Minutes Unlimited .{0,135}? (\d+(?:\.\d+)?)SAR \/ 30 days VAT inclusive/g,
+    ))
+      data.push([59, -1, 30, +m[1]]);
+  } else if (url.includes("ooredoo.com.kw/portal/ar/")) {
+    for (const m of s.matchAll(
+      /ANA (?:Boost|Elite) (\d+)(GB|TB) انترنت 5G دقائق اوريدو غير محدودة (\d+) دقيقة محلية صالحة لمدة 30 يوم (\d+(?:\.\d+)?) د\.ك \/ 30 يوم/g,
+    ))
+      data.push([+m[1] * (m[2] === "TB" ? 1000 : 1), +m[3], 30, +m[4]]);
+    for (const m of s.matchAll(
+      /ANA Full Force 5G 1TB انترنت دقائق محلية غير محدودة .{0,95}? (\d+(?:\.\d+)?) د\.ك \/ 30 يوم/g,
+    ))
+      data.push([1000, -1, 30, +m[1]]);
   }
   const out = [];
   for (const p of plans.filter((p) => p.url === url)) {
