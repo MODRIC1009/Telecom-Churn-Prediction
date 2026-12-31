@@ -1,7 +1,47 @@
 {
   "version": 1,
-  "checked": "2026-12-31T22:12:14.363Z",
+  "checked": "2026-12-31T22:56:44.915Z",
   "quotes": [
+    [
+      "OMN",
+      "Omantel",
+      20,
+      1000,
+      0,
+      11
+    ],
+    [
+      "OMN",
+      "Omantel",
+      24,
+      -1,
+      0,
+      14
+    ],
+    [
+      "OMN",
+      "Omantel",
+      30,
+      -1,
+      0,
+      18
+    ],
+    [
+      "OMN",
+      "Omantel",
+      50,
+      -1,
+      0,
+      22
+    ],
+    [
+      "OMN",
+      "Omantel",
+      75,
+      -1,
+      0,
+      28
+    ],
     [
       "OMN",
       "FRiENDi",
@@ -89,6 +129,246 @@
       0,
       28,
       7
+    ],
+    [
+      "SAU",
+      "Lebara",
+      100,
+      2000,
+      90,
+      316.25
+    ],
+    [
+      "SAU",
+      "Lebara",
+      120,
+      700,
+      30,
+      253
+    ],
+    [
+      "SAU",
+      "Lebara",
+      95,
+      600,
+      30,
+      207
+    ],
+    [
+      "SAU",
+      "Lebara",
+      70,
+      1000,
+      30,
+      172.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      55,
+      1000,
+      30,
+      149.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      50,
+      1000,
+      35,
+      143.75
+    ],
+    [
+      "SAU",
+      "Lebara",
+      40,
+      1100,
+      30,
+      126.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      35,
+      1000,
+      30,
+      113.85
+    ],
+    [
+      "SAU",
+      "Lebara",
+      35,
+      600,
+      30,
+      103.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      20,
+      200,
+      30,
+      80.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      10,
+      350,
+      28,
+      69
+    ],
+    [
+      "SAU",
+      "Lebara",
+      8,
+      250,
+      28,
+      63.25
+    ],
+    [
+      "SAU",
+      "Lebara",
+      5,
+      200,
+      21,
+      51.75
+    ],
+    [
+      "SAU",
+      "Lebara",
+      1.5,
+      150,
+      30,
+      34.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      1.5,
+      100,
+      28,
+      34.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      0.5,
+      120,
+      30,
+      23
+    ],
+    [
+      "SAU",
+      "Lebara",
+      0.25,
+      50,
+      30,
+      11.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      15,
+      100,
+      14,
+      63.25
+    ],
+    [
+      "SAU",
+      "Lebara",
+      3,
+      200,
+      14,
+      34.5
+    ],
+    [
+      "SAU",
+      "Lebara",
+      1.5,
+      100,
+      14,
+      23
+    ],
+    [
+      "SAU",
+      "Lebara",
+      1,
+      0,
+      30,
+      25
+    ],
+    [
+      "SAU",
+      "Lebara",
+      3,
+      0,
+      45,
+      46
+    ],
+    [
+      "SAU",
+      "Lebara",
+      5,
+      0,
+      45,
+      65
+    ],
+    [
+      "SAU",
+      "Lebara",
+      10,
+      0,
+      30,
+      63
+    ],
+    [
+      "SAU",
+      "Lebara",
+      10,
+      0,
+      90,
+      130
+    ],
+    [
+      "SAU",
+      "Lebara",
+      25,
+      0,
+      45,
+      100
+    ],
+    [
+      "SAU",
+      "Lebara",
+      50,
+      0,
+      30,
+      124
+    ],
+    [
+      "SAU",
+      "Lebara",
+      50,
+      0,
+      60,
+      170
+    ],
+    [
+      "SAU",
+      "Lebara",
+      50,
+      0,
+      90,
+      200
+    ],
+    [
+      "SAU",
+      "Lebara",
+      100,
+      0,
+      90,
+      230
     ],
     [
       "SAU",
@@ -300,6 +580,30 @@
     ],
     [
       "SAU",
+      "FRiENDi",
+      6,
+      300,
+      28,
+      69
+    ],
+    [
+      "SAU",
+      "FRiENDi",
+      35,
+      1000,
+      28,
+      115
+    ],
+    [
+      "SAU",
+      "FRiENDi",
+      100,
+      1500,
+      90,
+      345
+    ],
+    [
+      "SAU",
       "Virgin Mobile",
       10,
       1000,
@@ -315,12 +619,111 @@
       215
     ],
     [
+      "BHR",
+      "Batelco",
+      16,
+      500,
+      30,
+      7.8
+    ],
+    [
+      "ARE",
+      "du",
+      4,
+      30,
+      28,
+      49
+    ],
+    [
+      "ARE",
+      "du",
+      10,
+      60,
+      28,
+      99
+    ],
+    [
+      "OMN",
+      "Omantel",
+      18,
+      350,
+      28,
+      13
+    ],
+    [
+      "OMN",
+      "Omantel",
+      23,
+      450,
+      28,
+      16
+    ],
+    [
+      "OMN",
+      "Omantel",
+      40,
+      650,
+      28,
+      21
+    ],
+    [
+      "OMN",
+      "Omantel",
+      12,
+      250,
+      28,
+      11
+    ],
+    [
+      "OMN",
+      "Omantel",
+      8,
+      150,
+      28,
+      8
+    ],
+    [
+      "OMN",
+      "Omantel",
+      3.5,
+      50,
+      28,
+      5
+    ],
+    [
+      "KWT",
+      "Ooredoo",
+      100,
+      100,
+      30,
+      5,
+      "ANA Basic"
+    ],
+    [
       "KWT",
       "Ooredoo",
       300,
       300,
       30,
       6
+    ],
+    [
+      "KWT",
+      "Ooredoo",
+      200,
+      60,
+      30,
+      6,
+      "ANA Cyber Offer"
+    ],
+    [
+      "KWT",
+      "Ooredoo",
+      100,
+      100,
+      30,
+      6,
+      "ANA All in One"
     ],
     [
       "KWT",
@@ -435,6 +838,174 @@
       20
     ],
     [
+      "QAT",
+      "Ooredoo",
+      4,
+      150,
+      28,
+      40
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      5,
+      200,
+      28,
+      50
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      8,
+      240,
+      28,
+      65
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      10,
+      300,
+      28,
+      75
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      19,
+      500,
+      28,
+      125
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      4,
+      0,
+      2,
+      10
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      2,
+      0,
+      7,
+      20
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      12,
+      0,
+      3,
+      25
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      6,
+      0,
+      14,
+      40
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      8,
+      0,
+      28,
+      50
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      11,
+      0,
+      28,
+      65
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      14,
+      0,
+      28,
+      75
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      12,
+      0,
+      28,
+      80
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      20,
+      0,
+      28,
+      100
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      25,
+      0,
+      28,
+      150
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      35,
+      0,
+      28,
+      200
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      1.5,
+      60,
+      7,
+      15
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      30,
+      1000,
+      180,
+      250
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      100,
+      0,
+      7,
+      125
+    ],
+    [
+      "QAT",
+      "Ooredoo",
+      150,
+      0,
+      30,
+      250
+    ],
+    [
+      "ARE",
+      "Virgin Mobile",
+      21,
+      30,
+      7,
+      142.86
+    ],
+    [
       "KWT",
       "Virgin Mobile",
       110,
@@ -497,12 +1068,180 @@
       -1,
       28,
       25
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      1,
+      0,
+      3,
+      10
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      1.5,
+      0,
+      5,
+      15
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      2,
+      0,
+      7,
+      20
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      12,
+      0,
+      3,
+      25
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      6,
+      0,
+      14,
+      40
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      8,
+      0,
+      28,
+      50
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      11,
+      0,
+      28,
+      65
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      14,
+      0,
+      28,
+      75
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      12,
+      0,
+      28,
+      80
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      20,
+      0,
+      28,
+      100
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      100,
+      0,
+      7,
+      125
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      25,
+      0,
+      28,
+      150
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      35,
+      0,
+      28,
+      200
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      0.1,
+      100,
+      3,
+      10
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      1,
+      60,
+      10,
+      15
+    ],
+    [
+      "QAT",
+      "Vodafone",
+      4,
+      150,
+      28,
+      40
+    ],
+    [
+      "SAU",
+      "Yaqoot",
+      7,
+      400,
+      28,
+      67
+    ],
+    [
+      "SAU",
+      "Yaqoot",
+      30,
+      300,
+      28,
+      90
+    ],
+    [
+      "SAU",
+      "Yaqoot",
+      50,
+      500,
+      28,
+      125
+    ],
+    [
+      "SAU",
+      "Yaqoot",
+      75,
+      750,
+      28,
+      175
+    ],
+    [
+      "SAU",
+      "Yaqoot",
+      100,
+      1000,
+      28,
+      220.57
     ]
   ],
   "sources": [
     [
       "https://bidbid.omantel.om/en/personal/mobile-postpaid/plan-new-baqati",
-      "matched"
+      "rendered"
     ],
     [
       "https://friendi.om/en/",
@@ -514,11 +1253,11 @@
     ],
     [
       "https://lebara.sa/en/bundle_category/local-pass/?category=prepaid",
-      "manual"
+      "rendered"
     ],
     [
       "https://lebara.sa/en/support/lebara-data-vouchers/?category=prepaid",
-      "manual"
+      "rendered"
     ],
     [
       "https://mobily.com.sa/wps/portal/web/personal/mobily-plans/data-bundles",
@@ -542,7 +1281,7 @@
     ],
     [
       "https://redbullmobile.sa/",
-      "HTTP 403"
+      "manual"
     ],
     [
       "https://salammobile.sa/en/solo-prepaid/?pnoorg=1",
@@ -554,7 +1293,7 @@
     ],
     [
       "https://virginmobile.sa/ar/friendi-flexi-plan-ar/",
-      "manual"
+      "rendered"
     ],
     [
       "https://virginmobile.sa/en/social-media-offers/",
@@ -562,7 +1301,7 @@
     ],
     [
       "https://www.batelco.com/monthly-local-package",
-      "manual"
+      "rendered"
     ],
     [
       "https://www.bh.zain.com/Renew-More-%26-Get-More",
@@ -570,11 +1309,11 @@
     ],
     [
       "https://www.du.ae/postpaid?deviceID=Data+Sim",
-      "unavailable"
+      "manual"
     ],
     [
       "https://www.du.ae/sites/duaediscovery/common/pdfs/du-Tourist-Sim-Manual-Digital-V1.pdf",
-      "unavailable"
+      "matched"
     ],
     [
       "https://www.jawwy.sa/content/jawwy/en/shop/sim-plans/jawwysim70.html",
@@ -586,7 +1325,7 @@
     ],
     [
       "https://www.omantel.om/en/Personal/mobile-prepaid",
-      "matched"
+      "rendered"
     ],
     [
       "https://www.omantel.om/en/personal/roaming/jawazak-gcc",
@@ -610,11 +1349,11 @@
     ],
     [
       "https://www.stc.com.bh/mobile/prepaid-roaming",
-      "HTTP 403"
+      "matched"
     ],
     [
       "https://www.stc.com.bh/shop/buy-plans/prepaid-plans/orderprepaidvoicesim/156",
-      "HTTP 403"
+      "manual"
     ],
     [
       "https://www.stc.com.kw/en/helpcenter",
@@ -642,7 +1381,7 @@
     ],
     [
       "https://www.virginmobile.ae/tourist-sim/",
-      "HTTP 403"
+      "matched"
     ],
     [
       "https://www.virginmobile.com.kw/en/",
@@ -658,7 +1397,7 @@
     ],
     [
       "https://yaqoot.sa/en",
-      "manual"
+      "rendered"
     ]
   ]
 }
