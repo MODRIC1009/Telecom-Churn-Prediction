@@ -1,0 +1,565 @@
+import { useState } from "react";
+import { ArrowUpRight, Check, Download } from "lucide-react";
+import {
+  Code,
+  codes,
+  markets,
+  networks,
+  commercial,
+  presentation,
+} from "../lib/catalog";
+import { plans, shortlist, Plan } from "../lib/plans";
+import coverage from "../lib/coverage.json";
+import { useT, Country, Flag, Field, num, download } from "./common";
+type Props = { code: Code; pick: (c: Code) => void };
+type Reach = [Code, number, number, number, string, string, string[]];
+const reach = coverage.rows as Reach[];
+export function Coverage({ code, pick }: Props) {
+  const t = useT(),
+    [tech, choose] = useState(5),
+    [year, select] = useState(2024);
+  const series = reach.filter((r) => r[2] === tech);
+  const years = Array.from(new Set(series.map((r) => r[1]))).sort(
+    (a, b) => b - a,
+  );
+  const active = years.includes(year) ? year : years[0];
+  const values = series.filter((r) => r[1] === active);
+  return (
+    <>
+      <div className="toolbar">
+        <div className="choices">
+          {[2, 3, 4, 5].map((g) => (
+            <button key={g} aria-pressed={tech === g} onClick={() => choose(g)}>
+              {g}G
+            </button>
+          ))}
+        </div>
+        <select
+          aria-label={t("Coverage year", "سنة التغطية")}
+          value={active}
+          onChange={(e) => select(+e.target.value)}
+        >
+          {years.map((y) => (
+            <option key={y}>{y}</option>
+          ))}
+        </select>
+        <button
+          className="end"
+          onClick={() =>
+            download(
+              "network-reach.csv",
+              [
+                "iso,year,technology,population_percent,nature",
+                ...reach.map((r) => [...r.slice(0, 4), r[5]].join(",")),
+              ].join("\n"),
+            )
+          }
+        >
+          <Download size={16} />
+          CSV
+        </button>
+      </div>
+      <section>
+        <h3>
+          {t("Population within signal range", "السكان ضمن نطاق الإشارة")} ·{" "}
+          {tech}G · {active}
+        </h3>
+        <p>
+          {t(
+            "Population coverage measures availability. It cannot tell you how many people subscribe, how fast their service is, or which operator serves a street.",
+            "تقيس التغطية توافر الإشارة للسكان دون تحديد عدد المشتركين أو سرعة الخدمة أو المشغل في شارع معين.",
+          )}
+        </p>
+        {codes.map((c) => {
+          const v = values.find((r) => r[0] === c);
+          return (
+            <button
+              key={c}
+              className="barrow"
+              aria-pressed={code === c}
+              onClick={() => pick(c)}
+            >
+              <span>
+                <Flag c={c} />
+                {t(markets[c][0], markets[c][1])}
+              </span>
+              <i>{v && <b style={{ width: v[3] + "%" }} />}</i>
+              <strong>{v ? num(v[3]) + "%" : "—"}</strong>
+            </button>
+          );
+        })}
+        <p>
+          {t(
+            "Missing years are left blank. Select a row to inspect the original source.",
+            "تُترك السنوات المفقودة فارغة. اختر صفاً لعرض المصدر.",
+          )}
+        </p>
+      </section>
+      <section>
+        <div className="row">
+          <h3>
+            {t("Coverage history", "تاريخ التغطية")} · {tech}G
+          </h3>
+          <Country code={code} onChange={pick} />
+        </div>
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                {[
+                  t("Year", "العام"),
+                  t("Coverage", "التغطية"),
+                  t("Source", "المصدر"),
+                  t("Notes", "ملاحظات"),
+                ].map((x) => (
+                  <th key={x}>{x}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {series
+                .filter((r) => r[0] === code)
+                .reverse()
+                .map((r) => (
+                  <tr key={r[1]}>
+                    <td>{r[1]}</td>
+                    <td>{num(r[3])}%</td>
+                    <td>{r[4]}</td>
+                    <td>
+                      {r[5] === "E" ? t("Estimated", "تقديري") : ""}{" "}
+                      {r[6].join(" ")}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+        <a href={coverage.url}>UN SDG 9.c.1</a> ·{" "}
+        {t(
+          "Adapted from ITU and national authorities. Coverage extract only",
+          "بيانات مقتبسة من الاتحاد الدولي للاتصالات والهيئات الوطنية. للتغطية فقط",
+        )}{" "}
+        ·{" "}
+        <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo/">
+          CC BY-NC-SA 3.0 IGO
+        </a>{" "}
+        · <a href="https://datahub.itu.int/about/">ITU</a>
+      </section>
+    </>
+  );
+}
+const schedule =
+  "https://www.ooredoo.com/wp-content/uploads/2026/02/Supplementary-Schedules-12M-2025.pdf#page=4";
+const zain = "https://zain.com/SR2025/16-customer-base/";
+const du =
+  "https://investors.du.ae/static-files/7a7c0da7-a9d0-4606-a3ee-41fa446cee98#page=18";
+const profile: Record<string, [number, string, string, string, string?]> = {
+  "ARE-du": [9704000, "mobile", "65 AED", du],
+  "KWT-Zain": [2600000, "active", "—", zain],
+  "SAU-Zain": [8100000, "active", "—", zain],
+  "KWT-Ooredoo": [2926221, "total", "65.5 QAR", schedule],
+  "QAT-Ooredoo": [2978893, "total", "106.7 QAR", schedule],
+  "OMN-Ooredoo": [2915445, "total", "37.8 QAR", schedule],
+};
+const all = codes.flatMap((c) =>
+  networks[c].map(([name, url, kind]) => ({
+    c,
+    name,
+    url,
+    kind,
+    id: c + "-" + name,
+  })),
+);
+export function Compare() {
+  const t = useT();
+  const [selected, change] = useState([
+    "QAT-Ooredoo",
+    "OMN-Ooredoo",
+    "KWT-Ooredoo",
+    "ARE-du",
+  ]);
+  const shown = selected.map((id) => all.find((a) => a.id === id)!);
+  const metrics = [
+    t("Published base · Dec 2025", "القاعدة المعلنة · ديسمبر ٢٠٢٥"),
+    t("Customer definition", "تعريف العملاء"),
+    t("Q4 ARPU", "الإيراد لكل مستخدم"),
+    t("Mobile churn", "مغادرة الجوال"),
+    t("Fixed churn", "مغادرة الثابت"),
+    "NPS",
+    t("Postpaid share", "حصة المفوتر"),
+    t("Offers in sample", "العروض في العينة"),
+    t("Reports", "التقارير"),
+  ];
+  return (
+    <>
+      <section>
+        <h3>{t("Choose up to four providers", "قارن حتى أربع شركات")}</h3>
+        <div className="grid fields">
+          {selected.map((id, i) => (
+            <label key={i}>
+              {t("Provider", "المشغل")} {i + 1}
+              <select
+                value={id}
+                onChange={(e) =>
+                  change(selected.map((v, k) => (k === i ? e.target.value : v)))
+                }
+              >
+                {all.map((a) => (
+                  <option
+                    value={a.id}
+                    key={a.id}
+                    disabled={a.id !== id && selected.includes(a.id)}
+                  >
+                    {a.c} · {a.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+        <div className="choices">
+          <button
+            disabled={selected.length === 4}
+            onClick={() =>
+              change([
+                ...selected,
+                all.find((a) => !selected.includes(a.id))!.id,
+              ])
+            }
+          >
+            + {t("Add", "إضافة")}
+          </button>
+          <button
+            disabled={selected.length === 2}
+            onClick={() => change(selected.slice(0, -1))}
+          >
+            − {t("Remove", "حذف")}
+          </button>
+        </div>
+      </section>
+      <section>
+        <div className="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>FY 2025</th>
+                {shown.map((a) => (
+                  <th key={a.id}>
+                    <Flag c={a.c} />
+                    <a href={"https://" + a.url}>
+                      {a.name} <ArrowUpRight size={13} />
+                    </a>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {metrics.map((label, i) => (
+                <tr key={label}>
+                  <td>{label}</td>
+                  {shown.map((a) => {
+                    const p = profile[a.id],
+                      m = a.name === "Ooredoo" ? commercial[a.c] : undefined;
+                    const type =
+                      p?.[1] === "active"
+                        ? t("Active · rounded", "نشط · مقرب")
+                        : p?.[1] === "mobile"
+                          ? t("Mobile", "جوال")
+                          : t("Total · mixed services", "إجمالي الخدمات");
+                    const cells = [
+                      p ? num(p[0]) : "—",
+                      p ? type : "—",
+                      p?.[2] ?? "—",
+                      ...[0, 1, 2, 3].map((j) =>
+                        m ? m[j] + (j === 2 ? "" : "%") : "—",
+                      ),
+                      plans.filter((v) => v.c === a.c && v.brand === a.name)
+                        .length,
+                      p ? (
+                        <>
+                          <a href={p[3]}>{t("Report", "تقرير")}</a>
+                          {m && (
+                            <>
+                              {" "}
+                              · <a href={presentation}>KPI</a>
+                            </>
+                          )}
+                        </>
+                      ) : (
+                        "—"
+                      ),
+                    ];
+                    return <td key={a.id}>{cells[i]}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <small>
+          {t(
+            "A dash means no verified figure here. Base definitions and reporting periods differ. Ooredoo reports blended ARPU in QAR. du reports mobile ARPU in AED. No conversion or ranking is applied.",
+            "الشرطة تعني غياب رقم موثق. تختلف التعريفات والفترات. تعرض أوريدو الإيراد بالريال القطري ودو بالدرهم. لم تُحول العملات.",
+          )}
+        </small>
+      </section>
+    </>
+  );
+}
+function localTerms(s: string) {
+  return s
+    .replace("Postpaid", "مفوتر")
+    .replace("12 months", "١٢ شهراً")
+    .replace("excl. VAT", "قبل الضريبة")
+    .replace("no contract", "دون عقد")
+    .replace("Local minutes only", "دقائق محلية فقط")
+    .replace("Local minutes", "دقائق محلية")
+    .replace("Online offers", "عرض إلكتروني")
+    .replace("Tourist SIM only", "للزائر فقط")
+    .replace("Data only", "بيانات فقط")
+    .replace("Data add-on", "إضافة بيانات")
+    .replace("VAT on recharge", "ضريبة عند الشحن")
+    .replace("VAT included", "شامل الضريبة")
+    .replace("Flexi minutes", "دقائق مرنة")
+    .replace("Flexi", "مرنة")
+    .replace("VAT excluded", "ضريبة غير مشمولة")
+    .replace("Base allowances", "مخصصات أساسية")
+    .replace("excludes social data", "دون بيانات التواصل الاجتماعي")
+    .replace("excludes bonus data", "دون بيانات المكافأة")
+    .replace("Fair use applies", "تطبق سياسة الاستخدام العادل")
+    .replace("monthly", "شهري")
+    .replace("days", "يوم");
+}
+export function Finder({ code, pick }: Props) {
+  const t = useT(),
+    [kind, K] = useState("all"),
+    [b, B] = useState(0),
+    [g, G] = useState(0),
+    [m, M] = useState(0),
+    [d, D] = useState(28),
+    [visitor, V] = useState(false),
+    [brand, F] = useState(""),
+    [cart, C] = useState<Plan[]>([]),
+    [sort, S] = useState("price");
+  const list = shortlist(code, b, g, m, d, visitor).filter(
+    (p) =>
+      (!brand || p.brand === brand) &&
+      (kind === "all" ||
+        kind ===
+          (p.detail.startsWith("Postpaid")
+            ? "post"
+            : p.minutes === 0
+              ? "data"
+              : "voice")),
+  );
+  if (sort === "unit") list.sort((a, b) => a.price / a.gb - b.price / b.gb);
+  if (sort === "annual")
+    list.sort(
+      (a, b) => Number(a.visitor) - Number(b.visitor) || a.annual - b.annual,
+    );
+  const unit = markets[code][2];
+  const cols = [
+    t("Provider & package", "المشغل والباقة"),
+    unit,
+    "GB",
+    t("Minutes", "الدقائق"),
+    t("Validity", "المدة"),
+    unit + "/GB",
+    t("365 days", "٣٦٥ يوماً"),
+  ];
+  function table(rows: Plan[]) {
+    return (
+      <div className="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>{t("Pick", "اختيار")}</th>
+              {cols.map((x) => (
+                <th key={x}>{x}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((p) => (
+              <tr
+                key={p.brand + p.name + p.days}
+                className={cart.includes(p) ? "selected" : ""}
+              >
+                <td>
+                  <button
+                    disabled={!cart.includes(p) && cart.length === 4}
+                    aria-label={p.name}
+                    aria-pressed={cart.includes(p)}
+                    onClick={() =>
+                      C(
+                        cart.includes(p)
+                          ? cart.filter((x) => x !== p)
+                          : [...cart, p],
+                      )
+                    }
+                  >
+                    {cart.includes(p) ? <Check size={15} /> : "+"}
+                  </button>
+                </td>
+                <td>
+                  <a href={p.url}>
+                    {p.brand} · {p.name} ↗
+                  </a>
+                  <br />
+                  <small>{t(p.detail, localTerms(p.detail))}</small>
+                </td>
+                <td>{p.price}</td>
+                <td>{p.gb}</td>
+                <td>{p.minutes < 0 ? "∞" : p.minutes}</td>
+                <td>
+                  {p.days ? p.days + t(" days", " يوم") : t("Monthly", "شهري")}
+                </td>
+                <td>{num(p.price / p.gb)}</td>
+                <td>{p.visitor ? "—" : num(p.annual)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+  return (
+    <>
+      <section>
+        <div className="row">
+          <h3>{t("Find a package", "اختر باقة")}</h3>
+          <Country
+            code={code}
+            onChange={(c) => {
+              pick(c);
+              B(0);
+              G(0);
+              M(0);
+              F("");
+              K("all");
+              C([]);
+              V(false);
+            }}
+          />
+          <select
+            value={kind}
+            aria-label={t("Package type", "نوع الباقة")}
+            onChange={(e) => K(e.target.value)}
+          >
+            <option value="all">{t("All packages", "كل الباقات")}</option>
+            <option value="voice">
+              {t("Prepaid voice", "صوت مسبق الدفع")}
+            </option>
+            <option value="post">{t("Postpaid", "مفوتر")}</option>
+            <option value="data">
+              {t("Data & add-ons", "بيانات وإضافات")}
+            </option>
+          </select>
+          <select
+            aria-label={t("Provider", "المشغل")}
+            value={brand}
+            onChange={(e) => F(e.target.value)}
+          >
+            <option value="">{t("All providers", "كل الشركات")}</option>
+            {Array.from(
+              new Set(plans.filter((p) => p.c === code).map((p) => p.brand)),
+            ).map((a) => (
+              <option key={a}>{a}</option>
+            ))}
+          </select>
+        </div>
+        <div className="grid filters">
+          <Field
+            title={t("Budget per cycle", "ميزانية الدورة") + " · " + unit}
+            value={b}
+            set={B}
+            step={0.01}
+          />
+          <Field
+            title={t("Minimum GB", "الحد الأدنى للبيانات")}
+            value={g}
+            set={G}
+            step={0.05}
+          />
+          <Field
+            title={t("Minimum minutes", "الحد الأدنى للدقائق")}
+            value={m}
+            set={M}
+          />
+          <Field
+            title={t("Minimum days", "الحد الأدنى للأيام")}
+            value={d}
+            set={D}
+            max={365}
+          />
+        </div>
+        <div className="toolbar">
+          <select
+            aria-label={t("Sort", "ترتيب")}
+            value={sort}
+            onChange={(e) => S(e.target.value)}
+          >
+            <option value="price">
+              {t("Lowest cycle price", "أقل سعر للدورة")}
+            </option>
+            <option value="unit">
+              {t("Lowest per GB", "أقل سعر للغيغابايت")}
+            </option>
+            <option value="annual">
+              {t("Lowest annual scenario", "أقل تكلفة سنوية تقديرية")}
+            </option>
+          </select>
+          {code === "ARE" && (
+            <label>
+              <input
+                type="checkbox"
+                checked={visitor}
+                onChange={(e) => V(e.target.checked)}
+              />
+              {t("Include visitor SIMs", "إظهار باقات الزائر")}
+            </label>
+          )}
+        </div>
+        <small>
+          {t(
+            "Zero removes a filter. Amounts are per cycle. Base data excludes app-only bonuses. Voice allowances may include flex minutes. Check taxes, add-on eligibility, renewal and fair use at the linked source.",
+            "صفر يلغي الفلتر. البيانات الأساسية تستبعد مكافآت التطبيقات. قد تشمل الدقائق مكالمات مرنة. تحقق من الضرائب والأهلية والتجديد والاستخدام العادل في المصدر.",
+          )}
+        </small>
+      </section>
+      {cart.length > 0 && (
+        <section>
+          <div className="row">
+            <h3>
+              {t("Shortlist", "المفضلة")} · {cart.length}/4
+            </h3>
+            <button onClick={() => C([])}>{t("Clear", "مسح")}</button>
+          </div>
+          {table(cart)}
+        </section>
+      )}
+      <section>
+        <h3>
+          {list.length} {t("matches", "نتيجة")} · {plans.length}{" "}
+          {t("offers across six markets", "عرض في ستة أسواق")}
+        </h3>
+        {list.length ? (
+          table(list)
+        ) : (
+          <p>
+            {t(
+              "No match. Try reducing the minimum days or increasing your budget.",
+              "لا توجد نتائج. قلل المدة أو زد الميزانية.",
+            )}
+          </p>
+        )}
+        <p>
+          {t(
+            "31 Dec 2026 source review. Annual scenario buys whole cycles to cover 365 days at the quoted price, or 12 monthly charges. A month counts as 30 days only for filtering. Excludes activation, base-plan cost for add-ons and any tax not already included. Availability can change.",
+            "مراجعة المصادر في ٣١ ديسمبر ٢٠٢٦. التكلفة التقديرية لدورات كاملة تغطي سنة أو ١٢ دفعة شهرية. الشهر ٣٠ يوماً للتصفية. تستثنى رسوم التفعيل والباقة الأساسية للإضافات والضرائب غير المدرجة.",
+          )}
+        </p>
+      </section>
+    </>
+  );
+}

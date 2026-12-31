@@ -1,0 +1,322 @@
+[
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": "1",
+      "MonthlyCharges": "24",
+      "TotalCharges": "24"
+    },
+    "expected": 0.4170618041152593,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": "4",
+      "MonthlyCharges": "28",
+      "TotalCharges": "112"
+    },
+    "expected": 0.16680911283001065,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Two year",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "TechSupport": "No internet service",
+      "PaymentMethod": "Electronic check",
+      "tenure": "7",
+      "MonthlyCharges": "32",
+      "TotalCharges": "224"
+    },
+    "expected": 0.06667048070985089,
+    "cluster": 2
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Mailed check",
+      "tenure": "10",
+      "MonthlyCharges": "36",
+      "TotalCharges": "360"
+    },
+    "expected": 0.18196936053195384,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": "13",
+      "MonthlyCharges": "40",
+      "TotalCharges": "520"
+    },
+    "expected": 0.2820618357718183,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "Two year",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "TechSupport": "No internet service",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": "16",
+      "MonthlyCharges": "44",
+      "TotalCharges": "704"
+    },
+    "expected": 0.03342663601541734,
+    "cluster": 2
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Electronic check",
+      "tenure": "19",
+      "MonthlyCharges": "48",
+      "TotalCharges": "912"
+    },
+    "expected": 0.3902615096929851,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Mailed check",
+      "tenure": "22",
+      "MonthlyCharges": "52",
+      "TotalCharges": "1144"
+    },
+    "expected": 0.11692264731196146,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Two year",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "TechSupport": "No internet service",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": "25",
+      "MonthlyCharges": "56",
+      "TotalCharges": "1400"
+    },
+    "expected": 0.02867424142709463,
+    "cluster": 2
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": "28",
+      "MonthlyCharges": "60",
+      "TotalCharges": "1680"
+    },
+    "expected": 0.11877989244816783,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Electronic check",
+      "tenure": "31",
+      "MonthlyCharges": "64",
+      "TotalCharges": "1984"
+    },
+    "expected": 0.29225022547143054,
+    "cluster": 1
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "Two year",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "TechSupport": "No internet service",
+      "PaymentMethod": "Mailed check",
+      "tenure": "34",
+      "MonthlyCharges": "68",
+      "TotalCharges": "2312"
+    },
+    "expected": 0.026166803844962203,
+    "cluster": 2
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": "37",
+      "MonthlyCharges": "72",
+      "TotalCharges": "2664"
+    },
+    "expected": 0.23708344044038668,
+    "cluster": 4
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": "40",
+      "MonthlyCharges": "76",
+      "TotalCharges": "3040"
+    },
+    "expected": 0.08613785177551621,
+    "cluster": 3
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Two year",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "TechSupport": "No internet service",
+      "PaymentMethod": "Electronic check",
+      "tenure": "43",
+      "MonthlyCharges": "80",
+      "TotalCharges": "3440"
+    },
+    "expected": 0.03517054010351541,
+    "cluster": 3
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Mailed check",
+      "tenure": "46",
+      "MonthlyCharges": "84",
+      "TotalCharges": "3864"
+    },
+    "expected": 0.10956068395560867,
+    "cluster": 3
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Bank transfer (automatic)",
+      "tenure": "49",
+      "MonthlyCharges": "88",
+      "TotalCharges": "4312"
+    },
+    "expected": 0.19063947282727456,
+    "cluster": 3
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "Two year",
+      "InternetService": "No",
+      "OnlineSecurity": "No internet service",
+      "TechSupport": "No internet service",
+      "PaymentMethod": "Credit card (automatic)",
+      "tenure": "52",
+      "MonthlyCharges": "92",
+      "TotalCharges": "4784"
+    },
+    "expected": 0.021979169895598737,
+    "cluster": 3
+  },
+  {
+    "row": {
+      "SeniorCitizen": "0",
+      "Dependents": "No",
+      "Contract": "Month-to-month",
+      "InternetService": "DSL",
+      "OnlineSecurity": "No",
+      "TechSupport": "No",
+      "PaymentMethod": "Electronic check",
+      "tenure": "55",
+      "MonthlyCharges": "96",
+      "TotalCharges": "5280"
+    },
+    "expected": 0.31073761661512134,
+    "cluster": 3
+  },
+  {
+    "row": {
+      "SeniorCitizen": "1",
+      "Dependents": "Yes",
+      "Contract": "One year",
+      "InternetService": "Fiber optic",
+      "OnlineSecurity": "Yes",
+      "TechSupport": "Yes",
+      "PaymentMethod": "Mailed check",
+      "tenure": "58",
+      "MonthlyCharges": "100",
+      "TotalCharges": "5800"
+    },
+    "expected": 0.09180531098941029,
+    "cluster": 3
+  }
+]

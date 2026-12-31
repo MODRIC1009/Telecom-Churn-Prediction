@@ -1,116 +1,78 @@
-# 📉 Telecom Customer Churn Prediction
+﻿# GulfSignal · GCC telecom intelligence
 
-An end-to-end machine learning pipeline that predicts customer churn for a telecom company — covering exploratory data analysis, feature engineering, model training, evaluation, and deployment as a web application. The goal is to flag customers at high risk of leaving so the business can act with proactive retention strategies before revenue is lost.
+[Open GulfSignal](https://modric1009.github.io/Telecom-Churn-Prediction/) · [Coverage](https://modric1009.github.io/Telecom-Churn-Prediction/#coverage) · [Compare plans](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) · [Retention lab](https://modric1009.github.io/Telecom-Churn-Prediction/#retention) · [Measured results](docs/RESULTS.md)
 
-<p align="left">
-  <img src="https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Model-Random%20Forest-2E8B57" alt="Model">
-  <img src="https://img.shields.io/badge/Accuracy-79%25-brightgreen" alt="Accuracy">
-  <img src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit">
-  <img src="https://img.shields.io/badge/status-active-success" alt="Status">
-</p>
+![GulfSignal market overview](docs/dashboard.png)
 
----
+Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
-## 📖 Overview
+## Try the dashboard
 
-This project builds a complete machine learning pipeline to predict customer churn in a telecom company. It includes exploratory data analysis, feature engineering, model training and evaluation, and deployment as a working web application — taking the project from raw data all the way to a usable prediction tool.
+Run with Node 24 from this project directory.
 
----
+~~~sh
+npm ci
+npm run build
+npm start
+~~~
 
-## ❓ Problem Statement
+Open [the local dashboard](http://127.0.0.1:4183). For the prebuilt Windows bundle, extract the archive and run Start-GulfSignal.cmd with Node installed. For development run npm run dev. The static site is in out/. Serve only that directory. The Dockerfile is an optional static build.
 
-Customer churn leads to significant revenue loss for subscription-based businesses. By predicting which customers are likely to churn, telecom companies can:
+1. Select the UAE on the Gulf map. Change the year and click a metric to change the trend. The full annual panel is available through Export data.
+2. In Forecasts compare a held-out market against the previous year and a three-year trend. The eight historical trials and the experimental 2026 estimate have different purposes.
+3. Try the predictor, set a comparison baseline and change contract or support. The contributions explain score changes in log odds.
+4. Download the sample CSV in Batch scoring, import it and export the ranked results. Browser processing supports 10,000 rows and 5 MB. Keep customer identifiers out of files. Use fictional examples for public demos.
+5. Change campaign cost and lift in Retention studio. The default scenario reaches 5,000 people, with 400 assumed additional saves and AED 40,000 incremental profit. These are scenario inputs and outputs.
+6. Move the Model lab threshold to explore false positives and missed churners. Review calibration and subgroup results.
 
-- Improve retention strategies
-- Reduce customer acquisition costs
-- Increase customer lifetime value
+## Source coverage
 
----
+* Six Gulf economies and five [World Development Indicators](https://data.worldbank.org/) from 2000 through 2025. Telecommunications data from ITU via World Bank. Population from World Bank. Filtered and transformed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 2025 total is 102,072,027 mobile subscriptions. Missing values remain blank in exports. Trends use contiguous observations and the regional table shows all six countries for comparison.
+* The provider directory includes brands, virtual operators and physical networks. It is a starting inventory, not an exhaustive current licence register. Pricing examples include prepaid, postpaid, visitor and data offers. Their commercial terms are dated snapshots, not live availability. See lib/catalog.ts, lib/plans.ts and app/roaming.tsx for provider links. Always recheck current pricing. Ooredoo FY2025 commercial KPIs are from its [investor report](https://www.ooredoo.com/wp-content/uploads/2026/02/1.0-presentation-FY-2025_Final.pdf#page=34).
+* The map uses generalized [Natural Earth geography via World Atlas](https://github.com/topojson/world-atlas). Recreate it with node scripts/map.cjs. Marker positions are illustrative.
+* The separate churn exercise uses the original 7,043-customer sample. No GCC operator customer records are inferred or included. See [model design, assumptions and limitations](docs/MODEL.md).
 
-## 🗂️ Dataset
+## Reproduce the research
 
-**Telco Customer Churn Dataset**
+Use Python 3.14 in an isolated environment. The dashboard needs no Python process. For the optional Streamlit interface and notebooks install requirements.txt instead of requirements-core.txt. The original scripts and README versions are archived under legacy/. Running old training code can replace the historical pickle. GulfSignal never loads that pickle.
 
-Contains customer information including:
-- Demographics
-- Account details
-- Services subscribed
-- Monthly and total charges
-- Churn status
+~~~sh
+python -m pip install -r requirements-core.txt
+python train_model.py
+python -m backend.experiments
+python -m backend.market
+python -m pytest tests -q
+python -m uvicorn backend.api:app --host 127.0.0.1
+~~~
 
----
+The optional local API documents its contract at [localhost:8000/docs](http://127.0.0.1:8000/docs). Rebuild the static site after regenerating JSON. Use python -m backend.refresh only to stage a candidate WDI refresh. The command contacts the public World Bank API. Review the staged changes before replacing any snapshot.
 
-## 🧠 Machine Learning Approach
+For browser tests run npm run build, npx playwright install chromium and npm test. If a compatible browser is installed, GULF_CHROMIUM can point to its executable. The public-repository workflow runs tests without deployment. A local build is sufficient for all dashboard features.
 
-1. Data cleaning and preprocessing
-2. Exploratory data analysis (EDA)
-3. Feature encoding
-4. Train-test split
-5. Model training using Random Forest
-6. Performance evaluation
-7. Model deployment
+## Release 2 · research and decision tools
 
----
+| Workspace | What you can investigate |
+| --- | --- |
+| Coverage | Compare 332 national population coverage records across 2G to 5G. Missing country-years remain visible. |
+| Operator comparison | Select two to four brands. Published figures retain their own currency and customer definitions. |
+| Plans and roaming | Compare up to four offers and model the cost of whole renewal cycles. A separate trip calculator checks single passes for eligible Saudi and Omani lines. |
+| Model lab | Inspect 12 boosting configurations, sigmoid calibration, threshold costs and cumulative capture. |
+| Value and retention | Change monthly cancellation assumptions, estimate discounted payback, analyze an aggregate survival cohort and optimize a shared budget across disjoint audiences. |
+| Batch monitoring | Compare a local file's score distribution against the training reference. No customer file goes to an API in the dashboard. |
+| Feedback | Inspect English and Arabic keywords and negation. The examples are synthetic. The rules have no measured accuracy on representative GCC reviews. |
 
-## 📊 Model Performance
+The population coverage extract in lib/coverage.json is adapted from [UN SDG 9.c.1](https://unstats.un.org/sdgs/metadata/files/Metadata-09-0C-01.pdf), sourced from ITU and national authorities. It retains reporting sources, notes and estimate flags and is distributed here under [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). See [ITU DataHub terms](https://datahub.itu.int/about/). National signal reach is different from operator-specific coverage or speed.
 
-| Metric              | Value                          |
-|----------------------|---------------------------------|
-| Algorithm            | Random Forest Classifier       |
-| Accuracy             | 79% |
-| Recall (churners)    | 46% |
-| Evaluation Metrics   | Accuracy, Precision, Recall, F1-score, Confusion Matrix |
+## Operations
 
----
+The public repository runs checks on main and pull requests. A monthly public-source check stages revisions under .tmp and flags differences for human review. Run python -m backend.monitor to reproduce this check. Tariffs and investor disclosures need manual rechecking. No workflow automatically approves new data, retrains a deployed model or uses a paid runner. See [release instructions](docs/RELEASE.md).
 
-## 💡 Key Business Insights
+## Boundaries and future work
 
-- Month-to-month contract customers have the highest churn rate
-- Higher monthly charges correlate with increased churn risk
-- Customers with shorter tenure are more likely to churn
-- Long-term contracts significantly reduce churn
-- Customers without add-on services churn more often
+Arabic navigation, RTL layouts and core controls are included. Some technical labels, tariff notes and category names remain in English. The public data snapshot does not establish real-time coverage, plan availability, subscriber identity or causal campaign effects. A broader verified operator registry and price history, independent dated outcomes, eligible intervention data and permitted multilingual text would support deeper research. Keep individual scoring, published market aggregates and simulated interventions separate.
 
----
+## Local market audit
 
-## 📈 Exploratory Data Analysis
+Run `python -m backend.audit` to materialize 780 country-year indicator slots in `.tmp/gcc.sqlite`. The observations table records source vintages. The review table flags gaps and annual growth outside the median of the last five observed growth rates by more than both ten percentage points and three scaled median absolute deviations. A flag invites investigation of the reporting series and does not establish a network failure. No customer data goes into this database.
 
-Saved plots are available in [`outputs/plots/`](outputs/plots/), including:
-
-- Churn distribution
-- Monthly charges vs. churn
-- Tenure vs. churn
-- Contract type vs. churn
-- Feature importance
-
----
-
-## 🛠️ Technologies Used
-
-| Category         | Tools                                   |
-|--------------------|-------------------------------------------|
-| Language          | Python                                    |
-| Data Handling     | Pandas, NumPy                             |
-| Machine Learning  | Scikit-learn                              |
-| Deployment        | Streamlit                                 |
-| Visualization     | Matplotlib, Seaborn                       |
-
----
-
-## 🗺️ Future Improvements
-
-- [ ] Hyperparameter tuning
-- [ ] Model comparison (XGBoost, Logistic Regression)
-- [ ] Customer segmentation
-- [ ] Real-time data integration
-- [ ] Dashboard with business KPIs
-
----
-
-## 👤 Author
-
-**Nihal**
-B.Tech IT Student · Aspiring Data Science Intern
-
----
+[Arabic mobile preview](docs/mobile-ar.png)

@@ -1,0 +1,24 @@
+name: Check published indicators
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 4 2 * *'
+permissions:
+  contents: read
+jobs:
+  review:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install -r requirements-core.txt
+      - run: python -m backend.monitor
+      - if: always()
+        run: |
+          if test -e .tmp/revisions.json; then head -c 10000 .tmp/revisions.json; fi

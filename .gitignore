@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+*.log
+.tmp/
+*.duckdb
+outputs/models/*.joblib
+GulfSignal-local.zip

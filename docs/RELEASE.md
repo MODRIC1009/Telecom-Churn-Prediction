@@ -1,0 +1,32 @@
+# GulfSignal 2 release
+
+Build from main with Node 24 and Python 3.14. Install requirements-core.txt in a fresh virtual environment. Run npm ci and python -m pytest tests -q. Use npx playwright install chromium to install the browser if needed. Keep raw data and uploaded CSVs outside the web export.
+
+## Static builds
+
+In PowerShell, run the following commands from the repository root. Check each exit code before continuing.
+
+~~~powershell
+npm run build
+npm test
+$env:GULF_PAGES = "1"
+npm run build
+npm test
+node scripts/notices.cjs
+python scripts/package_local.py
+Remove-Item Env:GULF_PAGES
+~~~
+
+The ordinary export goes to out. The repository-prefixed export goes to .tmp/pages. The Playwright config selects the matching local server. Never publish the source checkout as a website. Publish only the tested .tmp/pages contents, including an empty .nojekyll file, at the root of the gh-pages branch. Use a separate checkout of that branch for updates and preserve history. The Pages site uses branch publishing. Validate the root document, styles, JS chunks and direct hash links after publishing. If a release fails, revert the release commit in gh-pages and wait for the previous build to finish. Source pushes do not automatically replace the website.
+
+## Data and operation
+
+The site runs from static files. The optional FastAPI service is for local use. No production credentials, marketing tools, paid data feeds or cloud inference are needed. Public-repository workflows use standard GitHub-hosted Linux runners. If moving to a private project, review Pages and Actions availability before changing settings. The source monitor writes into .tmp. A changed observation requires review and a fresh release. It never sends campaigns or processes customer files.
+
+## Evidence inventory
+
+* 28 directory entries include brands and subsidiaries. No provider count is used as a population weight. The comparison tool shows dashes for undisclosed or unverified KPIs. Cross-group totals are not comparable.
+* 157 tariff examples from 19 market and brand combinations, plus nine roaming passes for Saudi and Omani lines. Each quote links to the provider. Archive date 31 December 2026. Some tariff documents predate this review. Listed fees can differ in tax treatment and eligibility. A whole-cycle annual scenario can buy days extending beyond day 365.
+* The local file tools do not persist uploads. Language preference is stored in the browser. Site hosting still receives normal page requests. Always remove personal data before analysis.
+* Automated browser checks cover the primary workflows, desktop and Arabic mobile navigation. The release has no external accessibility certification. Provider names, original terminology, some research tables and file validation details use English.
+* This research project is independent of the carriers and regulators. Public reports are linked for verification. Their publication does not imply permission to reproduce entire source documents.
