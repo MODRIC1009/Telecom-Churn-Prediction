@@ -8,6 +8,9 @@ Explore GCC telecommunications markets, compare mobile packages and investigate 
 
 ## Try the dashboard
 
+* [Batch scoring → Carrier validation](https://modric1009.github.io/Telecom-Churn-Prediction/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider, download the synthetic CSV and load it to try the workflow. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
+* [Plan finder](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) accepts additional provider quotes for the current session. Choose the market first and expand **Compare a current provider quote**. The date is the entry date. Local quotes link to the directory homepage and do not update or verify the published catalogue.
+
 Run with Node 24 from this project directory.
 
 ~~~sh

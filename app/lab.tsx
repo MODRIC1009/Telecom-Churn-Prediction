@@ -1,3 +1,4 @@
+import { CarrierLab } from "./carrier";
 import { Optimize, Monitor, Tuning } from "./tools";
 import { useState } from "react";
 import Papa from "papaparse";
@@ -173,6 +174,23 @@ export function Predict() {
 }
 type Output = { row: number; score: number; cluster: number };
 export function Batch() {
+  const [carrier, toggle] = useState(false);
+  const t = useT();
+  return (
+    <>
+      <div className="toolbar">
+        <button aria-pressed={!carrier} onClick={() => toggle(false)}>
+          {t("Sample model", "نموذج العينة")}
+        </button>
+        <button aria-pressed={carrier} onClick={() => toggle(true)}>
+          {t("Carrier validation", "تقييم نموذج المشغل")}
+        </button>
+      </div>
+      {carrier ? <CarrierLab /> : <SampleBatch />}
+    </>
+  );
+}
+function SampleBatch() {
   const [results, set] = useState<Output[]>([]),
     [error, fail] = useState(""),
     [busy, lock] = useState(false),

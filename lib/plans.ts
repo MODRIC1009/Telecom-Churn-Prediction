@@ -163,8 +163,9 @@ export function shortlist(
   minutes: number,
   days: number,
   visitors: boolean,
+  catalogue: Plan[] = plans,
 ) {
-  return plans
+  return catalogue
     .filter(
       (p) =>
         p.c === c &&

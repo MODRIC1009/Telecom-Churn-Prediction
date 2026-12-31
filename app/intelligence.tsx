@@ -341,7 +341,9 @@ export function Finder({ code, pick }: Props) {
     [brand, F] = useState(""),
     [cart, C] = useState<Plan[]>([]),
     [sort, S] = useState("price");
-  const list = shortlist(code, b, g, m, d, visitor).filter(
+  const [quotes, update] = useState<Plan[]>([]);
+  const catalogue = [...quotes, ...plans];
+  const list = shortlist(code, b, g, m, d, visitor, catalogue).filter(
     (p) =>
       (!brand || p.brand === brand) &&
       (kind === "all" ||
@@ -382,7 +384,7 @@ export function Finder({ code, pick }: Props) {
           <tbody>
             {rows.map((p) => (
               <tr
-                key={p.brand + p.name + p.days}
+                key={p.brand + p.name + p.days + p.detail}
                 className={cart.includes(p) ? "selected" : ""}
               >
                 <td>
@@ -462,7 +464,9 @@ export function Finder({ code, pick }: Props) {
           >
             <option value="">{t("All providers", "كل الشركات")}</option>
             {Array.from(
-              new Set(plans.filter((p) => p.c === code).map((p) => p.brand)),
+              new Set(
+                catalogue.filter((p) => p.c === code).map((p) => p.brand),
+              ),
             ).map((a) => (
               <option key={a}>{a}</option>
             ))}
@@ -527,6 +531,130 @@ export function Finder({ code, pick }: Props) {
           )}
         </small>
       </section>
+
+      <section>
+        <details key={code}>
+          <summary>
+            {t("Compare a current provider quote", "مقارنة عرض حالي من المشغل")}
+          </summary>
+          <p>
+            {t(
+              "Enter a regular offer from the provider. Local quotes are unverified and disappear when leaving this page. Use 0 days for monthly billing and −1 for unlimited minutes.",
+              "أدخل عرضاً عادياً من المشغل. العروض المحلية غير موثقة وتختفي عند مغادرة الصفحة. أدخل ٠ يوم للفوترة الشهرية و−١ للدقائق المفتوحة.",
+            )}
+          </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              const data = new FormData(e.currentTarget);
+              const [brand, domain] =
+                networks[code][Number(data.get("network"))];
+              const days = Number(data.get("days")),
+                price = Number(data.get("price"));
+              const quote: Plan = {
+                c: code,
+                brand,
+                name: String(data.get("title")).trim(),
+                url: "https://" + domain,
+                gb: Number(data.get("gb")),
+                price,
+                minutes: Number(data.get("minutes")),
+                days,
+                annual: price * (days ? Math.ceil(365 / days) : 12),
+                visitor: false,
+                detail:
+                  (data.has("post") ? "Postpaid · " : "") +
+                  "Local quote #" +
+                  (quotes.length + 1) +
+                  " · " +
+                  new Date().toISOString().slice(0, 10),
+              };
+              update([quote, ...quotes]);
+              B(0);
+              G(0);
+              M(0);
+              D(0);
+              K("all");
+              F(brand);
+              S("price");
+              e.currentTarget.reset();
+            }}
+          >
+            <div className="grid fields">
+              <label>
+                {t("Quote provider", "مشغل العرض")}
+                <select name="network">
+                  {networks[code].map(([name], i) => (
+                    <option key={name} value={i}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("Offer name", "اسم العرض")}
+                <input name="title" required pattern=".*\S.*" maxLength={50} />
+              </label>
+              <label>
+                {unit}
+                <input
+                  name="price"
+                  type="number"
+                  min=".001"
+                  max="100000"
+                  step=".001"
+                  required
+                />
+              </label>
+              <label>
+                GB
+                <input
+                  name="gb"
+                  type="number"
+                  min=".001"
+                  max="100000"
+                  step=".001"
+                  required
+                />
+              </label>
+              <label>
+                {t("Minutes", "الدقائق")}
+                <input
+                  name="minutes"
+                  type="number"
+                  min="-1"
+                  max="1000000"
+                  required
+                />
+              </label>
+              <label>
+                {t("Days", "الأيام")}
+                <input name="days" type="number" min="0" max="365" required />
+              </label>
+            </div>
+            <div className="toolbar">
+              <label>
+                <input name="post" type="checkbox" />
+                {t("Postpaid", "مفوتر")}
+              </label>
+              <button>{t("Add quote", "إضافة العرض")}</button>
+              {quotes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    update([]);
+                    C(cart.filter((x) => plans.includes(x)));
+                    F("");
+                  }}
+                >
+                  {t("Clear all local quotes", "مسح كل العروض المحلية")} (
+                  {quotes.length})
+                </button>
+              )}
+            </div>
+          </form>
+        </details>
+      </section>
       {cart.length > 0 && (
         <section>
           <div className="row">
@@ -541,7 +669,7 @@ export function Finder({ code, pick }: Props) {
       <section>
         <h3>
           {list.length} {t("matches", "نتيجة")} · {plans.length}{" "}
-          {t("offers across six markets", "عرض في ستة أسواق")}
+          {t("published offers across six markets", "عرض في ستة أسواق")}
         </h3>
         {list.length ? (
           table(list)
