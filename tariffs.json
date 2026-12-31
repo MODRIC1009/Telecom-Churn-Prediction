@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-31T22:59:20.301Z",
+  "checked": "2026-12-31T23:34:35.482Z",
   "quotes": [
     [
       "OMN",
@@ -617,6 +617,14 @@
       5000,
       30,
       215
+    ],
+    [
+      "BHR",
+      "Batelco",
+      16,
+      500,
+      30,
+      7.8
     ],
     [
       "OMN",
@@ -1269,7 +1277,7 @@
     ],
     [
       "https://www.batelco.com/monthly-local-package",
-      "manual"
+      "rendered"
     ],
     [
       "https://www.bh.zain.com/Renew-More-%26-Get-More",
