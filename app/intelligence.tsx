@@ -1,3 +1,4 @@
+import { evidence, evidenceCsv, archiveURL } from "../lib/evidence";
 import { applyReport } from "../lib/feed";
 import { Disclosures } from "./disclosures";
 import { useState } from "react";
@@ -387,6 +388,10 @@ export function Finder({ code, pick }: Props) {
     }
   }
 
+  const manual = evidence.filter((x) => x.method === "Manual").length;
+  const machine = evidence.filter(
+    (x) => x.method === "PDF" || x.method === "HTML",
+  ).length;
   const list = shortlist(code, b, g, m, d, visitor, catalogue).filter(
     (p) =>
       (!brand || p.brand === brand) &&
@@ -453,6 +458,18 @@ export function Finder({ code, pick }: Props) {
                   </a>
                   <br />
                   <small>{t(p.detail, localTerms(p.detail))}</small>
+                  {published.includes(p) &&
+                    evidence[published.indexOf(p)].method !== "Missing" &&
+                    !feed?.extracted.has(published.indexOf(p)) && (
+                      <small style={{ display: "block" }}>
+                        <a href={evidence[published.indexOf(p)].source}>
+                          {evidence[published.indexOf(p)].method === "Manual"
+                            ? t("Manual review", "مراجعة يدوية")
+                            : t("Archived extraction", "استخراج مؤرشف")}{" "}
+                          · 2027-01-01 ↗
+                        </a>
+                      </small>
+                    )}
                   {feed &&
                     published.includes(p) &&
                     !p.detail.includes(" · Web ") &&
@@ -599,6 +616,13 @@ export function Finder({ code, pick }: Props) {
 
       <section>
         <div className="toolbar">
+          <button
+            onClick={() =>
+              download("gulfsignal-evidence.csv", evidenceCsv(feed))
+            }
+          >
+            {t("Download price evidence", "تنزيل أدلة الأسعار")} ↓
+          </button>
           <button disabled={checking} onClick={refresh}>
             {checking
               ? t("Checking…", "جارٍ الفحص…")
@@ -621,6 +645,26 @@ export function Finder({ code, pick }: Props) {
             "يحمّل آخر تقرير عام من غيت هب ويمسح المفضلة. تتحدث العروض المتطابقة فقط وتبقى الأسعار الأخرى كما نُشرت.",
           )}
         </p>
+        <details>
+          <summary>
+            {t("Source review", "مراجعة المصادر")} · {machine + manual}/
+            {plans.length} · 2027-01-01
+          </summary>
+          <p>
+            {t(
+              "Dubai review date. Published terms can change. The daily check runs separately and covers a subset. Your local quotes are excluded from this export.",
+              "تاريخ المراجعة بتوقيت دبي. قد تتغير الشروط المنشورة. يشمل الفحص اليومي مجموعة فرعية. لا يشمل التصدير العروض المحلية.",
+            )}
+          </p>
+          <div className="toolbar">
+            <a href={archiveURL}>
+              {machine} {t("archived extractions", "نتيجة مؤرشفة")} ↗
+            </a>
+            <span>
+              {manual} {t("manual readings", "مراجعة يدوية")}
+            </span>
+          </div>
+        </details>
         {failed && (
           <p role="alert">
             {t(

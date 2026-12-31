@@ -4,6 +4,8 @@
 
 The 2025 rolling comparison uses 12 market and release pairs in Qatar, Kuwait and Oman. Previous-report persistence had the smallest mean absolute error at 0.333 percentage points. Pooled Ridge scored 0.505 and the same period last year scored 0.583. For this sample, use the previous disclosure as the benchmark to beat. The series is small and rounded, with overlapping reporting windows. These results describe aggregate reports only. See the [source-linked observations](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) and [method](MODEL.md#aggregate-disclosure-experiment).
 
+The [Q1 2026 commercial KPI slide](https://www.ooredoo.com/wp-content/uploads/2026/05/ORDS_Presentation-Q1-2026.pdf#page=30) reports 5% mobile churn in Qatar, 2% in Kuwait and 2% in Oman. Applying the previously published model through FY 2025 gave estimates of 5.89%, 2.18% and 3.11%. Across these three observations, the same quarter last year had the lowest error at 0.333 percentage points. Previous-report persistence scored 0.667 and Ridge scored 0.725. This is a retrospective test on a later report and is too small to choose a production model.
+
 ## Annual mobile subscription backtests
 
 Mean absolute error in subscriptions across eight one-year predictions, 2018 to 2025. Each transfer model excluded the target country from fitting. Smaller errors are better.

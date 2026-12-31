@@ -262,8 +262,10 @@ async function renderSources(results) {
         if (
           !resp?.ok() ||
           (new URL(page.url()).origin !== new URL(row.url).origin &&
-            !(new URL(row.url).hostname === "www.batelco.com" &&
-              new URL(page.url()).origin === "https://batelco.com"))
+            !(
+              new URL(row.url).hostname === "www.batelco.com" &&
+              new URL(page.url()).origin === "https://batelco.com"
+            ))
         )
           continue;
         for (let i = 0; i < 10; i++) {
@@ -330,6 +332,10 @@ async function run() {
     quotes,
     sources,
   };
+  // Reject ambiguous or inconsistent matches before replacing the public feed.
+  const validated = require("../.tmp/quotes/feed.js").applyReport(report);
+  if (!validated.count)
+    throw Error("No extracted offers. Previous report retained.");
   fs.writeFileSync(".tmp/tariffs.json", JSON.stringify(report, null, 2) + "\n");
   const summary = [
     "## Public price checks",

@@ -8,11 +8,13 @@ Explore GCC telecommunications markets, compare mobile packages and investigate 
 
 ## Public source checks
 
-[Compare operators](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) includes a separate, rolling test on 24 Ooredoo mobile churn disclosures in Qatar, Kuwait and Oman. The figures describe markets. The [methodology](docs/MODEL.md) explains why they cannot validate personal risk.
+[Compare operators](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) includes a separate, rolling test on 27 Ooredoo mobile churn observations through Q1 2026 in Qatar, Kuwait and Oman. The figures describe markets. The [methodology](docs/MODEL.md) explains why they cannot validate personal risk.
 
 [Plan finder](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) includes 190 published examples and [roaming](https://modric1009.github.io/Telecom-Churn-Prediction/#roaming) has 16 passes. Each of the 28 directory entries has a domestic, visitor or roaming example. There is no claim of a complete current price list or registry.
 
-Use **Load daily price check** in Plan finder to fetch a public JSON report from GitHub. The report updates matching prices for this session only. The Web marker shows the check date. Expand the result for source status. Prices without the marker remain archived. [Daily monitor runs](https://github.com/MODRIC1009/Telecom-Churn-Prediction/actions/workflows/tariffs.yml) can be delayed or interrupted. No customer records are sent.
+Use **Download price evidence** to audit the 190 published offers. Each includes a dated source, plus separate daily results when loaded. The 1 January 2027 Dubai review combined 154 machine extractions and 36 manual checks against public provider listings. It covers the listed sample. It does not guarantee renewal terms, current availability or exhaustive market coverage.
+
+Use **Load daily price check** in Plan finder to fetch a public JSON report from GitHub. The report updates matching prices for this session only. The Web or PDF marker shows the check date. Expand the result for source status. Prices without the marker remain archived. [Daily monitor runs](https://github.com/MODRIC1009/Telecom-Churn-Prediction/actions/workflows/tariffs.yml) can be delayed or interrupted. No customer records are sent.
 
 ## Try the dashboard
 

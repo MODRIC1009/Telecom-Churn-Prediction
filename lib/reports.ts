@@ -33,6 +33,11 @@ export const disclosures: [string, string, number[]][] = [
     [6, 2, 3],
   ],
   ["FY 2025", presentation, [6, 2, 3]],
+  [
+    "Q1 2026",
+    base + "2026/05/ORDS_Presentation-Q1-2026.pdf#page=30",
+    [5, 2, 2],
+  ],
 ];
 const avg = (a: number[]) => a.reduce((s, v) => s + v, 0) / a.length;
 // Predict a subsequent disclosure, never an individual outcome.

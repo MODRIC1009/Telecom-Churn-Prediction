@@ -49,9 +49,17 @@ The feedback tool normalizes Arabic diacritics and selected letter forms, counts
 
 ## Aggregate disclosure experiment
 
-The Compare view links each row to Ooredoo's commercial KPI slide. The data consist of rounded mobile churn percentages for Qatar, Kuwait and Oman in Q1, H1, nine-month and full-year releases in 2024 and 2025. These are reported snapshots with potentially overlapping measurement windows. Do not subtract the series to construct quarterly rates.
+The Compare view links each row to Ooredoo's commercial KPI slide. The data consist of rounded mobile churn percentages for Qatar, Kuwait and Oman in Q1, H1, nine-month and full-year releases in 2024 and 2025, plus Q1 2026. These are reported snapshots with potentially overlapping measurement windows. Do not subtract the series to construct quarterly rates.
 
 At each 2025 release the model fits one pooled linear regression on all earlier adjacent release pairs, using the previous figure alone. The objective is the sum of squared percentage-point errors plus the squared slope. The unpenalized intercept centers the fit. No target-period information is used. Compare with the immediately previous disclosure and the same reporting period one year earlier. The four rolling origins yield twelve errors per method, weighted equally. This small retrospective comparison cannot establish generalization to other networks, future reports or individual subscribers.
+
+The 2026 check holds Q1 2026 out of fitting. It applies the [existing estimator](https://github.com/MODRIC1009/Telecom-Churn-Prediction/blob/bcd95c9/lib/reports.ts) without retuning. Its three errors are shown separately from the 2025 backtest.
+
+## Tariff evidence
+
+The immutable data/tariff-review.json is the [public capture](https://github.com/MODRIC1009/Telecom-Churn-Prediction/blob/2d4a9c6211d555b717d2344ae6f9bff80439f4be/tariffs.json) from 31 December 2026 at 22:56 UTC, 1 January in Dubai. Validation replays this capture at its original timestamp for the archive only. lib/evidence.ts records separate readings of operator pages for the remaining offers, including indexed pages that may predate review. The checks compare the fee, data, minutes and validity under the catalogue's assumptions. A zero duration denotes monthly billing. Promotions are excluded where identified. Where the catalogue assumes a billing cycle, confirm it with the provider. Review dates do not establish when the provider last changed its offer.
+
+The CSV omits local entries. Blank daily prices mean no match in the loaded report or no report loaded. Daily differences use the offer's own currency. Daily coverage varies with the collection location and site availability. Check individual source links before purchase.
 
 ## Public tariff monitor
 

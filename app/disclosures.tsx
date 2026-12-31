@@ -3,14 +3,16 @@ import { useT } from "./common";
 export function Disclosures() {
   const t = useT(),
     checks = evaluateReports();
+  const priorYear = checks.slice(0, 4),
+    next = checks[4];
   const mae = (k: "ridge" | "last" | "season") =>
-    (checks.reduce((s, r) => s + r[k], 0) / checks.length).toFixed(3);
+    (priorYear.reduce((s, r) => s + r[k], 0) / priorYear.length).toFixed(3);
   return (
     <section>
       <h3>
         {t(
-          "Ooredoo · mobile churn over eight reports",
-          "أوريدو · مغادرة مشتركي الهاتف عبر ثمانية تقارير",
+          "Ooredoo · mobile churn over nine reports",
+          "أوريدو · مغادرة مشتركي الهاتف عبر تسعة تقارير",
         )}
       </h3>
       <p>
@@ -56,10 +58,26 @@ export function Disclosures() {
         {mae("last")} · {t("Same period last year", "نفس الفترة العام الماضي")}{" "}
         {mae("season")}
       </p>
+      <h4>
+        {t(
+          "Q1 2026 · held-out report",
+          "الربع الأول ٢٠٢٦ · اختبار على تقرير لاحق",
+        )}
+      </h4>
+      <p>
+        {t(
+          "Mean absolute error in percentage points",
+          "متوسط الخطأ المطلق بالنقاط المئوية",
+        )}{" "}
+        · Ridge {next.ridge.toFixed(3)} ·{" "}
+        {t("Previous report", "التقرير السابق")} {next.last.toFixed(3)} ·{" "}
+        {t("Same period last year", "نفس الفترة العام الماضي")}{" "}
+        {next.season.toFixed(3)}
+      </p>
       <small>
         {t(
-          "Lower is better. Twelve comparisons across three markets. The pooled model learns from successive published rates. Rounded figures and overlapping reporting periods limit interpretation. This measures aggregate disclosure accuracy only.",
-          "الأقل أفضل. ١٢ مقارنة عبر ثلاثة أسواق. يتعلم النموذج من المعدلات المنشورة المتعاقبة. التقريب وتداخل الفترات يحدان من التفسير. القياس يخص دقة توقع المعدلات الإجمالية فقط.",
+          "Lower is better. Twelve comparisons in 2025 and three in Q1 2026. The last estimates use data through FY 2025. The pooled model learns from successive published rates. Rounded figures and overlapping reporting periods limit interpretation. This measures aggregate disclosure accuracy only.",
+          "الأقل أفضل. ١٢ مقارنة في ٢٠٢٥ وثلاث في الربع الأول من ٢٠٢٦. تعتمد التقديرات الأخيرة على بيانات حتى نهاية ٢٠٢٥. يتعلم النموذج من المعدلات المنشورة المتعاقبة. التقريب وتداخل الفترات يحدان من التفسير. القياس يخص دقة توقع المعدلات الإجمالية فقط.",
         )}
       </small>
     </section>

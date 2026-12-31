@@ -39,8 +39,8 @@ test("prices must match the exact offer, source and freshness constraints", () =
 test("rolling pooled fit excludes the predicted release", () => {
   const rows = disclosures.map((x) => x[2]);
   const expected = evaluateReports();
-  expect(expected.length).toBe(4);
-  for (let i = 4; i < 8; i++)
+  expect(expected.length).toBe(5);
+  for (let i = 4; i < 9; i++)
     expect(
       evaluateReports(rows.map((r, j) => (i === j ? [1, 9, 2] : r)))[i - 4]
         .estimate,
@@ -49,8 +49,9 @@ test("rolling pooled fit excludes the predicted release", () => {
     "MAE",
     ["ridge", "last", "season"].map(
       (k) =>
-        expected.reduce((s, r) => s + r[k as "ridge" | "last" | "season"], 0) /
-        4,
+        expected
+          .slice(0, 4)
+          .reduce((s, r) => s + r[k as "ridge" | "last" | "season"], 0) / 4,
     ),
   );
 });
