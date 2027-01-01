@@ -17,7 +17,37 @@ export function Board({
 }) {
   const t = useT(),
     [tiles, set] = useState<Tile[]>([]),
-    [drag, move] = useState(-1);
+    [drag, move] = useState(-1),
+    [title, name] = useState(""),
+    [saved, update] = useState<{ name: string; tiles: Tile[] }[]>([]);
+  useEffect(() => {
+    try {
+      const a = JSON.parse(localStorage.getItem("gsLayouts") || "[]");
+      if (Array.isArray(a))
+        update(
+          a
+            .filter(
+              (o) =>
+                typeof o.name === "string" &&
+                Array.isArray(o.tiles) &&
+                o.tiles.every(
+                  (r: Tile) =>
+                    codes.includes(r.code) &&
+                    Number.isInteger(r.k) &&
+                    r.k >= 0 &&
+                    r.k < 5,
+                ),
+            )
+            .slice(0, 12),
+        );
+    } catch {}
+  }, []);
+  function persist(a: typeof saved) {
+    update(a);
+    try {
+      localStorage.setItem("gsLayouts", JSON.stringify(a));
+    } catch {}
+  }
   useEffect(() => {
     try {
       const rows = JSON.parse(localStorage.getItem("gsBoard") || "[]");
@@ -70,6 +100,37 @@ export function Board({
           "ثبّت المؤشر والسوق المختارين واسحب للترتيب. السنة موحدة والحفظ محلي.",
         )}
       </p>
+      <div className="toolbar">
+        <input
+          aria-label={t("Layout name", "اسم التخطيط")}
+          placeholder={t("Layout name", "اسم التخطيط")}
+          maxLength={40}
+          value={title}
+          onChange={(e) => name(e.target.value)}
+        />
+        <button
+          disabled={
+            !title.trim() ||
+            !tiles.length ||
+            saved.some((r) => r.name === title.trim()) ||
+            saved.length >= 12
+          }
+          onClick={() => {
+            persist([...saved, { name: title.trim(), tiles }]);
+            name("");
+          }}
+        >
+          {t("Save layout", "حفظ التخطيط")}
+        </button>
+      </div>
+      {saved.map((o) => (
+        <div key={o.name} className="toolbar">
+          <button onClick={() => save(o.tiles)}>{o.name}</button>
+          <button onClick={() => persist(saved.filter((b) => b !== o))}>
+            {t("Delete layout", "حذف التخطيط")}
+          </button>
+        </div>
+      ))}
       <div className="grid two">
         {tiles.map(({ code: c, k, wide }, i) => {
           const series = Array.from(

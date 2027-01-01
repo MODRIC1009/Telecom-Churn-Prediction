@@ -130,6 +130,7 @@ export default function Page() {
 function Shell({ toggle }: { toggle: () => void }) {
   const t = useT(),
     [page, set] = useState(0),
+    [route, keyRoute] = useState(""),
     [open, menu] = useState(false),
     [code, pick] = useState<Code>("ARE");
   const labels = [
@@ -157,7 +158,12 @@ function Shell({ toggle }: { toggle: () => void }) {
   ];
   useEffect(() => {
     const read = () => {
-      set(Math.max(0, pages.indexOf(location.hash.slice(1))));
+      keyRoute(location.hash);
+      set(Math.max(0, pages.indexOf(location.hash.slice(1).split("?")[0])));
+      const market = new URLSearchParams(location.hash.split("?")[1]).get(
+        "market",
+      ) as Code;
+      if (codes.includes(market)) pick(market);
       menu(false);
       window.scrollTo(0, 0);
     };
@@ -211,7 +217,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 3.0</small>
+            <small>GulfSignal / 4.0</small>
           </div>
         </div>
       </aside>
@@ -281,10 +287,10 @@ function Shell({ toggle }: { toggle: () => void }) {
           {
             [
               <Overview key="o" {...props} />,
-              <Directory key="d" {...props} />,
+              <Directory key={"d" + route} {...props} />,
               <Compare key="compare" />,
               <Coverage key="coverage" {...props} />,
-              <Finder key="p" {...props} />,
+              <Finder key={"p" + route} {...props} />,
               <Travel key="travel" />,
               <Forecast key="f" {...props} />,
               <Predict key="c" />,
@@ -297,7 +303,7 @@ function Shell({ toggle }: { toggle: () => void }) {
               <Atlas key="atlas" {...props} />,
               ...pages
                 .slice(15)
-                .map((id) => <Desk key={id} id={id} {...props} />),
+                .map((id) => <Desk key={id + route} id={id} {...props} />),
             ][page]
           }
           <footer>

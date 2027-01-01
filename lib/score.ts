@@ -52,6 +52,9 @@ export function score(row: Row) {
   return {
     risk: 1 / (1 + Math.exp(-logit)),
     terms,
+    values,
+    logit,
+    distance: Math.min(...dist),
     base,
     segment: 1 + dist.indexOf(Math.min(...dist)),
   };

@@ -1,0 +1,134 @@
+.confidence4 {
+  border-inline-start: 3px solid #1ca89b;
+  margin: 15px 0;
+  padding: 12px;
+  background: #1aa58a12;
+  border-radius: 8px;
+}
+.confidence4 p {
+  margin: 5px 0;
+}
+.finder3 > button {
+  margin-top: 12px;
+}
+.contrast body {
+  --blue: #003db7;
+  --muted: #283956;
+  --border: #54627a;
+  color: #07152b;
+  background: #fff;
+  --sheet: white;
+}
+.contrast.night body {
+  --blue: #8fe4ff;
+  --muted: #e9f6ff;
+  --border: #95a5ba;
+  color: #fff;
+  background: #000;
+  --sheet: #040d19;
+}
+.contrast :is(button, select, input, section, .card) {
+  border: 2px solid currentColor;
+}
+.contrast a {
+  text-decoration: underline;
+}
+.contrast .planet,
+.contrast .map {
+  color: #fff;
+}
+.contrast :focus-visible {
+  outline: 4px double #e57716;
+}
+.planet canvas[aria-hidden="true"] {
+  z-index: 0;
+}
+.planet canvas[aria-label] {
+  z-index: 1;
+}
+.planet .orbitControls,
+.planet .orbitLegend {
+  z-index: 2;
+}
+.planet:fullscreen {
+  border-radius: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marketPick,
+  .card,
+  button.primary {
+    transition:
+      transform 0.2s ease,
+      background 0.2s,
+      border-color 0.2s;
+  }
+  .marketPick:hover,
+  button.primary:hover {
+    transform: translateY(-2px);
+  }
+  .launch:before {
+    animation: flow4 28s linear infinite;
+  }
+  @keyframes flow4 {
+    to {
+      background-position: 76px 38px;
+    }
+  }
+}
+@media (max-width: 620px) {
+  .studio3 h3 {
+    overflow-wrap: anywhere;
+  }
+  .studio3 .stack3 {
+    overflow-wrap: anywhere;
+  }
+  .studio3 .stack3 > * {
+    max-width: 100%;
+  }
+}
+
+@media screen {
+  .onlyPrint {
+    display: none;
+  }
+}
+@media print {
+  .executive button,
+  .studio3 .toolbar {
+    display: none;
+  }
+  .executive {
+    break-before: page;
+  }
+  .executive p {
+    color: #111;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.studio3 .stack3 > * {
+  min-width: 0;
+}
+.studio3 table button {
+  color: var(--blue);
+}
+
+@media screen {
+  .visual {
+    max-width: 100%;
+  }
+}
+.confidence4 small {
+  display: block;
+  line-height: 1.6;
+}
+.studio3 .scroll3 {
+  scrollbar-width: thin;
+}
+.launchText .row {
+  isolation: isolate;
+}

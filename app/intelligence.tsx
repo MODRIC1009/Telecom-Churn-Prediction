@@ -342,7 +342,10 @@ export function Finder({ code, pick }: Props) {
     [m, M] = useState(0),
     [d, D] = useState(28),
     [visitor, V] = useState(false),
-    [brand, F] = useState(""),
+    [brand, F] = useState(() => {
+      const b = new URLSearchParams(location.hash.split("?")[1]).get("brand");
+      return plans.some((p) => p.c === code && p.brand === b) ? b! : "";
+    }),
     [cart, C] = useState<Plan[]>([]),
     [sort, S] = useState("price");
   const [quotes, update] = useState<Plan[]>([]);

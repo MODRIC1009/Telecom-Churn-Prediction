@@ -6,7 +6,11 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
-## GulfSignal 3.0
+## GulfSignal 4.0
+
+[Release guide](docs/ROADMAP.md) · [Forecast ranges](https://gulfsignal.vercel.app/#forecast) · [Uplift experiment](https://gulfsignal.vercel.app/#twin) · [Model reliability](https://gulfsignal.vercel.app/#frontier)
+
+Compare national network reach in WebGL or on the flat map. Audit a second model family, explore a randomized retail benchmark and export a seven-slide briefing. The [release guide](docs/ROADMAP.md) records the assumptions, coverage limits and reproduction steps.
 
 Try the [rotating globe](https://gulfsignal.vercel.app/#atlas) and choose a market, then open the [briefing studio](https://gulfsignal.vercel.app/#desk) to compare indicators, pin dashboard widgets or export an illustrated slide. Use Ctrl+K to find a workspace.
 

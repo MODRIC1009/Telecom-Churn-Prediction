@@ -1,3 +1,6 @@
+import { WhatIf } from "./whatif";
+import { Decisions } from "./decision";
+import { Confidence } from "./evidence";
 import { PublicStudy } from "./benchmark";
 import { CarrierLab } from "./carrier";
 import { Optimize, Monitor, Tuning } from "./tools";
@@ -137,6 +140,7 @@ export function Predict() {
           </small>
           <h2>{pct(result.risk)}</h2>
           <progress max={1} value={result.risk} />
+          <Confidence result={result} />
           <p>
             {(diff * 100).toFixed(1)}{" "}
             {t(
@@ -189,6 +193,7 @@ export function Predict() {
           </small>
         </section>
       </div>
+      <WhatIf row={r} labels={labels} />
     </>
   );
 }
@@ -475,6 +480,7 @@ export function Retention() {
         </section>
       </div>
       <Optimize />
+      <Decisions />
     </>
   );
 }

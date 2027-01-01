@@ -1,6 +1,6 @@
 {
   "name": "gulfsignal",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "GCC telecom markets and customer retention research",
   "scripts": {
     "dev": "next dev --webpack",

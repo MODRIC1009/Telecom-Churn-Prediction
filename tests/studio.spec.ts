@@ -32,7 +32,9 @@ test("explore 3D markets, keyboard navigation and models", async ({ page }) => {
   await page.keyboard.press("Control+k");
   await page.getByRole("searchbox").fill("arena");
   await page.keyboard.press("Enter");
-  await expect(page.getByText("CatBoost", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("cell", { name: "CatBoost", exact: true }),
+  ).toBeVisible();
   await page.locator(".studio3 input").first().fill("67");
   await expect(page.getByText(/67%/).first()).toBeVisible();
   await page.getByLabel("Toggle theme").click();
@@ -52,17 +54,13 @@ test("briefing and private tabular exports", async ({ page }) => {
     if (name === "PowerPoint") await dl.saveAs(".tmp/brief-test.pptx");
   }
   await page.goto("./#profile");
-  await page
-    .locator("input[type=file]")
-    .setInputFiles({
-      name: "sample.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(
-        Object.keys(example).join(",") +
-          "\n" +
-          Object.values(example).join(","),
-      ),
-    });
+  await page.locator("input[type=file]").setInputFiles({
+    name: "sample.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(
+      Object.keys(example).join(",") + "\n" + Object.values(example).join(","),
+    ),
+  });
   await page.getByRole("button", { name: "Score compatible rows" }).click();
   await expect(page.getByText(/1 scored/)).toBeVisible();
 });

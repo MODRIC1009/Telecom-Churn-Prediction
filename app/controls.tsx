@@ -12,6 +12,8 @@ import {
   Play,
 } from "lucide-react";
 import { useT } from "./common";
+import { plans } from "../lib/plans";
+import { codes, markets, networks } from "../lib/catalog";
 import dynamic from "next/dynamic";
 import type { Code } from "../lib/catalog";
 const Atlas = dynamic(() => import("./atlas"), { ssr: false });
@@ -22,7 +24,7 @@ export function Hero({ code, pick }: { code: Code; pick: (c: Code) => void }) {
       <Atlas code={code} pick={pick} mini />
       <div className="launchText">
         <small>
-          GULFSIGNAL &nbsp; / &nbsp; 03 &nbsp; &nbsp; • &nbsp; &nbsp; GCC
+          GULFSIGNAL &nbsp; / &nbsp; 04 &nbsp; &nbsp; • &nbsp; &nbsp; GCC
         </small>
         <h2>
           {t("Six markets.", "ستة أسواق.")}
@@ -107,7 +109,7 @@ export function Controls({
     }
     function remember() {
       try {
-        const a = location.hash.slice(1),
+        const a = location.hash.slice(1).split("?")[0],
           list = Array.from(
             new Set([
               a,
@@ -121,6 +123,10 @@ export function Controls({
       } catch {}
     }
     try {
+      document.documentElement.classList.toggle(
+        "contrast",
+        localStorage.getItem("gsContrast") === "1",
+      );
       const dark = localStorage.getItem("gsTheme") === "night";
       set(dark);
       document.documentElement.classList.toggle("night", dark);
@@ -135,6 +141,29 @@ export function Controls({
       window.removeEventListener("tour", begin);
     };
   }, []);
+  const results =
+    q.trim().length >= 2
+      ? [
+          ...codes.flatMap((c) =>
+            networks[c].map(([brand]) => ({
+              label: markets[c][0] + " " + markets[c][1] + " · " + brand,
+              page: "operators",
+              brand,
+              c,
+            })),
+          ),
+          ...plans.map((p) => ({
+            label: p.c + " · " + p.brand + " · " + p.name + " · " + p.gb + "GB",
+            page: "plans",
+            brand: p.brand,
+            c: p.c,
+          })),
+        ]
+          .filter((o) => o.label.toLowerCase().includes(q.trim().toLowerCase()))
+          .slice(0, 10)
+      : [];
+  const link = (r: (typeof results)[number]) =>
+    "#" + r.page + "?market=" + r.c + "&brand=" + encodeURIComponent(r.brand);
   const hits = pages
     .filter((p, i) =>
       (p + " " + labels[i]).toLowerCase().includes(q.trim().toLowerCase()),
@@ -144,7 +173,7 @@ export function Controls({
     <>
       <button
         className="wide"
-        aria-label="Collapse navigation"
+        aria-label={t("Collapse navigation", "طي القائمة")}
         onClick={() => document.body.classList.toggle("fold")}
       >
         <PanelLeft size={16} />
@@ -166,7 +195,7 @@ export function Controls({
         {night ? <Sun size={16} /> : <Moon size={16} />}
       </button>
       <button
-        aria-label="Presentation"
+        aria-label={t("Presentation", "عرض تقديمي")}
         className="wide"
         onClick={() => document.body.classList.toggle("present")}
       >
@@ -186,8 +215,8 @@ export function Controls({
             value={q}
             onChange={(e) => query(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && hits[0]) {
-                location.hash = hits[0];
+              if (e.key === "Enter" && (hits[0] || results[0])) {
+                location.hash = hits[0] || link(results[0]);
                 dialog.current?.close();
               }
             }}
@@ -199,11 +228,28 @@ export function Controls({
             <X size={15} />
           </button>
         </div>
-        {!hits.length && <p>{t("No matching workspace", "لا توجد نتائج")}</p>}
+        <button
+          onClick={() => {
+            const on = document.documentElement.classList.toggle("contrast");
+            try {
+              localStorage.setItem("gsContrast", on ? "1" : "0");
+            } catch {}
+          }}
+        >
+          {t("Toggle high contrast", "تباين عالٍ")}
+        </button>
+        {!results.length && !hits.length && (
+          <p>{t("No matching workspace", "لا توجد نتائج")}</p>
+        )}
         {hits.map((p) => (
           <a href={"#" + p} key={p} onClick={() => dialog.current?.close()}>
             {labels[pages.indexOf(p)]}{" "}
             <small>{recent.includes(p) ? t("Recent", "حديث") : "↗"}</small>
+          </a>
+        ))}
+        {results.map((r, i) => (
+          <a key={i} href={link(r)} onClick={() => dialog.current?.close()}>
+            {r.label}
           </a>
         ))}
       </dialog>
@@ -212,7 +258,7 @@ export function Controls({
           <b>{step + 1}/6</b>
           {tour[step][1]}
           <button
-            aria-label="Next tour step"
+            aria-label={t("Next tour step", "التالي")}
             onClick={() => {
               if (step === 5) next(-1);
               else {
@@ -223,7 +269,10 @@ export function Controls({
           >
             <ChevronRight />
           </button>
-          <button aria-label="End tour" onClick={() => next(-1)}>
+          <button
+            aria-label={t("End tour", "إنهاء الجولة")}
+            onClick={() => next(-1)}
+          >
             <X size={16} />
           </button>
         </div>

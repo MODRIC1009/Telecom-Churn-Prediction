@@ -1,6 +1,15 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { geoOrthographic, geoPath, geoGraticule10, geoDistance } from "d3-geo";
+import { Geography } from "./charts";
+import { renderer } from "../lib/planet";
+import coverage from "../lib/coverage.json";
+import {
+  geoMercator,
+  geoOrthographic,
+  geoPath,
+  geoGraticule10,
+  geoDistance,
+} from "d3-geo";
 import { feature } from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 import { codes, Code, markets, networks } from "../lib/catalog";
@@ -38,6 +47,10 @@ export default function Atlas({
 }) {
   const t = useT(),
     ref = useRef<HTMLCanvasElement>(null),
+    gpu = useRef<HTMLCanvasElement>(null),
+    engine = useRef<ReturnType<typeof renderer>>(undefined),
+    [webgl, enable] = useState(false),
+    [flat, mode] = useState(false),
     drag = useRef<number[]>([]),
     [angle, turn] = useState([51, 25]),
     [zoom, scale] = useState(mini ? 1 : 2.1),
@@ -52,7 +65,30 @@ export default function Atlas({
     if (!mini) scale(4);
   };
   const name = (c: Code) => t(markets[c][0], markets[c][1]);
-  const value = (c: Code) => panel[c][year][metric];
+  const value = (c: Code) =>
+    metric < 5
+      ? panel[c][year][metric]
+      : (coverage.rows.find(
+          (a) => a[0] === c && a[1] === year && a[2] === metric - 3,
+        )?.[3] as number | undefined);
+  useEffect(() => {
+    if (mini) return;
+    const el = gpu.current!;
+    function lost() {
+      enable(false);
+    }
+    el.addEventListener("webglcontextlost", lost);
+    try {
+      engine.current = renderer(el, countries, ids);
+      enable(!!engine.current);
+    } catch {
+      enable(false);
+    }
+    return () => {
+      engine.current?.dispose();
+      el.removeEventListener("webglcontextlost", lost);
+    };
+  }, [mini]);
   useEffect(() => {
     const obs = new ResizeObserver(([e]) =>
       resize([e.contentRect.width, e.contentRect.height]),
@@ -81,50 +117,77 @@ export default function Atlas({
     const x = w / 2,
       y = h / 2,
       r = Math.min(w, h) * 0.456 * zoom,
-      p = geoOrthographic()
+      p = (flat ? geoMercator() : geoOrthographic())
         .translate([x, y])
         .scale(r)
-        .rotate([-angle[0], -angle[1]])
+        .rotate(flat ? [0, 0] : [-angle[0], -angle[1]])
+        .center(flat ? [angle[0], angle[1]] : [0, 0])
         .precision(0.35),
       path = geoPath(p, ctx);
-    const sphere = { type: "Sphere" } as const;
-    const grad = ctx.createRadialGradient(
-      x - r * 0.25,
-      y - r * 0.35,
-      r * 0.1,
-      x,
-      y,
-      r,
+    const max = Math.max(1, ...codes.map((c) => value(c) ?? 0));
+    const colors = Object.fromEntries(
+      codes.map((c) => [
+        c,
+        mini
+          ? c === code
+            ? "#46e8d0"
+            : "#1e99ae"
+          : value(c) == null
+            ? "#657388"
+            : "hsl(" +
+              (194 - (26 * Number(value(c))) / max) +
+              ",69%," +
+              (30 + (29 * Number(value(c))) / max) +
+              "%)",
+      ]),
     );
-    grad.addColorStop(0, "#164e75");
-    grad.addColorStop(0.85, "#071e44");
-    grad.addColorStop(1, "#247fb1");
-    ctx.beginPath();
-    path(sphere);
-    ctx.shadowColor = "#109eea";
-    ctx.shadowBlur = 29;
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    for (const f of countries.features) {
-      const c = ids[Number(f.id)];
+    if (webgl && !flat) {
+      const g = gpu.current!;
+      if (g.width !== el.width || g.height !== el.height) {
+        g.width = el.width;
+        g.height = el.height;
+      }
+      engine.current?.paint(code, angle, r * d, colors);
+    } else {
+      const sphere = { type: "Sphere" } as const;
+      const grad = ctx.createRadialGradient(
+        x - r * 0.25,
+        y - r * 0.35,
+        r * 0.1,
+        x,
+        y,
+        r,
+      );
+      grad.addColorStop(0, "#164e75");
+      grad.addColorStop(0.85, "#071e44");
+      grad.addColorStop(1, "#247fb1");
       ctx.beginPath();
-      path(f);
-      ctx.fillStyle = c === code ? "#46e8d0" : c ? "#1e99ae" : "#21507a";
+      path(sphere);
+      ctx.shadowColor = "#109eea";
+      ctx.shadowBlur = 29;
+      ctx.fillStyle = grad;
       ctx.fill();
-      ctx.strokeStyle = c ? "#a1fff1" : "#5589ae";
-      ctx.lineWidth = c ? 1 : 0.48;
+      ctx.shadowBlur = 0;
+      for (const f of countries.features) {
+        const c = ids[Number(f.id)];
+        ctx.beginPath();
+        path(f);
+        ctx.fillStyle = colors[c] || "#21507a";
+        ctx.fill();
+        ctx.strokeStyle = c ? "#a1fff1" : "#5589ae";
+        ctx.lineWidth = c ? 1 : 0.48;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      path(grid);
+      ctx.strokeStyle = "#99cfff32";
+      ctx.lineWidth = 0.65;
       ctx.stroke();
     }
-    ctx.beginPath();
-    path(grid);
-    ctx.strokeStyle = "#99cfff32";
-    ctx.lineWidth = 0.65;
-    ctx.stroke();
     points.current = [];
-    const max = Math.max(1, ...codes.map((c) => value(c) ?? 0));
     for (const c of [...codes.filter((c) => c !== code), code]) {
-      if (geoDistance(angle as [number, number], center[c]) > 1.55) continue;
+      if (!flat && geoDistance(angle as [number, number], center[c]) > 1.55)
+        continue;
       const [a, b] = p(center[c])!;
       points.current.push([c, a, b]);
       const height = mini ? 0 : Math.sqrt((value(c) ?? 0) / max) * h * 0.14;
@@ -151,7 +214,7 @@ export default function Atlas({
         ctx.fillText(c, a, b - height - 15);
       }
     }
-  }, [angle, zoom, size, metric, year, code, mini]);
+  }, [angle, zoom, size, metric, year, code, mini, webgl, flat]);
   const globe = (
     <canvas
       ref={ref}
@@ -184,8 +247,44 @@ export default function Atlas({
   if (mini) return <div className="orb">{globe}</div>;
   return (
     <>
+      <div className="toolbar">
+        <button
+          aria-pressed={!flat}
+          onClick={() => {
+            mode(false);
+            turn([51, 25]);
+            scale(2.1);
+          }}
+        >
+          {webgl ? "WebGL" : "Globe"}
+        </button>
+        <button
+          aria-pressed={flat}
+          onClick={() => {
+            mode(true);
+            turn([51, 25]);
+            scale(5);
+          }}
+        >
+          {t("2D map", "خريطة مسطحة")}
+        </button>
+        <small>
+          {t(
+            "National aggregates · grey indicates missing data",
+            "قيم وطنية · الرمادي للبيانات المفقودة",
+          )}
+        </small>
+      </div>
       <div className="grid atlasGrid">
         <section className="planet">
+          <canvas
+            ref={gpu}
+            aria-hidden="true"
+            style={{
+              display: webgl && !flat ? "block" : "none",
+              pointerEvents: "none",
+            }}
+          />
           {globe}
           <div className="orbitControls">
             {[
@@ -222,13 +321,18 @@ export default function Atlas({
         </section>
         <section>
           <small className="eyebrow">
-            {t("Observed · World Bank / ITU", "بيانات البنك الدولي")}
+            {metric >= 5
+              ? "ITU · UN SDG 9.c.1 · CC BY-NC-SA 3.0 IGO"
+              : t("Observed · World Bank / ITU", "بيانات البنك الدولي")}
           </small>
           <h2>{name(code)}</h2>
           <select
             aria-label="Atlas indicator"
             value={metric}
-            onChange={(e) => set(+e.target.value)}
+            onChange={(e) => {
+              set(+e.target.value);
+              if (+e.target.value >= 5 && year > 2024) date(2024);
+            }}
           >
             {[
               t("Mobile subscriptions", "اشتراكات الجوال"),
@@ -236,6 +340,10 @@ export default function Atlas({
               t("Mobile per 100", "الجوال لكل مئة"),
               t("Internet %", "الإنترنت ٪"),
               t("Population", "السكان"),
+              ...[2, 3, 4, 5].map(
+                (g) =>
+                  g + "G · " + t("Population coverage %", "تغطية السكان ٪"),
+              ),
             ].map((n, i) => (
               <option key={i} value={i}>
                 {n}
@@ -276,6 +384,7 @@ export default function Atlas({
         />
         <b>{year}</b>
       </section>
+      <Geography code={code} pick={choose} year={year} date={date} />
     </>
   );
 }

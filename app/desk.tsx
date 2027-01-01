@@ -3,6 +3,9 @@ import { useState, useMemo } from "react";
 import { useT, download, pct, num, compact } from "./common";
 import { Code } from "../lib/catalog";
 import { simulate, policy, experiment } from "../lib/simulation";
+import { Reliability, Impact, Embedding } from "./evidence";
+import { Engineering } from "./engineering";
+import { RiskCurves } from "./charts";
 import { Inspector } from "./inspector";
 import study from "../lib/frontier.json";
 
@@ -20,13 +23,26 @@ export default function Desk({
   return (
     <div className="studio3">
       {id === "frontier" ? (
-        <Arena />
+        <>
+          <Arena />
+          <RiskCurves />
+          <Reliability />
+        </>
       ) : id === "segments" ? (
-        <Segments />
+        <>
+          <Segments />
+          <Embedding />
+        </>
       ) : id === "twin" ? (
-        <Twin />
+        <>
+          <Twin />
+          <Impact />
+        </>
       ) : id === "trust" ? (
-        <Trust />
+        <>
+          <Engineering />
+          <Trust />
+        </>
       ) : id === "profile" ? (
         <Profile />
       ) : (
@@ -91,7 +107,9 @@ function Arena() {
           <label>
             {t("Rank by", "الترتيب")}
             <select value={sort} onChange={(e) => order(e.target.value)}>
-              <option value="ap">Average precision</option>
+              <option value="ap">
+                {t("Average precision", "متوسط الدقة")}
+              </option>
               <option value="auc">ROC AUC</option>
               <option value="penalty">
                 {t("Weighted errors", "تكلفة الأخطاء")}
@@ -104,21 +122,21 @@ function Arena() {
             <thead>
               <tr>
                 {[
-                  "Model",
+                  t("Model", "النموذج"),
                   "AP",
                   "ROC AUC",
-                  "95% CI",
+                  t("95% CI", "فاصل الثقة ٩٥٪"),
                   "Δ AUC vs logistic · 95%",
                   "Brier",
-                  "Log loss",
-                  "Precision",
-                  "Recall",
+                  t("Log loss", "الخسارة اللوغاريتمية"),
+                  t("Precision", "الدقة"),
+                  t("Recall", "الاستدعاء"),
                   "F1",
                   "TP",
                   "FP",
                   "FN",
                   "TN",
-                  "Cost",
+                  t("Cost", "التكلفة"),
                 ].map((h) => (
                   <th key={h}>{h}</th>
                 ))}
@@ -362,7 +380,23 @@ function Segments() {
 function Twin() {
   const t = useT(),
     defaults = [4, 1, 90, 20, 100000, 24, 1],
-    [v, change] = useState(defaults),
+    [v, change] = useState(() => {
+      const a = new URLSearchParams(location.hash.split("?")[1])
+        .get("s")
+        ?.split(",")
+        .map(Number);
+      return a?.length === 7 &&
+        a.every(
+          (x, i) =>
+            Number.isFinite(x) &&
+            x >= [0, -3, 0, 1, 0, 3, 0][i] &&
+            x <= [20, 10, 500, 200, 1000000, 60, 6][i],
+        ) &&
+        Number.isInteger(a[5])
+        ? a
+        : defaults;
+    }),
+    [shared, share] = useState(""),
     [history, record] = useState<number[][]>([]),
     [redo, stash] = useState<number[][]>([]),
     [h, l, m, c, b, n, u] = v;
@@ -383,6 +417,29 @@ function Twin() {
       <div className="grid two">
         <section>
           <h3>{t("Subscriber lifecycle", "دورة حياة المشترك")}</h3>
+          <div className="toolbar">
+            <button
+              onClick={() => {
+                const url =
+                  location.origin +
+                  location.pathname +
+                  "#twin?s=" +
+                  v.join(",");
+                share(url);
+                navigator.clipboard?.writeText(url).catch(() => {});
+              }}
+            >
+              {t("Share scenario", "مشاركة السيناريو")}
+            </button>
+            {shared && (
+              <input
+                aria-label="Scenario URL"
+                readOnly
+                value={shared.split("?")[0] + "?s=" + v.join(",")}
+                onFocus={(e) => e.target.select()}
+              />
+            )}
+          </div>
           {[
             t("Monthly churn %", "المغادرة الشهرية ٪"),
             t("Monthly reduction (points)", "انخفاض شهري بالنقاط"),
@@ -568,9 +625,9 @@ function Twin() {
             <thead>
               <tr>
                 <th>%</th>
-                <th>Uplift</th>
-                <th>Risk</th>
-                <th>Random</th>
+                <th>{t("Uplift", "الأثر")}</th>
+                <th>{t("Risk", "الخطر")}</th>
+                <th>{t("Random", "عشوائي")}</th>
               </tr>
             </thead>
             <tbody>

@@ -1,3 +1,4 @@
+import { ForecastRange } from "./evidence";
 import { plans } from "../lib/plans";
 import { passList } from "../lib/passes";
 import Papa from "papaparse";
@@ -19,8 +20,10 @@ import model from "../lib/model.json";
 type Props = { code: Code; pick: (c: Code) => void };
 export function Directory({ code, pick }: Props) {
   const t = useT(),
-    [q, search] = useState(""),
-    [all, toggle] = useState(true);
+    [q, search] = useState(
+      () => new URLSearchParams(location.hash.split("?")[1]).get("brand") || "",
+    ),
+    [all, toggle] = useState(!location.hash.includes("?market="));
   const directory = (all ? codes : [code]).flatMap((c) =>
     networks[c]
       .filter(([name]) => name.toLowerCase().includes(q.trim().toLowerCase()))
@@ -173,6 +176,9 @@ export function Forecast({ code, pick }: Props) {
   ];
   return (
     <>
+      <div className="studio3">
+        <ForecastRange key={code} code={code} />
+      </div>
       <div className="toolbar">
         <Country code={code} onChange={pick} />
         {t(

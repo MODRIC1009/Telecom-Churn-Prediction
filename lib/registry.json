@@ -1,0 +1,15 @@
+{
+  "incumbent": "Logistic",
+  "challenger": "Additive boosting",
+  "candidateValidation": 0.1375084177625766,
+  "validationGain": 0.0010777608053359755,
+  "mode": "review only",
+  "artifacts": {
+    "lib/model.json": "5fb75464b6765029e4a1d97d3458fa7bfce318caf92e1a8089142a7edc741b6c",
+    "lib/experiments.json": "10a295ee99c26835e411f4d635be718cc5adff756349a6572ef4adc6ede7c14c",
+    "lib/frontier.json": "09f5e3200f08ac5632a406629fe017b1d91518d072a2ba9adec1d72f6d25129b",
+    "lib/explain.json": "01caaaf2f35d1710b04aa2ebedf55de2d260fdc8615e39c8a596366e326bbd7a",
+    "lib/reliability.json": "ad2002ddda0d77c86d73d84aba79b63e1af4debf363768208da29f96d553f578",
+    "tests/parity.json": "7ec89f8973b591e72af89e1b7581eb1effb3e00a14fd3239a76ffb72ad3f2e84"
+  }
+}

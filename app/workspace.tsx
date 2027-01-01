@@ -1,4 +1,7 @@
 "use client";
+import { MonitorOutcomes } from "./monitoring";
+import audit from "../lib/reliability.json";
+import { Executive, useReport, LocalWriter, extraQuery } from "./writer";
 import { Correlations } from "./inspector";
 import { Board } from "./board";
 import { useState, useEffect, useRef } from "react";
@@ -150,7 +153,9 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
     [year, date] = useState(2025),
     [metric, set] = useState(0),
     [q, ask] = useState(""),
-    [reply, answer] = useState(""),
+    [reply, display] = useState(""),
+    [history, keep] = useState<string[]>([]),
+    [scope, selectScope] = useState<Code[]>([]),
     [pinned, pin] = useState<Code[]>([]),
     [h, horizon] = useState(1),
     graph = useRef<SVGSVGElement>(null);
@@ -182,6 +187,11 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
     }))
     .sort((a, b) => Number(b.value) - Number(a.value));
   const max = Math.max(...rows.map((r) => r.value ?? 0), 1);
+  const sections = useReport(code, year, metric, labels[metric]);
+  function answer(v: string) {
+    if (reply) keep([...history.slice(-4), reply]);
+    display(v);
+  }
   function respond() {
     const text = q.toLowerCase(),
       when = text.match(/\b(?:200\d|201\d|202[0-5])\b/g)?.map(Number) ?? [year];
@@ -193,6 +203,13 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
           "\\b" + (c === "ARE" ? "(?:uae|emirates)" : c.toLowerCase()) + "\\b",
         ).test(text),
     );
+    const current = all.length ? all[0] : code;
+    const special = extraQuery(q, current, t("en", "ar") === "ar");
+    if (special) {
+      pick(current);
+      answer(special);
+      return;
+    }
     const k = /internet|انترنت|إنترنت/.test(text)
       ? 3
       : /broadband|ثابت/.test(text)
@@ -203,7 +220,11 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
             ? 2
             : /mobile|جوال|هاتف/.test(text)
               ? 0
-              : -1;
+              : reply &&
+                  (/20[0-9]{2}|growth|and |what about|نمو|ماذا/.test(text) ||
+                    all.length > 0)
+                ? metric
+                : -1;
     if (k < 0 || /20(?:2[6-9]|[3-9]\d)/.test(text)) {
       answer(
         t(
@@ -216,7 +237,13 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
     const y = when.at(-1)!,
       first = when.length > 1 ? when[0] : y - 1,
       change = when.length > 1 || /growth|change|نمو|تغير/.test(text);
-    const list = (all.length ? all : codes)
+    const selected = all.length
+      ? all
+      : /all|gcc|الخليج/.test(text) || !scope.length
+        ? codes
+        : scope;
+    selectScope(selected);
+    const list = selected
       .map((c) => {
         const a = panel[c][y][k],
           b = panel[c][first]?.[k];
@@ -285,6 +312,44 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
       w: 12.67,
       h: 6.34,
     });
+    for (const [title, body] of sections) {
+      const page = deck.addSlide();
+      page.background = { color: "081E3E" };
+      page.addText(
+        "GULFSIGNAL   /   " + new Date().toISOString().slice(0, 10),
+        {
+          x: 0.8,
+          y: 0.5,
+          w: 11.6,
+          h: 0.35,
+          fontSize: 13,
+          bold: true,
+          color: "60DECC",
+        },
+      );
+      page.addText(title, {
+        x: 0.8,
+        y: 1.15,
+        w: 11.6,
+        h: 0.8,
+        fontSize: 31,
+        bold: true,
+        color: "FFFFFF",
+        rtlMode: document.documentElement.dir === "rtl",
+      });
+      page.addText(body, {
+        x: 0.8,
+        y: 2.2,
+        w: 11.6,
+        h: 4.8,
+        valign: "top",
+        breakLine: true,
+        fontSize: 20,
+        color: "CBE5FF",
+        fit: "shrink",
+        rtlMode: document.documentElement.dir === "rtl",
+      });
+    }
     await deck.writeFile({ fileName: "GulfSignal.pptx" });
   }
   const values: number[] = [];
@@ -318,7 +383,25 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
           />
           <button className="primary">{t("Calculate", "احسب")}</button>
         </form>
+        {history.map((a, i) => (
+          <p key={i}>
+            <small>{a}</small>
+          </p>
+        ))}
         <p role="status">{reply}</p>
+        <small>
+          {t(
+            "Follow up with a year or country. Or ask about a forecast, default churn score or campaign budget in AED.",
+            "تابع بعام أو سوق أو اسأل عن توقع أو خطر المغادرة أو ميزانية حملة.",
+          )}
+        </small>
+        {reply && (
+          <>
+            <LocalWriter key={reply} facts={reply} />
+            <a href="#sources">{t("Evidence", "الأدلة")}</a> ·{" "}
+            <a href="#twin">{t("Simulate", "محاكاة")}</a>
+          </>
+        )}
       </section>
       <section>
         <div className="toolbar">
@@ -453,6 +536,7 @@ export function Brief({ code, pick }: { code: Code; pick: (c: Code) => void }) {
           </p>
         )}
       </section>
+      <Executive sections={sections} />
       <Board code={code} metric={metric} labels={labels} year={year} />
     </>
   );
@@ -464,7 +548,7 @@ export function Profile() {
     [message, fail] = useState(""),
     [mapping, map] = useState<Record<string, string>>({}),
     [output, result] = useState<
-      { row: number; risk: number; cluster: number }[]
+      { row: number; risk: number; cluster: number; review: boolean }[]
     >([]),
     [invalid, reject] = useState(0);
   const headers = rows[0] || [],
@@ -535,7 +619,12 @@ export function Profile() {
       );
       try {
         const s = score(row);
-        out.push({ row: i + 1, risk: s.risk, cluster: s.segment });
+        out.push({
+          row: i + 1,
+          risk: s.risk,
+          cluster: s.segment,
+          review: s.distance > audit.limit,
+        });
       } catch {}
     }
     result(out);
@@ -572,11 +661,11 @@ export function Profile() {
                 <thead>
                   <tr>
                     {[
-                      "Field",
-                      "Missing",
-                      "Unique",
-                      "Median",
-                      "IQR outliers",
+                      t("Field", "الحقل"),
+                      t("Missing", "مفقود"),
+                      t("Unique", "فريد"),
+                      t("Median", "الوسيط"),
+                      t("IQR outliers", "قيم متطرفة"),
                     ].map((k) => (
                       <th key={k}>{k}</th>
                     ))}
@@ -662,6 +751,14 @@ export function Profile() {
               </button>
             )}
           </section>
+          {output.length > 0 && (
+            <MonitorOutcomes
+              key={JSON.stringify(mapping)}
+              rows={output}
+              records={body}
+              headers={headers}
+            />
+          )}
         </>
       )}
     </>

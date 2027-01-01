@@ -110,11 +110,11 @@ export function Inspector() {
             <thead>
               <tr>
                 {[
-                  "Group",
-                  "Level",
+                  t("Group", "المجموعة"),
+                  t("Level", "الفئة"),
                   "n",
-                  "Mean score",
-                  "Observed",
+                  t("Mean score", "متوسط الدرجة"),
+                  t("Observed", "فعلي"),
                   "FPR",
                   "FNR",
                 ].map((k) => (
