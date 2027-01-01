@@ -368,7 +368,7 @@ export function Finder({ code, pick }: Props) {
     fail(false);
     try {
       const response = await fetch(
-        "https://raw.githubusercontent.com/MODRIC1009/Telecom-Churn-Prediction/gh-pages/tariffs.json",
+        "https://raw.githubusercontent.com/MODRIC1009/Telecom-Churn-Prediction/tariff-feed/tariffs.json",
         {
           credentials: "omit",
           cache: "no-store",

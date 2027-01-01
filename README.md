@@ -1,6 +1,6 @@
 ﻿# GulfSignal · GCC telecom intelligence
 
-[Open GulfSignal](https://gulfsignal.vercel.app/) · [Coverage](https://gulfsignal.vercel.app/#coverage) · [Compare plans](https://gulfsignal.vercel.app/#plans) · [Retention lab](https://gulfsignal.vercel.app/#retention) · [Measured results](docs/RESULTS.md) · [GitHub Pages backup](https://modric1009.github.io/Telecom-Churn-Prediction/)
+[Open GulfSignal](https://gulfsignal.vercel.app/) · [Coverage](https://gulfsignal.vercel.app/#coverage) · [Compare plans](https://gulfsignal.vercel.app/#plans) · [Retention lab](https://gulfsignal.vercel.app/#retention) · [Measured results](docs/RESULTS.md)
 
 ![GulfSignal market overview](docs/dashboard.png)
 

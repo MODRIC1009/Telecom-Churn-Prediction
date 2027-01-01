@@ -23,11 +23,11 @@ python scripts/package_local.py
 Remove-Item Env:GULF_PAGES
 ~~~
 
-The ordinary export goes to out. The repository-prefixed export goes to .tmp/pages. The Playwright config selects the matching local server. Never publish the source checkout as a website. Publish only the tested .tmp/pages contents, including an empty .nojekyll file, at the root of the gh-pages branch. Use a separate checkout of that branch for updates and preserve history. The Pages site uses branch publishing. Validate the root document, styles, JS chunks and direct hash links after publishing. If a release fails, revert the release commit in gh-pages and wait for the previous build to finish. Source pushes do not automatically replace the website.
+The ordinary export goes to out. The repository-prefixed export goes to .tmp/pages. The Playwright config selects the matching local server. Vercel publishes the ordinary export from main at https://gulfsignal.vercel.app/. Leave GULF_PAGES unset on Vercel. Check the production build and direct hash links after deployment. The tariff-feed branch holds only tariffs.json and is excluded from Vercel builds. GitHub Pages is disabled.
 
 ## Data and operation
 
-The site runs from static files. The optional FastAPI service is for local use. No production credentials, marketing tools, paid data feeds or cloud inference are needed. Public-repository workflows use standard GitHub-hosted Linux runners. If moving to a private project, review Pages and Actions availability before changing settings. The source monitor writes into .tmp. A changed observation requires review and a fresh release. It never sends campaigns or processes customer files.
+The site runs from static files. The optional FastAPI service is for local use. No production credentials, marketing tools, paid data feeds or cloud inference are needed. Public-repository workflows use standard GitHub-hosted Linux runners. If moving to a private project, review Vercel and Actions availability before changing settings. The source monitor writes into .tmp. A changed observation requires review and a fresh release. It never sends campaigns or processes customer files.
 
 ## Evidence inventory
 
