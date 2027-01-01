@@ -6,3 +6,8 @@
 !tsconfig.json
 !next.config.mjs
 !package*.json
+
+!scripts/
+!scripts/offline.cjs
+!public/
+!public/**

@@ -1,0 +1,20 @@
+{
+  "name": "GulfSignal · GCC Telecom Intelligence",
+  "short_name": "GulfSignal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07162e",
+  "theme_color": "#07162e",
+  "icons": [
+    {
+      "src": "/icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

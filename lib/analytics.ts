@@ -120,7 +120,17 @@ export function drift(scores: number[]) {
       q = (n + 0.5) / (scores.length + 5);
     return { reference: p, batch: q, term: (q - p) * Math.log(q / p) };
   });
-  return { bins: changes, psi: changes.reduce((a, b) => a + b.term, 0) };
+  return {
+    bins: changes,
+    js: changes.reduce(
+      (a, { reference: p, batch: q }) =>
+        a +
+        (p * Math.log2((2 * p) / (p + q)) + q * Math.log2((2 * q) / (p + q))) /
+          2,
+      0,
+    ),
+    psi: changes.reduce((a, b) => a + b.term, 0),
+  };
 }
 
 const normalize = (s: string) =>

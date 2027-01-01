@@ -1,4 +1,15 @@
 "use client";
+import { Hero, Controls } from "./controls";
+import dynamic from "next/dynamic";
+import {
+  Orbit,
+  Microscope,
+  SlidersHorizontal,
+  ShieldCheck,
+  ChartNetwork,
+  PanelsTopLeft,
+  FolderSearch,
+} from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
@@ -44,6 +55,8 @@ import { Voice, Lifetime } from "./tools";
 import { Travel } from "./roaming";
 import { Directory, Forecast, Sources } from "./markets";
 import { Predict, Batch, Retention, Research } from "./lab";
+const Atlas = dynamic(() => import("./atlas"), { ssr: false });
+const Desk = dynamic(() => import("./desk"));
 const pages = [
   "overview",
   "operators",
@@ -59,6 +72,13 @@ const pages = [
   "feedback",
   "research",
   "sources",
+  "atlas",
+  "frontier",
+  "twin",
+  "trust",
+  "segments",
+  "desk",
+  "profile",
 ];
 const icons = [
   LayoutDashboard,
@@ -75,6 +95,13 @@ const icons = [
   MessagesSquare,
   FlaskConical,
   Database,
+  Orbit,
+  Microscope,
+  SlidersHorizontal,
+  ShieldCheck,
+  ChartNetwork,
+  PanelsTopLeft,
+  FolderSearch,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -120,6 +147,13 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("Feedback", "آراء العملاء"),
     t("Model lab", "مختبر النماذج"),
     t("Data sources", "مصادر البيانات"),
+    t("Gulf explorer", "مجسم الخليج"),
+    t("Model arena", "مقارنة النماذج"),
+    t("Decision simulator", "محاكاة القرار"),
+    t("Trust centre", "مركز الثقة"),
+    t("Segmentation", "التجميع"),
+    t("Briefing studio", "استوديو التقارير"),
+    t("Dataset studio", "تحليل البيانات"),
   ];
   useEffect(() => {
     const read = () => {
@@ -142,7 +176,11 @@ function Shell({ toggle }: { toggle: () => void }) {
           GulfSignal
         </a>
         <nav>
-          {labels.map((label, i) => {
+          {[
+            0, 14, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 9, 16, 10, 11, 12, 15, 19,
+            17, 13,
+          ].map((i) => {
+            const label = labels[i];
             const Icon = icons[i];
             return (
               <div key={label}>
@@ -156,12 +194,14 @@ function Shell({ toggle }: { toggle: () => void }) {
                   </small>
                 )}
                 <a
+                  title={label}
+                  aria-label={label}
                   href={"#" + pages[i]}
                   aria-current={page === i ? "page" : undefined}
                   onClick={() => menu(false)}
                 >
                   <Icon size={18} />
-                  {label}
+                  <span>{label}</span>
                 </a>
               </div>
             );
@@ -171,7 +211,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 2.0</small>
+            <small>GulfSignal / 3.0</small>
           </div>
         </div>
       </aside>
@@ -195,6 +235,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <ChevronRight size={14} />
           <span>{labels[page]}</span>
           <div className="end" />
+          <Controls labels={labels} pages={pages} />
           <button onClick={toggle}>
             <Languages size={16} />
             {t("العربية", "English")}
@@ -207,9 +248,9 @@ function Shell({ toggle }: { toggle: () => void }) {
           <div className="title">
             <div>
               <small className="eyebrow">
-                {page < 7
+                {page < 7 || page === 14
                   ? t("GCC telecom intelligence", "اتصالات الخليج")
-                  : page < 13
+                  : page !== 13 && page !== 17
                     ? t("Research workspace", "مساحة الأبحاث")
                     : t("Evidence library", "مكتبة البيانات")}
               </small>
@@ -253,6 +294,10 @@ function Shell({ toggle }: { toggle: () => void }) {
               <Voice key="voice" />,
               <Research key="m" />,
               <Sources key="s" />,
+              <Atlas key="atlas" {...props} />,
+              ...pages
+                .slice(15)
+                .map((id) => <Desk key={id} id={id} {...props} />),
             ][page]
           }
           <footer>
@@ -307,6 +352,7 @@ function Overview({ code, pick }: { code: Code; pick: (c: Code) => void }) {
   const growth = (k: number) => sum(year, k) / sum(year - 1, k) - 1;
   return (
     <>
+      <Hero code={code} pick={pick} />
       <div className="toolbar">
         <select
           aria-label="Region"

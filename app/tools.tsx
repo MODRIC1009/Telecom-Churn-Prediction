@@ -373,14 +373,14 @@ export function Voice() {
 }
 export function Monitor({ values }: { values: number[] }) {
   const t = useT(),
-    { bins, psi } = drift(values);
+    { bins, psi, js } = drift(values);
   return (
     <details open={values.length >= 200}>
       <summary>
         {t("Batch score drift", "انحراف درجات الملف")} ·{" "}
         {values.length < 200
           ? t("Small sample", "عينة صغيرة")
-          : "PSI " + psi.toFixed(3)}
+          : "PSI " + psi.toFixed(3) + " · JS " + js.toFixed(3) + " bits"}
       </summary>
       <p>
         {t(

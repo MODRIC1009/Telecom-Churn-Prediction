@@ -165,6 +165,25 @@ export function Predict() {
                 <b dir="ltr">{v.toFixed(2)}</b>
               </div>
             ))}
+          <h3>{t("Contract sensitivity", "حساسية العقد")}</h3>
+          <p>
+            {t(
+              "Hold every other input fixed. These are hypothetical scores, not expected retention effects.",
+              "درجات افتراضية عند تغيير العقد فقط وليست آثاراً سببية.",
+            )}
+          </p>
+          {model.schema.levels.Contract.map((v) => (
+            <div className="factor" key={v}>
+              <span>{t(v, arabic[v] ?? v)}</span>
+              <i
+                style={{
+                  width: pct(score({ ...r, Contract: v }).risk),
+                  background: "#0e9b87",
+                }}
+              />
+              <b>{pct(score({ ...r, Contract: v }).risk)}</b>
+            </div>
+          ))}
           <small>
             {t("Baseline log odds", "أساس النموذج")} {result.base.toFixed(3)}
           </small>

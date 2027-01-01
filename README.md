@@ -6,6 +6,20 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 3.0
+
+Try the [rotating globe](https://gulfsignal.vercel.app/#atlas) and choose a market, then open the [briefing studio](https://gulfsignal.vercel.app/#desk) to compare indicators, pin dashboard widgets or export an illustrated slide. Use Ctrl+K to find a workspace.
+
+| Question | Workspace |
+| --- | --- |
+| How do classifiers compare on the same held-out profiles? | [Model arena and subgroup audit](https://gulfsignal.vercel.app/#frontier) |
+| Where do customer profiles cluster? | [Segmentation](https://gulfsignal.vercel.app/#segments) |
+| How much could a retention campaign lose? | [Decision simulator](https://gulfsignal.vercel.app/#twin) |
+| Can a file be mapped to the sample predictor? | [Private dataset studio](https://gulfsignal.vercel.app/#profile) |
+| Where did each input originate? | [Trust centre](https://gulfsignal.vercel.app/#trust) |
+
+The [research guide](docs/RESEARCH.md) documents the five outer folds, duplicate-profile controls, feature ablations, paired bootstrap and simulation assumptions. Public benchmark results apply to their source samples. Local files stay in the current tab. Use de-identified examples.
+
 ## Public release
 
 [Customer benchmark](https://gulfsignal.vercel.app/#research) uses 3,150 records from [UCI Iranian Churn (2020)](https://doi.org/10.24432/C5JW3Z), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compare logistic regression and gradient boosting, adjust the alert threshold and export results. This is an independent study of a non-GCC population. The original sample still powers the interactive predictor.

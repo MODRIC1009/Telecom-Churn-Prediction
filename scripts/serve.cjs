@@ -3,6 +3,8 @@ const http = require("node:http"),
   path = require("node:path");
 const base = path.resolve(__dirname, "../out");
 const types = {
+  ".webmanifest": "application/manifest+json",
+  ".png": "image/png",
   ".ico": "image/x-icon",
   ".css": "text/css",
   ".js": "application/javascript",

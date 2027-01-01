@@ -1,4 +1,4 @@
-# GulfSignal 2 release
+# GulfSignal 3 release
 
 Build from main with Node 24 and Python 3.14. Install requirements.txt in a fresh virtual environment. Run npm ci and python -m pytest tests -q. Use npx playwright install chromium to install the browser if needed. Keep raw data and uploaded CSVs outside the web export.
 

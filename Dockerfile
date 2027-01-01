@@ -3,6 +3,8 @@ WORKDIR /site
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package*.json ./
 RUN npm ci
+COPY scripts/offline.cjs scripts/offline.cjs
+COPY public public
 COPY app app
 COPY lib lib
 COPY next.config.mjs tsconfig.json ./
