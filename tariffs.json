@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-31T23:34:35.482Z",
+  "checked": "2027-01-01T10:01:22.474Z",
   "quotes": [
     [
       "OMN",
@@ -1046,134 +1046,6 @@
       25
     ],
     [
-      "QAT",
-      "Vodafone",
-      1,
-      0,
-      3,
-      10
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      1.5,
-      0,
-      5,
-      15
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      2,
-      0,
-      7,
-      20
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      12,
-      0,
-      3,
-      25
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      6,
-      0,
-      14,
-      40
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      8,
-      0,
-      28,
-      50
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      11,
-      0,
-      28,
-      65
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      14,
-      0,
-      28,
-      75
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      12,
-      0,
-      28,
-      80
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      20,
-      0,
-      28,
-      100
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      100,
-      0,
-      7,
-      125
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      25,
-      0,
-      28,
-      150
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      35,
-      0,
-      28,
-      200
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      0.1,
-      100,
-      3,
-      10
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      1,
-      60,
-      10,
-      15
-    ],
-    [
-      "QAT",
-      "Vodafone",
-      4,
-      150,
-      28,
-      40
-    ],
-    [
       "SAU",
       "Yaqoot",
       7,
@@ -1369,7 +1241,7 @@
     ],
     [
       "https://www.vodafone.qa/en/about-us/media/document/1551519576682/260108-tariff-notification-prepaid-v1.pdf",
-      "matched"
+      "unavailable"
     ],
     [
       "https://yaqoot.sa/en",
