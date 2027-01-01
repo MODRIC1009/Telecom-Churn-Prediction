@@ -6,6 +6,14 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## Public release
+
+[Customer benchmark](https://modric1009.github.io/Telecom-Churn-Prediction/#research) uses 3,150 records from [UCI Iranian Churn (2020)](https://doi.org/10.24432/C5JW3Z), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compare logistic regression and gradient boosting, adjust the alert threshold and export results. This is an independent study of a non-GCC population. The original sample still powers the interactive predictor.
+
+[Provider directory](https://modric1009.github.io/Telecom-Churn-Prediction/#operators) covers six GCC countries. Export the filtered list with regulator links, published package counts and roaming counts. The unit of coverage is a listed brand in a market. Digital brands can share infrastructure.
+
+The public release requires no private accounts or customer uploads. It covers the documented directory and dated offers. Proprietary carrier integrations, universal live pricing and network-specific individual risk claims are outside its scope.
+
 ## Public source checks
 
 [Compare operators](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) includes a separate, rolling test on 27 Ooredoo mobile churn observations through Q1 2026 in Qatar, Kuwait and Oman. The figures describe markets. The [methodology](docs/MODEL.md) explains why they cannot validate personal risk.
@@ -18,7 +26,7 @@ Use **Load daily price check** in Plan finder to fetch a public JSON report from
 
 ## Try the dashboard
 
-* [Batch scoring → Carrier validation](https://modric1009.github.io/Telecom-Churn-Prediction/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider, download the synthetic CSV and load it to try the workflow. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
+* [Batch scoring → Carrier validation](https://modric1009.github.io/Telecom-Churn-Prediction/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider and choose **Run synthetic study**. The same simulated rows are used for each provider label. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
 * [Plan finder](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) accepts additional provider quotes for the current session. Choose the market first and expand **Compare a current provider quote**. The date is the entry date. Local quotes link to the directory homepage and do not update or verify the published catalogue.
 
 Run with Node 24 from this project directory.
@@ -78,11 +86,11 @@ The population coverage extract in lib/coverage.json is adapted from [UN SDG 9.c
 
 ## Operations
 
-The public repository runs checks on main and pull requests. A monthly public-source check stages revisions under .tmp and flags differences for human review. Run python -m backend.monitor to reproduce this check. Tariffs and investor disclosures need manual rechecking. No workflow automatically approves new data, retrains a deployed model or uses a paid runner. See [release instructions](docs/RELEASE.md).
+The public repository runs checks on main and pull requests. A monthly public-source check stages revisions under .tmp and flags differences for human review. Run python -m backend.monitor to reproduce this check. The daily tariff scan covers eligible public sources. Unmatched prices keep their dated public references. Confirm provider terms and investor disclosures at the linked sources. No workflow automatically approves new data, retrains a deployed model or uses a paid runner. See [release instructions](docs/RELEASE.md).
 
-## Boundaries and future work
+## Scope and interpretation
 
-Arabic navigation, RTL layouts and core controls are included. Some technical labels, tariff notes and category names remain in English. The public data snapshot does not establish real-time coverage, plan availability, subscriber identity or causal campaign effects. A broader verified operator registry and price history, independent dated outcomes, eligible intervention data and permitted multilingual text would support deeper research. Keep individual scoring, published market aggregates and simulated interventions separate.
+Arabic navigation, RTL layouts and core controls are included. Some technical labels, tariff notes and category names remain in English. The public data snapshot does not establish real-time coverage, plan availability, subscriber identity or causal campaign effects. Keep individual scoring, published market aggregates and simulated interventions separate.
 
 ## Local market audit
 

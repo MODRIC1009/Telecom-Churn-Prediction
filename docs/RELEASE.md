@@ -2,6 +2,12 @@
 
 Build from main with Node 24 and Python 3.14. Install requirements-core.txt in a fresh virtual environment. Run npm ci and python -m pytest tests -q. Use npx playwright install chromium to install the browser if needed. Keep raw data and uploaded CSVs outside the web export.
 
+## Release criteria
+
+The free public edition includes the six-market panel, documented provider sample, dated tariff evidence with optional daily updates, roaming examples, the GCC disclosure backtest and two separate consumer research datasets. The synthetic carrier demonstration must run without a file. User CSV tools are optional. No release criterion requires unpublished carrier records, a complete licence registry or unbroken access to third-party sites.
+
+Run python -m backend.public_benchmark --download to reproduce the UCI study. Run the Python suite after fetching it for full reproduction coverage. The optional reproduction check skips when the source archive is absent. Never package the archive or local studies with the dashboard.
+
 ## Static builds
 
 In PowerShell, run the following commands from the repository root. Check each exit code before continuing.

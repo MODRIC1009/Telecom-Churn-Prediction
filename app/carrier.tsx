@@ -8,6 +8,7 @@ export function CarrierLab() {
   const t = useT();
   const [result, set] = useState<ReturnType<typeof carrierStudy>>();
   const [error, fail] = useState("");
+  const [demo, markDemo] = useState(false);
   const [busy, lock] = useState(false);
   const [selected, choose] = useState("ARE/du");
   const [market, provider] = selected.split("/");
@@ -25,7 +26,12 @@ export function CarrierLab() {
         <select
           aria-label={t("Template provider", "مشغل النموذج")}
           value={selected}
-          onChange={(e) => choose(e.target.value)}
+          disabled={busy}
+          onChange={(e) => {
+            choose(e.target.value);
+            set(undefined);
+            fail("");
+          }}
         >
           {codes.flatMap((c) =>
             networks[c].map(([name]) => (
@@ -35,6 +41,20 @@ export function CarrierLab() {
             )),
           )}
         </select>
+        <button
+          disabled={busy}
+          onClick={() => {
+            fail("");
+            markDemo(true);
+            set(
+              carrierStudy(
+                syntheticCarrier(market as keyof typeof networks, provider),
+              ),
+            );
+          }}
+        >
+          {t("Run synthetic study", "تشغيل الدراسة الاصطناعية")}
+        </button>
         <button
           onClick={() =>
             download(
@@ -72,6 +92,7 @@ export function CarrierLab() {
             if (!file) return;
             e.target.value = "";
             lock(true);
+            markDemo(false);
             set(undefined);
             fail("");
             try {
@@ -90,8 +111,19 @@ export function CarrierLab() {
         <>
           <h3>
             {r.market} · {r.provider} ·{" "}
-            {t("Unverified input", "بيانات غير موثقة")}
+            {demo
+              ? t("Synthetic example", "مثال اصطناعي")
+              : t("Unverified input", "بيانات غير موثقة")}
           </h3>
+          {demo && (
+            <p className="notice">
+              {t(
+                "These simulated rows are identical for every provider. The provider label only checks file compatibility. For observed customer outcomes see the public Iran benchmark.",
+                "السجلات الاصطناعية متماثلة لكل المشغلين. اسم المشغل لاختبار توافق الملف فقط. للاطلاع على نتائج فعلية راجع دراسة إيران.",
+              )}{" "}
+              <a href="#research">{t("Open benchmark", "عرض الدراسة")} ↗</a>
+            </p>
+          )}
           <p>
             {t("Training rows", "سجلات التدريب")} {r.training} · {r.testDate} ·{" "}
             {r.events}/{r.tested} {t("churned", "غادروا")}
@@ -119,8 +151,10 @@ export function CarrierLab() {
             <button
               onClick={() =>
                 download(
-                  "unverified-study.csv",
-                  Papa.unparse([{ source: "unverified", ...r }]),
+                  demo ? "synthetic-study.csv" : "unverified-study.csv",
+                  Papa.unparse([
+                    { source: demo ? "synthetic" : "unverified", ...r },
+                  ]),
                 )
               }
             >
@@ -129,7 +163,15 @@ export function CarrierLab() {
             {!!result.scores.length && (
               <button
                 onClick={() =>
-                  download("experimental-risk.csv", Papa.unparse(result.scores))
+                  download(
+                    demo ? "synthetic-risk.csv" : "experimental-risk.csv",
+                    Papa.unparse(
+                      result.scores.map((row) => ({
+                        ...row,
+                        source: demo ? "synthetic" : "unverified",
+                      })),
+                    ),
+                  )
                 }
               >
                 {t("Experimental scores", "نتائج تجريبية")} (

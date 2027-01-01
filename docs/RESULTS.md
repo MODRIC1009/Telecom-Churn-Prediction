@@ -1,5 +1,16 @@
 # GulfSignal | results at a glance
 
+## Real customer benchmark outside the GCC
+
+The [UCI Iranian Churn study](https://doi.org/10.24432/C5JW3Z) includes 495 churn events among 3,150 subscribers. Every row received a score from a model trained without its feature profile. The table pools all five held-out folds. Counts use an illustrative 50% alert threshold.
+
+| Model | ROC AUC | Average precision | Brier | Correct alerts | False alarms | Missed events |
+|---|---:|---:|---:|---:|---:|---:|
+| Logistic regression | 0.925 | 0.750 | 0.0718 | 213 | 34 | 282 |
+| Gradient boosting | 0.977 | 0.907 | 0.0411 | 384 | 81 | 111 |
+
+At this threshold boosting caught 171 additional churn events and raised 47 additional false alarms. The training-prevalence baseline had Brier score 0.1325. These results cannot establish performance in GCC markets. The data, label timing and validation differ from the 7,043-row sample.
+
 ## Ooredoo mobile churn disclosures
 
 The 2025 rolling comparison uses 12 market and release pairs in Qatar, Kuwait and Oman. Previous-report persistence had the smallest mean absolute error at 0.333 percentage points. Pooled Ridge scored 0.505 and the same period last year scored 0.583. For this sample, use the previous disclosure as the benchmark to beat. The series is small and rounded, with overlapping reporting windows. These results describe aggregate reports only. See the [source-linked observations](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) and [method](MODEL.md#aggregate-disclosure-experiment).

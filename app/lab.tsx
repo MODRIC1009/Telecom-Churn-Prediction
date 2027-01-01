@@ -1,3 +1,4 @@
+import { PublicStudy } from "./benchmark";
 import { CarrierLab } from "./carrier";
 import { Optimize, Monitor, Tuning } from "./tools";
 import { useState } from "react";
@@ -464,6 +465,7 @@ export function Research() {
     v = model.thresholds[threshold - 5];
   return (
     <>
+      <PublicStudy />
       <Notice />
       <Tuning />
       <section>

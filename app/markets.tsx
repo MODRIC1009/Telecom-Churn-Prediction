@@ -1,3 +1,7 @@
+import { plans } from "../lib/plans";
+import { passList } from "../lib/passes";
+import Papa from "papaparse";
+import { download } from "./common";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -17,29 +21,66 @@ export function Directory({ code, pick }: Props) {
   const t = useT(),
     [q, search] = useState(""),
     [all, toggle] = useState(true);
-  const list = (all ? codes : [code]).flatMap((c) =>
+  const directory = (all ? codes : [code]).flatMap((c) =>
     networks[c]
       .filter(([name]) => name.toLowerCase().includes(q.trim().toLowerCase()))
-      .map(([name, url, type]) => (
-        <a key={c + name} className="card" href={"https://" + url}>
-          <div className="row">
-            <Flag c={c} />
-            {t(markets[c][0], markets[c][1])}
-            <ArrowUpRight size={16} className="end" />
-          </div>
-          <h3>{name}</h3>
-          <small>
-            {type
-              ? t(type, type === "Virtual" ? "افتراضي" : "رقمي")
-              : t("Network operator", "مشغل شبكة")}{" "}
-            · {url}
-          </small>
-        </a>
-      )),
+      .map(([name, url, type]) => ({
+        c,
+        name,
+        url,
+        type,
+        offers: plans.filter((p) => p.c === c && p.brand === name).length,
+        passes: passList
+          .filter((p) => p.c === c && p.name.startsWith(name + " ·"))
+          .reduce((sum, p) => sum + p.items.length, 0),
+      })),
   );
+  const list = directory.map(({ c, name, url, type, offers, passes }) => (
+    <a key={c + name} className="card" href={"https://" + url}>
+      <div className="row">
+        <Flag c={c} />
+        {t(markets[c][0], markets[c][1])}
+        <ArrowUpRight size={16} className="end" />
+      </div>
+      <h3>{name}</h3>
+      <small>
+        {type
+          ? t(type, type === "Virtual" ? "افتراضي" : "رقمي")
+          : t("Network operator", "مشغل شبكة")}{" "}
+        · {url}
+      </small>
+      <p>
+        {offers} {t("offers", "عروض")} · {passes}{" "}
+        {t("roaming passes", "باقات تجوال")}
+      </p>
+    </a>
+  ));
   return (
     <>
       <div className="toolbar">
+        <button
+          disabled={!directory.length}
+          onClick={() =>
+            download(
+              "gcc-directory.csv",
+              Papa.unparse(
+                directory.map((r) => ({
+                  market: r.c,
+                  provider: r.name,
+                  website: "https://" + r.url,
+                  category: r.type || "Network operator",
+                  offers: r.offers,
+                  roaming_passes: r.passes,
+                  regulator: markets[r.c][3],
+                  regulator_site: markets[r.c][4],
+                })),
+                { escapeFormulae: true },
+              ),
+            )
+          }
+        >
+          {t("Directory CSV ↓", "ملف الدليل ↓")}
+        </button>
         <input
           type="search"
           placeholder={t("Search brands", "بحث")}
@@ -111,7 +152,7 @@ export function Directory({ code, pick }: Props) {
       <p>
         {list.length}{" "}
         {t(
-          "directory entries · Includes digital and virtual brands. Working directory, not a licence register. Check availability with each provider.",
+          "directory entries · Includes digital and virtual brands. Counts cover the published sample. Use the regulator links in Sources for licensing information. Check availability with each provider.",
           "إدخالات تشمل العلامات الرقمية والافتراضية. تحقق من التوفر لدى المشغل.",
         )}
       </p>

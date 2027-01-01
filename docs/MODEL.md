@@ -1,5 +1,15 @@
 # GulfSignal customer model
 
+## Independent public subscriber study
+
+Source and attribution — [Iranian Churn, UCI Machine Learning Repository (2020)](https://doi.org/10.24432/C5JW3Z) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GulfSignal derives aggregate metrics from the original records. The publisher describes nine months of features and churn status at the end of month twelve. This is a separate dataset, model and evaluation population. It does not feed the GCC disclosure experiment or interactive sample predictor.
+
+Run python -m backend.public_benchmark --download after installing requirements-core.txt. The command checks the exact CSV size and SHA-256, caches the source archive in ignored .tmp and produces lib/public-benchmark.json. Run again without --download to reuse the archive. Only aggregate metrics and provenance appear in the browser.
+
+The nine inputs describe calls, complaints, tenure, charges, usage, SMS, distinct numbers and plan type. Status and engineered customer value are withheld to reduce proxy leakage. Both age fields are excluded. Identical input vectors stay together in five stratified group folds, using seed 42. This limits duplicate leakage but cannot identify the same person with changing records. Calendar-based splits and actual person identifiers are unavailable.
+
+Logistic regression uses training-only standardization. Histogram gradient boosting uses 100 iterations, a maximum of 15 leaves, a minimum leaf size of 20 and L2 penalty 1. No early stopping or threshold tuning occurs. The study reports pooled out-of-fold predictions, not an external test of deployment readiness. Threshold controls recompute alert counts from 19 aggregate cutoffs per model. Positive predictions include scores equal to the threshold. Results are descriptive and do not estimate the effect of retention offers.
+
 ## Carrier validation
 
 Batch scoring has two independent modes. The sample model uses the original benchmark. Carrier validation fits from scratch in browser memory. No user study changes the public model. Use a reviewed offline build for sensitive work. Only process data authorized for this use and keep files outside the repository. Treat exported row positions and aggregate reports as confidential.
