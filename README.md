@@ -1,6 +1,6 @@
 ﻿# GulfSignal · GCC telecom intelligence
 
-[Open GulfSignal](https://modric1009.github.io/Telecom-Churn-Prediction/) · [Coverage](https://modric1009.github.io/Telecom-Churn-Prediction/#coverage) · [Compare plans](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) · [Retention lab](https://modric1009.github.io/Telecom-Churn-Prediction/#retention) · [Measured results](docs/RESULTS.md)
+[Open GulfSignal](https://gulfsignal.vercel.app/) · [Coverage](https://gulfsignal.vercel.app/#coverage) · [Compare plans](https://gulfsignal.vercel.app/#plans) · [Retention lab](https://gulfsignal.vercel.app/#retention) · [Measured results](docs/RESULTS.md) · [GitHub Pages backup](https://modric1009.github.io/Telecom-Churn-Prediction/)
 
 ![GulfSignal market overview](docs/dashboard.png)
 
@@ -8,17 +8,17 @@ Explore GCC telecommunications markets, compare mobile packages and investigate 
 
 ## Public release
 
-[Customer benchmark](https://modric1009.github.io/Telecom-Churn-Prediction/#research) uses 3,150 records from [UCI Iranian Churn (2020)](https://doi.org/10.24432/C5JW3Z), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compare logistic regression and gradient boosting, adjust the alert threshold and export results. This is an independent study of a non-GCC population. The original sample still powers the interactive predictor.
+[Customer benchmark](https://gulfsignal.vercel.app/#research) uses 3,150 records from [UCI Iranian Churn (2020)](https://doi.org/10.24432/C5JW3Z), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Compare logistic regression and gradient boosting, adjust the alert threshold and export results. This is an independent study of a non-GCC population. The original sample still powers the interactive predictor.
 
-[Provider directory](https://modric1009.github.io/Telecom-Churn-Prediction/#operators) covers six GCC countries. Export the filtered list with regulator links, published package counts and roaming counts. The unit of coverage is a listed brand in a market. Digital brands can share infrastructure.
+[Provider directory](https://gulfsignal.vercel.app/#operators) covers six GCC countries. Export the filtered list with regulator links, published package counts and roaming counts. The unit of coverage is a listed brand in a market. Digital brands can share infrastructure.
 
 The public release requires no private accounts or customer uploads. It covers the documented directory and dated offers. Proprietary carrier integrations, universal live pricing and network-specific individual risk claims are outside its scope.
 
 ## Public source checks
 
-[Compare operators](https://modric1009.github.io/Telecom-Churn-Prediction/#compare) includes a separate, rolling test on 27 Ooredoo mobile churn observations through Q1 2026 in Qatar, Kuwait and Oman. The figures describe markets. The [methodology](docs/MODEL.md) explains why they cannot validate personal risk.
+[Compare operators](https://gulfsignal.vercel.app/#compare) includes a separate, rolling test on 27 Ooredoo mobile churn observations through Q1 2026 in Qatar, Kuwait and Oman. The figures describe markets. The [methodology](docs/MODEL.md) explains why they cannot validate personal risk.
 
-[Plan finder](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) includes 190 published examples and [roaming](https://modric1009.github.io/Telecom-Churn-Prediction/#roaming) has 16 passes. Each of the 28 directory entries has a domestic, visitor or roaming example. There is no claim of a complete current price list or registry.
+[Plan finder](https://gulfsignal.vercel.app/#plans) includes 190 published examples and [roaming](https://gulfsignal.vercel.app/#roaming) has 16 passes. Each of the 28 directory entries has a domestic, visitor or roaming example. There is no claim of a complete current price list or registry.
 
 Use **Download price evidence** to audit the 190 published offers. Each includes a dated source, plus separate daily results when loaded. The 1 January 2027 Dubai review combined 154 machine extractions and 36 manual checks against public provider listings. It covers the listed sample. It does not guarantee renewal terms, current availability or exhaustive market coverage.
 
@@ -26,8 +26,8 @@ Use **Load daily price check** in Plan finder to fetch a public JSON report from
 
 ## Try the dashboard
 
-* [Batch scoring → Carrier validation](https://modric1009.github.io/Telecom-Churn-Prediction/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider and choose **Run synthetic study**. The same simulated rows are used for each provider label. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
-* [Plan finder](https://modric1009.github.io/Telecom-Churn-Prediction/#plans) accepts additional provider quotes for the current session. Choose the market first and expand **Compare a current provider quote**. The date is the entry date. Local quotes link to the directory homepage and do not update or verify the published catalogue.
+* [Batch scoring → Carrier validation](https://gulfsignal.vercel.app/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider and choose **Run synthetic study**. The same simulated rows are used for each provider label. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
+* [Plan finder](https://gulfsignal.vercel.app/#plans) accepts additional provider quotes for the current session. Choose the market first and expand **Compare a current provider quote**. The date is the entry date. Local quotes link to the directory homepage and do not update or verify the published catalogue.
 
 Run with Node 24 from this project directory.
 
