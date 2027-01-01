@@ -11,7 +11,4 @@ for(const [folder,p] of Object.entries(deps)){
  sections.push(folder.split('node_modules/').pop()+" "+p.version+"\n"+fs.readFileSync(target,"utf8"))
  }
 }
-for(const dir of ["out",".tmp/pages"]){
- if(fs.existsSync(dir+"/index.html"))fs.writeFileSync(dir+"/third-party-notices.txt",sections.join("\n\n"))
-}
-if(fs.existsSync(".tmp/pages/index.html"))fs.writeFileSync(".tmp/pages/.nojekyll","")
+if(fs.existsSync("out/index.html"))fs.writeFileSync("out/third-party-notices.txt",sections.join("\n\n"))

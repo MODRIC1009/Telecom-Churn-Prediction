@@ -1,6 +1,6 @@
 # GulfSignal 2 release
 
-Build from main with Node 24 and Python 3.14. Install requirements-core.txt in a fresh virtual environment. Run npm ci and python -m pytest tests -q. Use npx playwright install chromium to install the browser if needed. Keep raw data and uploaded CSVs outside the web export.
+Build from main with Node 24 and Python 3.14. Install requirements.txt in a fresh virtual environment. Run npm ci and python -m pytest tests -q. Use npx playwright install chromium to install the browser if needed. Keep raw data and uploaded CSVs outside the web export.
 
 ## Release criteria
 
@@ -15,15 +15,11 @@ In PowerShell, run the following commands from the repository root. Check each e
 ~~~powershell
 npm run build
 npm test
-$env:GULF_PAGES = "1"
-npm run build
-npm test
 node scripts/notices.cjs
 python scripts/package_local.py
-Remove-Item Env:GULF_PAGES
 ~~~
 
-The ordinary export goes to out. The repository-prefixed export goes to .tmp/pages. The Playwright config selects the matching local server. Vercel publishes the ordinary export from main at https://gulfsignal.vercel.app/. Leave GULF_PAGES unset on Vercel. Check the production build and direct hash links after deployment. The tariff-feed branch holds only tariffs.json and is excluded from Vercel builds. GitHub Pages is disabled.
+Vercel publishes the static export from main at https://gulfsignal.vercel.app/. Check the production build and direct hash links after deployment. The scheduled tariff workflow updates only data/tariffs.json on main. The dashboard retrieves it directly from GitHub when a visitor requests a price check.
 
 ## Data and operation
 

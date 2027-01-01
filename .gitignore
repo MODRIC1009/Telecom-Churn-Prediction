@@ -12,5 +12,6 @@ playwright-report/
 *.log
 .tmp/
 *.duckdb
-outputs/models/*.joblib
+.vscode/
+.vercel/
 GulfSignal-local.zip

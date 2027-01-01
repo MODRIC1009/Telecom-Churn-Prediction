@@ -1,7 +1,4 @@
-const url =
-  process.env.GULF_PAGES === "1"
-    ? "http://127.0.0.1:4184/Telecom-Churn-Prediction/"
-    : "http://127.0.0.1:4183/";
+const url = "http://127.0.0.1:4183/";
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests",

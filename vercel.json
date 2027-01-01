@@ -1,7 +1,0 @@
-{
-  "git": {
-    "deploymentEnabled": {
-      "tariff-feed": false
-    }
-  }
-}

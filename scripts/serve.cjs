@@ -1,10 +1,9 @@
 const http = require("node:http"),
   fs = require("node:fs"),
   path = require("node:path");
-const prefix =
-  process.env.GULF_PAGES === "1" ? "/Telecom-Churn-Prediction" : "";
-const base = path.resolve(__dirname, prefix ? "../.tmp/pages" : "../out");
+const base = path.resolve(__dirname, "../out");
 const types = {
+  ".ico": "image/x-icon",
   ".css": "text/css",
   ".js": "application/javascript",
   ".html": "text/html",
@@ -14,7 +13,7 @@ const types = {
 };
 http
   .createServer((req, res) => {
-    const url = req.url.split("?")[0].slice(prefix.length);
+    const url = req.url.split("?")[0];
     const file = path.resolve(base, "." + (url === "/" ? "/index.html" : url));
     if (
       !file.startsWith(base + path.sep) ||
@@ -31,6 +30,6 @@ http
           .end(data);
     });
   })
-  .listen(prefix ? 4184 : 4183, "127.0.0.1", () =>
+  .listen(4183, "127.0.0.1", () =>
     console.log("GulfSignal http://127.0.0.1:4183"),
   );

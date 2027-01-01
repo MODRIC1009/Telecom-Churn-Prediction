@@ -57,7 +57,7 @@ test("rolling pooled fit excludes the predicted release", () => {
 });
 test("daily report updates and restores the catalogue", async ({ page }) => {
   await page.route(
-    "https://raw.githubusercontent.com/**/tariffs.json",
+    "https://raw.githubusercontent.com/MODRIC1009/Telecom-Churn-Prediction/main/data/tariffs.json",
     (route) => route.fulfill({ json: report }),
   );
   await page.goto("./#plans");

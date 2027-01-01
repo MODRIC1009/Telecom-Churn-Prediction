@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-concurrency: tariff-feed
+concurrency: public-tariffs
 jobs:
   scan:
     if: github.event.repository.private == false && github.ref == 'refs/heads/main'
@@ -46,8 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          target="repos/$GITHUB_REPOSITORY/contents/tariffs.json"
-          previous=$(gh api "$target?ref=tariff-feed" --jq .sha)
+          target="repos/$GITHUB_REPOSITORY/contents/data/tariffs.json"
+          previous=$(gh api "$target?ref=main" --jq .sha)
           jq -e '.version == 1 and (.sources | length > 0) and (.quotes | type == "array")' tariffs.json >/dev/null
-          gh api --method PUT "$target" -f branch=tariff-feed -f sha="$previous" \
+          gh api --method PUT "$target" -f branch=main -f sha="$previous" \
             -f message="Refresh public tariff checks" -f content="$(base64 -w0 tariffs.json)" --silent

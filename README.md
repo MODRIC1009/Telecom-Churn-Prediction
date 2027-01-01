@@ -29,7 +29,9 @@ Use **Load daily price check** in Plan finder to fetch a public JSON report from
 * [Batch scoring → Carrier validation](https://gulfsignal.vercel.app/#batch) fits and evaluates an independent model for one provider in memory. Select a template provider and choose **Run synthetic study**. The same simulated rows are used for each provider label. For research with your own authorized data, replace every example row. Read the [cohort protocol](docs/MODEL.md#carrier-validation) first.
 * [Plan finder](https://gulfsignal.vercel.app/#plans) accepts additional provider quotes for the current session. Choose the market first and expand **Compare a current provider quote**. The date is the entry date. Local quotes link to the directory homepage and do not update or verify the published catalogue.
 
-Run with Node 24 from this project directory.
+## Run locally
+
+Use Node 24 from the repository root.
 
 ~~~sh
 npm ci
@@ -55,11 +57,11 @@ Open [the local dashboard](http://127.0.0.1:4183). For the prebuilt Windows bund
 
 ## Reproduce the research
 
-Use Python 3.14 in an isolated environment. The dashboard needs no Python process. For the optional Streamlit interface and notebooks install requirements.txt instead of requirements-core.txt. The original scripts and README versions are archived under legacy/. Running old training code can replace the historical pickle. GulfSignal never loads that pickle.
+Use Python 3.14 in an isolated environment. The dashboard needs no Python process. The optional API and model training use the dependencies below.
 
 ~~~sh
-python -m pip install -r requirements-core.txt
-python train_model.py
+python -m pip install -r requirements.txt
+python -m backend.train
 python -m backend.experiments
 python -m backend.market
 python -m pytest tests -q
@@ -70,7 +72,7 @@ The optional local API documents its contract at [localhost:8000/docs](http://12
 
 For browser tests run npm run build, npx playwright install chromium and npm test. If a compatible browser is installed, GULF_CHROMIUM can point to its executable. The public-repository workflow runs tests without deployment. A local build is sufficient for all dashboard features.
 
-## Release 2 · research and decision tools
+## Research and decision tools
 
 | Workspace | What you can investigate |
 | --- | --- |
@@ -83,6 +85,19 @@ For browser tests run npm run build, npx playwright install chromium and npm tes
 | Feedback | Inspect English and Arabic keywords and negation. The examples are synthetic. The rules have no measured accuracy on representative GCC reviews. |
 
 The population coverage extract in lib/coverage.json is adapted from [UN SDG 9.c.1](https://unstats.un.org/sdgs/metadata/files/Metadata-09-0C-01.pdf), sourced from ITU and national authorities. It retains reporting sources, notes and estimate flags and is distributed here under [CC BY-NC-SA 3.0 IGO](https://creativecommons.org/licenses/by-nc-sa/3.0/igo/). See [ITU DataHub terms](https://datahub.itu.int/about/). National signal reach is different from operator-specific coverage or speed.
+
+## Repository guide
+
+| Directory | Contents |
+| --- | --- |
+| [app](app/) | Next.js dashboard, language controls and interactive tools |
+| [lib](lib/) | Browser scoring, tariff matching, model parameters and market indicators |
+| [backend](backend/) | Python training, benchmarks, audits and optional FastAPI service |
+| [data](data/) | Training sample, market snapshots and the [daily tariff report](data/tariffs.json) |
+| [scripts](scripts/) | Local server, packaging and source collection |
+| [tests](tests/) | Python, browser, model parity and tariff checks |
+| [docs](docs/) | [Methods](docs/MODEL.md), [results](docs/RESULTS.md) and [release steps](docs/RELEASE.md) |
+| [Workflows](.github/workflows/) | Validation, scheduled indicator review and daily price checks |
 
 ## Operations
 

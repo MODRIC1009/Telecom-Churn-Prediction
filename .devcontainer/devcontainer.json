@@ -2,6 +2,6 @@
  "name":"GulfSignal",
  "image":"mcr.microsoft.com/devcontainers/python:1-3.14-bookworm",
  "features":{"ghcr.io/devcontainers/features/node:1":{"version":"24"}},
- "postCreateCommand":"pip install -r requirements-core.txt && npm ci",
+ "postCreateCommand":"pip install -r requirements.txt && npm ci",
  "forwardPorts":[3000,8000,4183]
 }
