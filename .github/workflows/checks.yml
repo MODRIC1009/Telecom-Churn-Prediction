@@ -35,4 +35,3 @@ jobs:
       - run: npx playwright test --config playwright.engines.ts
       - run: docker build -t gulfsignal:check .
       - run: npm audit --omit=dev --audit-level=high
-        continue-on-error: true
