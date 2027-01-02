@@ -1,0 +1,250 @@
+.arena95,
+.studio95 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.arena95 fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.bar95 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.bar95 button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.bar95 input[type="number"] {
+  width: 80px;
+}
+.bar95 button[aria-pressed="true"],
+.bar95 button.go95 {
+  background: #1852d2;
+  color: white;
+  border-color: transparent;
+}
+.bar95 button:disabled,
+.decision95 fieldset:disabled {
+  opacity: 0.6;
+}
+.board95 {
+  display: grid;
+  grid-template-columns: 1.13fr 1fr;
+  gap: 16px;
+}
+.hero95,
+.deck95 {
+  background:
+    radial-gradient(ellipse at 95% 0, #156963, transparent 55%),
+    linear-gradient(125deg, #071d39, #123d78);
+  border-radius: 22px;
+  padding: clamp(18px, 2vw, 32px);
+  color: white;
+  min-width: 0;
+}
+.hero95 > .bar95 {
+  justify-content: space-between;
+}
+.hero95 small,
+.deck95 small {
+  color: #a0f4dc;
+}
+.hero95 h2,
+.deck95 h2 {
+  color: white;
+  letter-spacing: -0.02em;
+  font-size: clamp(21px, 2vw, 32px);
+  margin: 16px 0 8px;
+}
+.hero95 p {
+  color: #dceaff;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ticks95 {
+  display: flex;
+  gap: 6px;
+  margin: 15px 0;
+}
+.ticks95 i {
+  height: 5px;
+  border-radius: 9px;
+  background: #ffffff38;
+  flex: 1;
+}
+.ticks95 i[data-status="done"] {
+  background: #62e7c6;
+}
+.ticks95 i[data-status="active"] {
+  background: #ffc479;
+}
+.value95 {
+  display: grid;
+  margin-block: 20px;
+  gap: 4px;
+}
+.value95 strong {
+  font-size: clamp(24px, 2.7vw, 41px);
+  letter-spacing: -0.03em;
+}
+.share95 > div {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.share95 i {
+  background: #ffffff21;
+  border-radius: 14px;
+}
+.share95 i b {
+  display: block;
+  height: 9px;
+  border-radius: 14px;
+}
+.arena95 .card,
+.studio95 .card {
+  padding: clamp(15px, 1.8vw, 24px);
+  min-width: 0;
+}
+.arena95 h3 {
+  margin: 0 0 14px;
+}
+.pair95 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  margin-block: 16px;
+}
+.pair95 label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+.pair95 input,
+.input95 {
+  width: 100%;
+  min-width: 0;
+  accent-color: #1854cc;
+}
+.input95 {
+  margin-bottom: 14px;
+}
+.arena95 summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.arena95 small {
+  line-height: 1.6;
+}
+.decision95 small {
+  display: block;
+  margin-top: 14px;
+}
+.scroll95 {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid #7696bf42;
+  border-radius: 14px;
+  margin-block: 16px;
+}
+.scroll95 table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+.scroll95 th,
+.scroll95 td {
+  text-align: start;
+  padding: 12px 14px;
+  border-bottom: 1px solid #7894bf23;
+}
+.scroll95 th {
+  background: #e6f0ff;
+  color: #193651;
+}
+.scroll95 tbody tr:first-child {
+  background: #4391ef10;
+}
+.scroll95 .note95 {
+  white-space: normal;
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+.deck95 {
+  width: min(94vw, 1050px);
+  max-height: 90vh;
+  border: 0;
+}
+.deck95::backdrop {
+  background: #041126c9;
+}
+.deck95 button {
+  color: #102746;
+}
+.deck95 .share95 > div {
+  font-size: clamp(14px, 1.6vw, 22px);
+  margin-block: 35px;
+}
+.deck95 td {
+  color: white;
+}
+.studio95[data-show="true"] {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  z-index: 999;
+  background: #edf3fc;
+  padding: 12px;
+  display: block;
+}
+.studio95 .bar95 {
+  margin-block: 9px;
+}
+.studio95 input[type="file"] {
+  max-width: 210px;
+  padding: 7px;
+}
+.studio95 .dock7 > div > .bar95 {
+  cursor: grab;
+}
+@media (max-width: 1060px) {
+  .board95 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .arena95 .stat5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arena95 .stat5 b {
+    font-size: 16px;
+  }
+  .share95 > div {
+    grid-template-columns: 1fr auto auto;
+    font-size: 12px;
+  }
+  .share95 i {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .bar95 button {
+    font-size: 12px;
+  }
+  .studio95 input[type="file"] {
+    display: block;
+    width: 100%;
+  }
+}

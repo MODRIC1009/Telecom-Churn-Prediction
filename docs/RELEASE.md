@@ -1,4 +1,6 @@
-# GulfSignal 9.0 release
+# GulfSignal 9.5 release
+
+Run `npx playwright test arena.spec.ts` and check the [Arena and Studio guide](V95.md).
 
 Run `python -m backend.scientist9 --verify` and review [the study protocol](V9.md). Run `npx playwright test scientist.spec.ts` against the build.
 

@@ -6,6 +6,12 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 9.5 · Arena and Studio
+
+[Play CEO Arena](https://gulfsignal.vercel.app/#arena) · [Workspace Studio](https://gulfsignal.vercel.app/#workspace) · [Rules and evidence](docs/V95.md)
+
+Run a fictional operator for eight quarters. Compare market entry and incumbent strategies, track capacity and contact limits, and inspect value across 32 matched scenarios. Export a bilingual decision report. Arrange two interactive views in Studio with resizable panes, optional market linking, saved layouts and keyboard controls.
+
 ## GulfSignal 9.0 · Scientist
 
 [Explore the study](https://gulfsignal.vercel.app/#scientist) · [Methods and replay instructions](docs/V9.md) · [Aggregate record](lib/scientist9.json)

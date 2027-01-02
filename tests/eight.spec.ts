@@ -122,13 +122,14 @@ test("Oracle comparison, audit and mobile Arabic", async ({ page }) => {
       "oracle",
       "universe",
       "scientist",
+      "arena",
     ].sort(),
   );
   await expect(page.locator(".ask8")).toHaveCSS("background-image", /gradient/);
   await page.locator(".finding8").first().click();
   await expect(page.locator(".context8")).toContainText("Median annual change");
   await page.getByText("GCC mobile 2025", { exact: true }).click();
-  await expect(page.locator("nav a[href^='#']")).toHaveCount(45);
+  await expect(page.locator("nav a[href^='#']")).toHaveCount(46);
   await expect(page.locator(".bar8")).toHaveCount(6);
   await q.fill("UAE churn");
   await q.press("Enter");

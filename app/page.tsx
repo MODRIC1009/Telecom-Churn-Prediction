@@ -2,6 +2,7 @@
 import { Hero, Controls } from "./controls";
 import dynamic from "next/dynamic";
 import {
+  Trophy,
   Atom,
   Building2,
   ScanLine,
@@ -74,6 +75,7 @@ const Atlas = dynamic(() => import("./atlas"), { ssr: false });
 const Desk = dynamic(() => import("./desk"));
 const Five = dynamic(() => import("./five"), { ssr: false });
 const Six = dynamic(() => import("./six"), { ssr: false });
+const Arena = dynamic(() => import("./arena95"), { ssr: false });
 const Scientist = dynamic(() => import("./scientist9"), { ssr: false });
 const Universe = dynamic(() => import("./universe85"), { ssr: false });
 const Oracle = dynamic(() => import("./oracle8"), { ssr: false });
@@ -124,6 +126,7 @@ const pages = [
   "oracle",
   "universe",
   "scientist",
+  "arena",
 ];
 const icons = [
   LayoutDashboard,
@@ -171,6 +174,7 @@ const icons = [
   ScanLine,
   Building2,
   Atom,
+  Trophy,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -244,10 +248,11 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("Global benchmarks", "المقارنات العالمية"),
     t("Analytics studio", "استوديو التحليلات"),
     t("Research library", "مكتبة الأبحاث"),
-    t("My workspace", "مساحة العمل"),
+    t("Workspace studio", "استوديو العمل"),
     t("Oracle analyst", "محلل أوراكل"),
     t("Network universe", "عالم الشبكات"),
     t("Research scientist", "مختبر الباحث"),
+    t("CEO arena", "ساحة الإدارة"),
   ];
   useEffect(() => {
     const read = () => {
@@ -276,9 +281,9 @@ function Shell({ toggle }: { toggle: () => void }) {
         </a>
         <nav>
           {[
-            0, 44, 43, 42, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8,
-            20, 18, 23, 9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24, 19,
-            25, 17, 13, 27, 28, 29, 30, 31, 32,
+            0, 45, 44, 43, 42, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7,
+            8, 20, 18, 23, 9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24,
+            19, 25, 17, 13, 27, 28, 29, 30, 31, 32,
           ].map((i) => {
             const label = labels[i];
             const Icon = icons[i];
@@ -313,7 +318,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 9.0</small>
+            <small>GulfSignal / 9.5</small>
           </div>
         </div>
       </aside>
@@ -412,6 +417,7 @@ function Shell({ toggle }: { toggle: () => void }) {
               <Oracle key="oracle" code={code} />,
               <Universe key="universe" {...props} />,
               <Scientist key="scientist" />,
+              <Arena key="arena" {...props} />,
             ][page]
           }
           <footer>

@@ -1,8 +1,13 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "tests",
-  testMatch: ["seven.spec.ts", "universe.spec.ts", "scientist.spec.ts"],
-  grep: /paired panels|siting optimum|replay, undo|research ranking|Universe keyboard|Scientist Arabic/,
+  testMatch: [
+    "seven.spec.ts",
+    "universe.spec.ts",
+    "scientist.spec.ts",
+    "arena.spec.ts",
+  ],
+  grep: /paired panels|siting optimum|replay, undo|research ranking|Universe keyboard|Scientist Arabic|Arena Arabic|Studio keyboard/,
   workers: 1,
   projects: [
     { name: "Firefox", use: { browserName: "firefox" } },

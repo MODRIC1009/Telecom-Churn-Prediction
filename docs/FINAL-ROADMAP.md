@@ -57,6 +57,8 @@ Unify existing benchmarks, privacy, uplift and online learning experiments behin
 
 ## 9.5 · Arena and Studio
 
+[Implementation record and limitations](V95.md). Studio extends the existing workspace route. The new Arena route uses synthetic operator accounts.
+
 - Combine pricing, migration, lifetime value, capacity investment and retention allocation in a turn-based CEO scenario against reproducible competitors. Add a market-entry option and risk controls. Show net value, regret, budget use, fairness, sensitivity and downside outcomes across matched seeds.
 - Allow constraints on spend, contact volume and capacity. Include do-nothing and simple heuristic baselines. Show infeasibility explicitly. Never recommend a customer intervention solely from churn risk.
 - Expand paired panes into draggable, keyboard-resizable, locally saved layouts with optional linked filters, undo, reset and validated layout import/export. Add a command palette for actions, annotated timelines, accessible presentation mode and bilingual report generation with evidence references.

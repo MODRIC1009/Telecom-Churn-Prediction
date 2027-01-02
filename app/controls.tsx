@@ -95,7 +95,29 @@ export function Controls({
     ["twin", t("Stress-test a retention budget.", "اختبر ميزانية الاستبقاء.")],
     ["trust", t("Review evidence and reproducibility.", "راجع الأدلة.")],
   ];
+  const [route95, onRoute95] = useState("");
+  const actions95 = (
+    route95 === "arena"
+      ? [
+          ["present", t("Present briefing", "عرض التقرير")],
+          ["report", t("Download bilingual report", "تنزيل التقرير")],
+          ["undo", t("Undo quarter", "تراجع عن الربع")],
+        ]
+      : route95 === "workspace"
+        ? [
+            ["swap", t("Swap panes", "تبديل اللوحات")],
+            ["export", t("Export layout", "تصدير التخطيط")],
+            ["undo", t("Undo layout", "تراجع عن التخطيط")],
+            ["present", t("Present layout", "عرض التخطيط")],
+          ]
+        : []
+  ).filter(([, name]) => name.toLowerCase().includes(q.trim().toLowerCase()));
+  function action95(name: string) {
+    dialog.current?.close();
+    window.dispatchEvent(new CustomEvent("action95", { detail: name }));
+  }
   function show() {
+    onRoute95(location.hash.slice(1).split("?")[0]);
     query("");
     dialog.current?.showModal();
   }
@@ -107,7 +129,14 @@ export function Controls({
         e.preventDefault();
         show();
       }
-      if (e.key === "Escape") document.body.classList.remove("present");
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) {
+        document.body.classList.remove("present");
+        if (
+          window.parent !== window &&
+          document.documentElement.classList.contains("embedded7")
+        )
+          window.parent.postMessage("gs-exit-95", location.origin);
+      }
     }
     function begin() {
       next(0);
@@ -221,6 +250,11 @@ export function Controls({
             value={q}
             onChange={(e) => query(e.target.value)}
             onKeyDown={(e) => {
+              if (e.key === "Enter") e.preventDefault();
+              if (e.key === "Enter" && q.trim() && actions95.length) {
+                action95(actions95[0][0]);
+                return;
+              }
               if (e.key === "Enter" && (hits[0] || results[0])) {
                 location.hash = hits[0] || link(results[0]);
                 dialog.current?.close();
@@ -244,7 +278,12 @@ export function Controls({
         >
           {t("Toggle high contrast", "تباين عالٍ")}
         </button>
-        {!results.length && !hits.length && (
+        {actions95.map(([a, name]) => (
+          <button key={a} onClick={() => action95(a)}>
+            {name}
+          </button>
+        ))}
+        {!results.length && !hits.length && !actions95.length && (
           <p>{t("No matching workspace", "لا توجد نتائج")}</p>
         )}
         {hits.map((p) => (
