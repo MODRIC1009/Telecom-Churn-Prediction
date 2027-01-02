@@ -19,7 +19,10 @@ def test_release_benchmarks():
 def test_city_rasters():
     geo=data("geo")
     assert len(geo)==6
-    for rows in geo.values():
+    panel=json.loads(Path("lib/market.json").read_bytes())["panel"]
+    for code,rows in geo.items():
+        for j,year in [(2,"2010"),(3,"2020")]:
+            assert 0<sum(r[j] for r in rows)<=panel[code][year][4]
         assert len(rows)==576
         assert all(0<=r[1]<=255 and min(r[2:])>=0 for r in rows)
         assert max(r[3] for r in rows)>5000

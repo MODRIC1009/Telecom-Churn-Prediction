@@ -9,6 +9,7 @@ from PIL import Image
 CITY={"ARE":(55.27,25.20),"SAU":(46.71,24.71),"OMN":(58.43,23.58),
       "QAT":(51.53,25.28),"BHR":(50.58,26.22),"KWT":(47.98,29.37)}
 CACHE=Path(".tmp/raster")
+PANEL=json.loads(Path("lib/market.json").read_bytes())["panel"]
 N=24
 
 
@@ -50,10 +51,19 @@ def city(code):
         rows=(north-v+(np.arange(raster.height)+.5)*b)/.027
         ix=np.flatnonzero((cols>=0)&(cols<N))
         iy=np.flatnonzero((rows>=0)&(rows<N))
-        arr=np.asarray(raster)[np.ix_(iy,ix)]
+        # Preserve the relative weights while matching the dashboard national series.
+        grid=np.maximum(0,np.asarray(raster,dtype=float))
+        population=PANEL[code][str(year)][4]
+        if not population or not np.isfinite(grid.sum()) or grid.sum()<=0:
+            raise ValueError("Invalid population weights")
+        arr=grid[np.ix_(iy,ix)]*(population/grid.sum())
         z=np.zeros_like(X)
         np.add.at(z,(rows[iy,None].astype(int),cols[ix].astype(int)),np.maximum(0,arr))
-        values.append(z)
+        # Largest remainders preserve the rounded window sum.
+        base=np.floor(z)
+        extra=int(round(z.sum())-base.sum())
+        base.flat[np.argsort(-(z-base).ravel(),kind="stable")[:extra]]+=1
+        values.append(base)
     print(code,[round(a.max()) for a in values],flush=True)
     return np.stack(values,axis=-1).round().astype(int).reshape(-1,4).tolist()
 

@@ -309,7 +309,7 @@ export default function City({
         </small>
         <Stats
           values={[
-            [t("Grid population", "سكان الشبكة"), compact(city.pop)],
+            [t("Estimated residents", "السكان تقديرياً"), compact(city.pop)],
             [t("Before failure", "قبل العطل"), pct(city.before / city.load)],
             [t("After outage", "بعد العطل"), pct(city.impaired / city.load)],
             [t("After expansion", "بعد التوسع"), pct(city.after / city.load)],
@@ -377,7 +377,11 @@ export default function City({
         </p>
         <small>
           <a href="https://www.worldpop.org/">WorldPop</a> 2010 ↔ 2020 ·{" "}
-          {t("interpolated", "استيفاء")} · NASA GIBS VIIRS 2012 ·{" "}
+          {t(
+            "scaled to national population, interpolated between years",
+            "تعديل حسب إجمالي السكان والاستيفاء بين السنوات",
+          )}{" "}
+          · NASA GIBS VIIRS 2012 ·{" "}
           <a href="https://registry.opendata.aws/terrain-tiles/">
             Terrain Tiles
           </a>{" "}
