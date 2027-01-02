@@ -1,4 +1,6 @@
-# GulfSignal 7.6 release
+# GulfSignal 8.0 release
+
+See the [preservation inventory and release criteria](FINAL-ROADMAP.md). Run the Oracle checks with `npx playwright test eight.spec.ts`.
 
 Review [the 7.6 methods](V7.md) before refreshing public snapshots. Run `node scripts/budget7.cjs` after building. Install Firefox and WebKit with Playwright for `npx playwright test --config playwright.engines.ts`.
 

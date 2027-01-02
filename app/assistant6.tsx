@@ -314,6 +314,12 @@ export default function AssistantTools({
   return (
     <>
       <div className="flex5">
+        <a href="#oracle">
+          {t(
+            "Compare GCC indicators in Oracle",
+            "مقارنة مؤشرات الخليج في أوراكل",
+          )}
+        </a>
         <button onClick={dictate}>{t("Dictate locally", "إملاء محلي")}</button>
         {read && (
           <button onClick={speak}>{t("Read answer", "قراءة الإجابة")}</button>

@@ -6,6 +6,14 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 8.0 · Oracle
+
+[Ask Oracle](https://gulfsignal.vercel.app/#oracle) · [Final roadmap through 10.0](docs/FINAL-ROADMAP.md)
+
+Try **GCC population growth 2020 to 2025** or **UAE vs Saudi broadband 2024**, then enter **2023**. The bilingual analyst computes answers locally from the World Bank and ITU snapshots. Questions use a limited vocabulary. Use the selectors to clarify an interpretation. Growth means end minus start in the indicator's units. Missing observations stay out of rankings.
+
+The change monitor compares annual differences against up to eight preceding differences. With at least five valid differences and positive median absolute deviation, it flags absolute modified z-scores of 3.5 or more. Inspect the source and historical context before drawing conclusions. The JSON download includes raw comparison values, source hashes and all 30 checks. No language model supplies numerical answers.
+
 ## GulfSignal 7.6
 
 [Globe](https://gulfsignal.vercel.app/#command) · [Operator simulation](https://gulfsignal.vercel.app/#economy) · [Global comparison](https://gulfsignal.vercel.app/#world) · [Site planning](https://gulfsignal.vercel.app/#placement) · [Network](https://gulfsignal.vercel.app/#graph) · [Event replay](https://gulfsignal.vercel.app/#stream) · [Local analysis](https://gulfsignal.vercel.app/#query) · [Research](https://gulfsignal.vercel.app/#papers) · [Workspace](https://gulfsignal.vercel.app/#workspace)

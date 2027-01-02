@@ -2,6 +2,7 @@
 import { Hero, Controls } from "./controls";
 import dynamic from "next/dynamic";
 import {
+  ScanLine,
   Orbit,
   Microscope,
   SlidersHorizontal,
@@ -71,6 +72,7 @@ const Atlas = dynamic(() => import("./atlas"), { ssr: false });
 const Desk = dynamic(() => import("./desk"));
 const Five = dynamic(() => import("./five"), { ssr: false });
 const Six = dynamic(() => import("./six"), { ssr: false });
+const Oracle = dynamic(() => import("./oracle8"), { ssr: false });
 const Seven = dynamic(() => import("./seven"), { ssr: false });
 const pages = [
   "overview",
@@ -115,6 +117,7 @@ const pages = [
   "query",
   "papers",
   "workspace",
+  "oracle",
 ];
 const icons = [
   LayoutDashboard,
@@ -159,6 +162,7 @@ const icons = [
   Database,
   Microscope,
   PanelsTopLeft,
+  ScanLine,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -233,6 +237,7 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("Analytics studio", "استوديو التحليلات"),
     t("Research library", "مكتبة الأبحاث"),
     t("My workspace", "مساحة العمل"),
+    t("Oracle analyst", "محلل أوراكل"),
   ];
   useEffect(() => {
     const read = () => {
@@ -261,9 +266,9 @@ function Shell({ toggle }: { toggle: () => void }) {
         </a>
         <nav>
           {[
-            0, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 23,
-            9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24, 19, 25, 17, 13,
-            27, 28, 29, 30, 31, 32,
+            0, 42, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18,
+            23, 9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24, 19, 25, 17,
+            13, 27, 28, 29, 30, 31, 32,
           ].map((i) => {
             const label = labels[i];
             const Icon = icons[i];
@@ -298,7 +303,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 7.6</small>
+            <small>GulfSignal / 8.0</small>
           </div>
         </div>
       </aside>
@@ -392,8 +397,9 @@ function Shell({ toggle }: { toggle: () => void }) {
                 .slice(26, 33)
                 .map((id) => <Six key={id} id={id} {...props} />),
               ...pages
-                .slice(33)
+                .slice(33, 42)
                 .map((id) => <Seven key={id} id={id} {...props} />),
+              <Oracle key="oracle" code={code} />,
             ][page]
           }
           <footer>

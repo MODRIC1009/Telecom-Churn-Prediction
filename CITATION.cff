@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite GulfSignal software and the original datasets used in your analysis."
 title: "GulfSignal — GCC telecommunications intelligence"
-version: "7.6.0"
+version: "8.0.0"
 type: software
 authors:
   - name: "MODRIC1009"
