@@ -49,11 +49,15 @@ self.onmessage = async ({ data }) => {
   try {
     bot ??= await pipeline(
       "text-generation",
-      "onnx-community/Qwen2.5-0.5B-Instruct",
+      data.large
+        ? "onnx-community/Qwen2.5-1.5B-Instruct"
+        : "onnx-community/Qwen2.5-0.5B-Instruct",
       {
         device: "wasm",
         dtype: "int8",
-        revision: "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
+        revision: data.large
+          ? "d54957e3af1be04546436e874a60fe386041b244"
+          : "22942cb7d7ba4cc81bb4673549ca4d4614469b5e",
         progress_callback: (e) => {
           if (e.status === "progress" && e.file.endsWith(".onnx"))
             postMessage({ progress: Math.round(e.progress) });

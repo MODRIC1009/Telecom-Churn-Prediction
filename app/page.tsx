@@ -14,6 +14,13 @@ import {
   Bot,
   Workflow,
   UsersRound,
+  Boxes,
+  BrainCircuit,
+  Waypoints,
+  Scale,
+  Activity,
+  Landmark,
+  TestTubeDiagonal,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
@@ -63,6 +70,7 @@ import { Predict, Batch, Retention, Research } from "./lab";
 const Atlas = dynamic(() => import("./atlas"), { ssr: false });
 const Desk = dynamic(() => import("./desk"));
 const Five = dynamic(() => import("./five"), { ssr: false });
+const Six = dynamic(() => import("./six"), { ssr: false });
 const pages = [
   "overview",
   "operators",
@@ -90,6 +98,13 @@ const pages = [
   "cohorts",
   "copilot",
   "pipeline",
+  "terrain",
+  "neural",
+  "policy",
+  "privacy",
+  "drift",
+  "tests",
+  "strategy",
 ];
 const icons = [
   LayoutDashboard,
@@ -118,6 +133,13 @@ const icons = [
   UsersRound,
   Bot,
   Workflow,
+  Boxes,
+  BrainCircuit,
+  Waypoints,
+  Scale,
+  Activity,
+  TestTubeDiagonal,
+  Landmark,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -176,6 +198,13 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("Subscriber simulator", "محاكي المشتركين"),
     t("AI copilot", "المساعد الذكي"),
     t("Model operations", "تشغيل النماذج"),
+    t("City twin", "التوأم الحضري"),
+    t("Deep benchmarks", "مقارنة النماذج العميقة"),
+    t("Policy arena", "مقارنة السياسات"),
+    t("Privacy lab", "مختبر الخصوصية"),
+    t("Drift monitor", "مراقبة الانحراف"),
+    t("Experiment lab", "مختبر التجارب"),
+    t("Strategy room", "غرفة الاستراتيجية"),
   ];
   useEffect(() => {
     const read = () => {
@@ -204,20 +233,22 @@ function Shell({ toggle }: { toggle: () => void }) {
         </a>
         <nav>
           {[
-            0, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 23, 9, 16, 10, 11, 12,
-            15, 22, 24, 19, 25, 17, 13,
+            0, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 23, 9, 16, 10, 11,
+            12, 15, 22, 24, 19, 25, 17, 13, 27, 28, 29, 30, 31, 32,
           ].map((i) => {
             const label = labels[i];
             const Icon = icons[i];
             return (
               <div key={label}>
-                {[0, 7, 12].includes(i) && (
+                {[0, 7, 12, 27].includes(i) && (
                   <small>
-                    {i === 0
-                      ? t("Market intelligence", "تحليل السوق")
-                      : i === 7
-                        ? t("Customer analytics", "تحليل العملاء")
-                        : t("Research", "الأبحاث")}
+                    {i === 27
+                      ? t("Research edition", "نسخة الأبحاث")
+                      : i === 0
+                        ? t("Market intelligence", "تحليل السوق")
+                        : i === 7
+                          ? t("Customer analytics", "تحليل العملاء")
+                          : t("Research", "الأبحاث")}
                   </small>
                 )}
                 <a
@@ -238,7 +269,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 5.0</small>
+            <small>GulfSignal / 6.0</small>
           </div>
         </div>
       </aside>
@@ -275,7 +306,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <div className="title">
             <div>
               <small className="eyebrow">
-                {page < 7 || page === 14 || page === 21
+                {page < 7 || page === 14 || page === 21 || page === 26
                   ? t("GCC telecom intelligence", "اتصالات الخليج")
                   : page !== 13 && page !== 17
                     ? t("Research workspace", "مساحة الأبحاث")
@@ -326,8 +357,11 @@ function Shell({ toggle }: { toggle: () => void }) {
                 .slice(15, 21)
                 .map((id) => <Desk key={id + route} id={id} {...props} />),
               ...pages
-                .slice(21)
+                .slice(21, 26)
                 .map((id) => <Five key={id} id={id} {...props} />),
+              ...pages
+                .slice(26)
+                .map((id) => <Six key={id} id={id} {...props} />),
             ][page]
           }
           <footer>

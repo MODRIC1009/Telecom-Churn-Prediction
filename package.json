@@ -1,6 +1,6 @@
 {
   "name": "gulfsignal",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "GCC telecom markets and customer retention research",
   "scripts": {
     "dev": "next dev --webpack",
@@ -25,6 +25,7 @@
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
     "prettier": "^3.10.3",
     "topojson-client": "^3.1.0",
     "typescript": "5.9",
@@ -45,7 +46,8 @@
     "papaparse": "^5.7.2",
     "pptxgenjs": "^4.0.1",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "three": "^0.188.0"
   },
   "private": true
 }

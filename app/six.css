@@ -1,0 +1,132 @@
+.six .bar6 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--six) 12%, transparent),
+    #31daca13
+  );
+  backdrop-filter: blur(14px);
+}
+.bar6 strong {
+  margin-inline-end: auto;
+  color: var(--six);
+}
+.bar6 input {
+  padding: 3px;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+}
+.bar6 :is(button, select) {
+  padding: 7px 10px;
+}
+.six .card {
+  box-shadow:
+    0 12px 38px #172e5a0a,
+    inset 0 3px color-mix(in srgb, var(--six) 32%, transparent);
+  transition: box-shadow 0.3s;
+}
+.six .card:hover {
+  box-shadow:
+    0 16px 38px #172e5a16,
+    inset 0 3px var(--six);
+}
+.six .card .primary {
+  background: var(--six);
+  color: white;
+}
+.six details summary,
+.five details summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 700;
+  padding-block: 12px;
+}
+.six .world6 {
+  width: 100%;
+  height: clamp(360px, 54vh, 680px);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 48% 55%, #224b63, #071931 70%);
+  margin-bottom: 14px;
+  resize: vertical;
+  max-height: 85vh;
+  min-height: 275px;
+}
+.world6 canvas,
+.world6 svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.world6 canvas {
+  cursor: grab;
+}
+.world6 canvas:active {
+  cursor: grabbing;
+}
+.six.dense6 {
+  gap: 8px;
+}
+.six.dense6 .card {
+  padding: 14px;
+}
+.six.dense6 :is(p, small, .flex5) {
+  margin-block: 5px;
+}
+.six.dense6 .stat5 > div {
+  padding: 9px;
+}
+.six .chart5 {
+  direction: ltr;
+}
+.six .stat5 b {
+  font-size: clamp(16px, 1.7vw, 24px);
+}
+.six .bar5 {
+  grid-template-columns: minmax(84px, 1fr) 3fr minmax(55px, 1fr);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .six .card {
+    animation: enter6 0.32s ease-out;
+  }
+  .six .bar5 i i {
+    transition: width 0.36s;
+  }
+  .six .chart5 polyline {
+    animation: enter6 0.54s ease-out;
+  }
+}
+@keyframes enter6 {
+  from {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 640px) {
+  .six .card {
+    padding: 15px;
+  }
+  .six .bar6 strong {
+    width: 100%;
+  }
+  .six .stat5 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .six .flex5 label {
+    min-width: 115px;
+  }
+  .six .world6 {
+    height: 320px;
+  }
+  .six .chart5 {
+    min-height: 110px;
+  }
+}

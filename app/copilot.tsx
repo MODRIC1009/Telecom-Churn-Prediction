@@ -1,3 +1,4 @@
+import AssistantTools, { retrieve } from "./assistant6";
 import { useEffect, useRef, useState } from "react";
 import { Code, codes, markets } from "../lib/catalog";
 import { panel, num, useT, download } from "./common";
@@ -10,6 +11,7 @@ export default function Copilot({ code }: { code: Code }) {
     [history, save] = useState<Brief[]>([]),
     [status, msg] = useState(""),
     [busy, lock] = useState(false),
+    [large, selectModel] = useState(false),
     worker = useRef<Worker | null>(null);
   useEffect(() => () => worker.current?.terminate(), []);
   function ask(question: string, ai = false) {
@@ -97,10 +99,21 @@ export default function Copilot({ code }: { code: Code }) {
                 : g.toFixed(2) + "% " + t("vs 2024", "مقارنة بعام ٢٠٢٤"),
             ].join(" · "),
           );
+    const docs = retrieve(prompt);
+    const grounded =
+      docs.length > 0 &&
+      !causal &&
+      !/mobile|fixed|broadband|compare|قارن|اشتراكات/i.test(prompt);
     const item = {
       question: prompt,
-      lines,
-      url: causal ? "#causal" : risk ? "#pipeline" : "#overview",
+      lines: grounded ? docs.map((d) => t(d.row[2], d.row[3])) : lines,
+      url: grounded
+        ? "#" + docs[0].row[1]
+        : causal
+          ? "#causal"
+          : risk
+            ? "#pipeline"
+            : "#overview",
     };
     set("");
     save([item, ...history].slice(0, 10));
@@ -135,9 +148,26 @@ export default function Copilot({ code }: { code: Code }) {
           return;
         }
         const index = Number(String(data.answer).match(/[1-6]/)?.[0]) - 1;
-        if (Number.isInteger(index) && index >= 0 && index < lines.length) {
-          const sorted = [lines[index], ...lines.filter((_, j) => j !== index)];
-          save([{ ...item, lines: sorted, ai: true }, ...history].slice(0, 10));
+        if (
+          Number.isInteger(index) &&
+          index >= 0 &&
+          index < item.lines.length
+        ) {
+          const sorted = [
+            item.lines[index],
+            ...item.lines.filter((_, j) => j !== index),
+          ];
+          save(
+            [
+              {
+                ...item,
+                url: grounded ? "#" + docs[index].row[1] : item.url,
+                lines: sorted,
+                ai: true,
+              },
+              ...history,
+            ].slice(0, 10),
+          );
           msg(
             t(
               "Local model selected the lead fact.",
@@ -150,8 +180,10 @@ export default function Copilot({ code }: { code: Code }) {
       };
       msg(t("Preparing local model…", "تحضير النموذج المحلي…"));
       w.postMessage({
+        large,
         lang: t("English", "Arabic"),
-        facts: prompt + "\n" + lines.map((l, i) => i + 1 + ". " + l).join("\n"),
+        facts:
+          prompt + "\n" + item.lines.map((l, i) => i + 1 + ". " + l).join("\n"),
       });
     } catch {
       lock(false);
@@ -165,7 +197,21 @@ export default function Copilot({ code }: { code: Code }) {
   }
   return (
     <section className="card">
-      <span className="pill5">Qwen2.5 · 0.5B · INT8</span>
+      <span className="pill5">Qwen2.5 · INT8</span>{" "}
+      <select
+        aria-label="Local model"
+        disabled={busy}
+        value={large ? "large" : "standard"}
+        onChange={(e) => {
+          worker.current?.terminate();
+          worker.current = null;
+          selectModel(e.target.value === "large");
+          msg("");
+        }}
+      >
+        <option value="standard">0.5B · ~550 MB</option>
+        <option value="large">1.5B · ~1.62 GB</option>
+      </select>
       <h2>{t("Ask about the evidence", "اسأل عن الأدلة")}</h2>
       <p>
         {t(
@@ -211,10 +257,15 @@ export default function Copilot({ code }: { code: Code }) {
           {t("Brief with local AI", "ملخص بالذكاء المحلي")}
         </button>
       </form>
+      <AssistantTools
+        query={q}
+        ask={set}
+        read={history[0]?.lines.join(". ") || ""}
+      />
       <small>
         {t(
-          "Optional AI downloads about 550 MB from Hugging Face and this site. The model chooses the opening fact. Code supplies every figure. Questions stay on this device. Offline reuse depends on browser storage.",
-          "التنزيل الاختياري نحو ٥٥٠ ميغابايت. يختار النموذج أول معلومة وتحسب البرمجيات الأرقام. تبقى الأسئلة على الجهاز.",
+          "Optional AI downloads the selected model (about 550 MB or 1.62 GB on high-memory devices) from Hugging Face and this site. The model chooses the opening fact. Code supplies every figure. Questions stay on this device. Offline reuse depends on browser storage.",
+          "التنزيل الاختياري نحو ٥٥٠ ميغابايت أو ١٫٦٢ غيغابايت. يختار النموذج أول معلومة وتحسب البرمجيات الأرقام. تبقى الأسئلة على الجهاز.",
         )}
       </small>
       <p role="status">{status}</p>

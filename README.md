@@ -6,6 +6,16 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 6.0 · Research Edition
+
+[City twin](https://gulfsignal.vercel.app/#terrain) · [Deep benchmarks](https://gulfsignal.vercel.app/#neural) · [Policy arena](https://gulfsignal.vercel.app/#policy) · [Privacy lab](https://gulfsignal.vercel.app/#privacy) · [Drift monitor](https://gulfsignal.vercel.app/#drift) · [Experiment lab](https://gulfsignal.vercel.app/#tests) · [Strategy room](https://gulfsignal.vercel.app/#strategy)
+
+![Dubai city simulation](docs/city6.png)
+
+Explore six Gulf city windows using WorldPop, NASA VIIRS and Mapzen terrain. Buildings, network links, traffic and outages are simulated. The [research guide](docs/V6.md) covers attribution, reproducibility, model limitations, local CSV analysis and optional browser inference.
+
+The deep benchmark holds out the same 1,409 IBM accounts for six approaches. FT-Transformer reached 0.845 ROC AUC and logistic regression reached 0.840 on this split. The audited predictor is unchanged. Simulated policies and strategy scenarios do not measure GCC campaign effects.
+
 ## GulfSignal 5.0
 
 [Historical cell atlas](https://gulfsignal.vercel.app/#cells) · [Causal lab](https://gulfsignal.vercel.app/#causal) · [Subscriber simulator](https://gulfsignal.vercel.app/#cohorts) · [AI copilot](https://gulfsignal.vercel.app/#copilot) · [Model operations](https://gulfsignal.vercel.app/#pipeline)
