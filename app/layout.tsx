@@ -5,6 +5,7 @@ import "./studio.css";
 import "./upgrades.css";
 import "./five.css";
 import "./six.css";
+import "./seven.css";
 import { Analytics } from "@vercel/analytics/next";
 export const metadata = {
   openGraph: {

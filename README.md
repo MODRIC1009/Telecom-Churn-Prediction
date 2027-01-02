@@ -6,6 +6,12 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 7.6
+
+[Globe](https://gulfsignal.vercel.app/#command) · [Operator simulation](https://gulfsignal.vercel.app/#economy) · [Global comparison](https://gulfsignal.vercel.app/#world) · [Site planning](https://gulfsignal.vercel.app/#placement) · [Network](https://gulfsignal.vercel.app/#graph) · [Event replay](https://gulfsignal.vercel.app/#stream) · [Local analysis](https://gulfsignal.vercel.app/#query) · [Research](https://gulfsignal.vercel.app/#papers) · [Workspace](https://gulfsignal.vercel.app/#workspace)
+
+Try a price change, undo it and compare outcomes across scenarios. The operators and accounts in this experiment are fictional. The public market comparisons cover 30 economies and include 2025 ITU affordability measures. See [methods and limitations](docs/V7.md) and the [research notebook](public/research.ipynb).
+
 ## GulfSignal 6.0 · Research Edition
 
 [City twin](https://gulfsignal.vercel.app/#terrain) · [Deep benchmarks](https://gulfsignal.vercel.app/#neural) · [Policy arena](https://gulfsignal.vercel.app/#policy) · [Privacy lab](https://gulfsignal.vercel.app/#privacy) · [Drift monitor](https://gulfsignal.vercel.app/#drift) · [Experiment lab](https://gulfsignal.vercel.app/#tests) · [Strategy room](https://gulfsignal.vercel.app/#strategy)

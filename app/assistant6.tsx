@@ -1,8 +1,44 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Papa from "papaparse";
 import { num, useT } from "./common";
 import deep from "../lib/deep6.json";
 const library = [
+  [
+    "economy price competition migration carrier",
+    "economy",
+    "Simulate a price cut against two adaptive fictional operators with quarterly responses.",
+    "محاكاة خصم في سوق افتراضي.",
+  ],
+  [
+    "optimal placement energy carbon coverage place new radio stations base stations tower sites",
+    "placement",
+    "Find where to place radio stations. Compare five algorithms against an integer coverage optimum and check resilience.",
+    "مقارنة خمسة مناهج لتوزيع المواقع.",
+  ],
+  [
+    "global subscriptions mobile broadband countries comparison",
+    "world",
+    "Compare thirty markets from World Bank indicators. Missing observations are excluded.",
+    "مقارنة ثلاثين سوقاً حسب البنك الدولي.",
+  ],
+  [
+    "database SQL parquet import data",
+    "query",
+    "Load local tables, compare models and export analytical results.",
+    "تحليل الملفات محلياً ومقارنة النماذج.",
+  ],
+  [
+    "online stream events incremental learning",
+    "stream",
+    "Replay synthetic incidents with incremental updates and cumulative Brier loss.",
+    "محاكاة أحداث مع تعلم تدريجي.",
+  ],
+  [
+    "models transfer research papers experts",
+    "papers",
+    "Explore feature transfer and annual growth benchmarks.",
+    "استكشف دراسات النقل والتنبؤ.",
+  ],
   [
     "conformal uncertainty coverage guarantee prediction sets نطاق التغطية التنبؤ",
     "neural",
@@ -150,6 +186,40 @@ export default function AssistantTools({
     [column, set] = useState(""),
     [result, show] = useState("");
   const hits = retrieve(query);
+  const [semantic, rank] = useState<{ q: string; ids: number[] }>({
+    q: "",
+    ids: [],
+  });
+  const [loading, wait] = useState(false),
+    worker = useRef<Worker | null>(null);
+  useEffect(() => () => worker.current?.terminate(), []);
+  function search() {
+    const w = (worker.current ??= new Worker("/assistant.js", {
+      type: "module",
+    }));
+    wait(true);
+    msg("");
+    const fail = () => {
+      wait(false);
+      msg(
+        t(
+          "Local embeddings unavailable. Keyword matches remain visible.",
+          "البحث الدلالي غير متاح.",
+        ),
+      );
+    };
+    w.onerror = fail;
+    w.onmessage = ({ data }) => {
+      if (data.error) return fail();
+      if (data.matches) {
+        rank({ q: query, ids: data.matches.map((a: { i: number }) => a.i) });
+        wait(false);
+      }
+    };
+    w.postMessage({
+      search: [query, ...library.map((a) => a[0] + " " + a[2])],
+    });
+  }
   const voice = t("en-US", "ar-SA");
   async function dictate() {
     const R =
@@ -250,8 +320,23 @@ export default function AssistantTools({
         )}
         <small>{message}</small>
       </div>
+      <div className="flex5">
+        <a href="#query">{t("Open local analytics", "تحليل البيانات")}</a>
+        <button disabled={!query.trim() || loading} onClick={search}>
+          {loading
+            ? "…"
+            : t("Semantic search · English · ~55 MB", "بحث دلالي بالإنجليزية")}
+        </button>
+      </div>
+      {semantic.q === query &&
+        semantic.ids.map((i) => (
+          <p key={i}>
+            <a href={"#" + library[i][1]}>{library[i][1]} ↗</a>{" "}
+            {t(library[i][2], library[i][3])}
+          </p>
+        ))}
       {hits.map(({ row }) => (
-        <div className="panel5" key={row[1]}>
+        <div className="panel5" key={row[0]}>
           {t(row[2], row[3])} <a href={"#" + row[1]}>{row[1]} ↗</a>
         </div>
       ))}

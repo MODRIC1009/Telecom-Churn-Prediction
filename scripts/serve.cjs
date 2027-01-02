@@ -13,6 +13,7 @@ const types = {
   ".html": "text/html",
   ".woff2": "font/woff2",
   ".json": "application/json",
+  ".ipynb": "application/x-ipynb+json",
   ".txt": "text/plain",
 };
 http
@@ -34,6 +35,6 @@ http
           .end(data);
     });
   })
-  .listen(4183, "127.0.0.1", () =>
-    console.log("GulfSignal http://127.0.0.1:4183"),
+  .listen(Number(process.env.PORT || 4183), "127.0.0.1", () =>
+    console.log("GulfSignal http://127.0.0.1:" + (process.env.PORT || 4183)),
   );

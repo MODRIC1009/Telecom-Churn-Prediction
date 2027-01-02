@@ -11,6 +11,7 @@ export default {
           contextRegExp: /pptxgenjs/,
         }),
       );
+    config.resolve.alias["@duckdb/duckdb-wasm$"] = "@duckdb/duckdb-wasm/dist/duckdb-browser";
     return config;
   },
 };

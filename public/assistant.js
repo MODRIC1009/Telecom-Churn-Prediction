@@ -44,9 +44,33 @@ if (navigator.storage?.getDirectory) {
 env.backends.onnx.wasm.numThreads = 1;
 const base = location.origin + "/engine/ort-wasm-simd-threaded.asyncify.";
 env.backends.onnx.wasm.wasmPaths = { mjs: base + "mjs", wasm: base + "wasm" };
-let bot;
+let bot, embed;
 self.onmessage = async ({ data }) => {
   try {
+    if (data.search) {
+      embed ??= await pipeline(
+        "feature-extraction",
+        "Xenova/all-MiniLM-L6-v2",
+        {
+          revision: "751bff37182d3f1213fa05d7196b954e230abad9",
+          device: "wasm",
+          dtype: "q8",
+        },
+      );
+      const [query, ...passages] = (
+        await embed(data.search, { pooling: "mean", normalize: true })
+      ).tolist();
+      postMessage({
+        matches: passages
+          .map((v, i) => ({
+            i,
+            score: v.reduce((n, x, j) => n + x * query[j], 0),
+          }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 3),
+      });
+      return;
+    }
     bot ??= await pipeline(
       "text-generation",
       data.large

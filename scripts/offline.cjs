@@ -19,6 +19,7 @@ const id = crypto
   .update(fs.readFileSync("out/index.html"))
   .update(fs.readFileSync("out/assistant.js"))
   .update(fs.readFileSync("out/engine/transformers.min.js"))
+  .update(fs.readFileSync("out/engine/duckdb-browser-eh.worker.js"))
   .digest("hex")
   .slice(0, 16);
 fs.writeFileSync(

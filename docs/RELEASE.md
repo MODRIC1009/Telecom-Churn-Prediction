@@ -1,4 +1,6 @@
-# GulfSignal 6 release
+# GulfSignal 7.6 release
+
+Review [the 7.6 methods](V7.md) before refreshing public snapshots. Run `node scripts/budget7.cjs` after building. Install Firefox and WebKit with Playwright for `npx playwright test --config playwright.engines.ts`.
 
 Build from main with Node 24 and Python 3.14. Install requirements.txt in a fresh virtual environment. Run npm ci and python -m pytest tests -q. Use npx playwright install chromium to install the browser if needed. Keep raw data and uploaded CSVs outside the web export.
 

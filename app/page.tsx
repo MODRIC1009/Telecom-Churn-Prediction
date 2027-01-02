@@ -71,6 +71,7 @@ const Atlas = dynamic(() => import("./atlas"), { ssr: false });
 const Desk = dynamic(() => import("./desk"));
 const Five = dynamic(() => import("./five"), { ssr: false });
 const Six = dynamic(() => import("./six"), { ssr: false });
+const Seven = dynamic(() => import("./seven"), { ssr: false });
 const pages = [
   "overview",
   "operators",
@@ -105,6 +106,15 @@ const pages = [
   "drift",
   "tests",
   "strategy",
+  "command",
+  "economy",
+  "graph",
+  "stream",
+  "placement",
+  "world",
+  "query",
+  "papers",
+  "workspace",
 ];
 const icons = [
   LayoutDashboard,
@@ -140,6 +150,15 @@ const icons = [
   Activity,
   TestTubeDiagonal,
   Landmark,
+  Orbit,
+  Landmark,
+  Waypoints,
+  Activity,
+  TowerControl,
+  Globe2,
+  Database,
+  Microscope,
+  PanelsTopLeft,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -205,6 +224,15 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("Drift monitor", "مراقبة الانحراف"),
     t("Experiment lab", "مختبر التجارب"),
     t("Strategy room", "غرفة الاستراتيجية"),
+    t("Command centre", "مركز القيادة"),
+    t("Operator economy", "اقتصاد المشغلين"),
+    t("Influence graph", "شبكة التأثير"),
+    t("Event stream", "تدفق الأحداث"),
+    t("Site optimizer", "تحسين المواقع"),
+    t("Global benchmarks", "المقارنات العالمية"),
+    t("Analytics studio", "استوديو التحليلات"),
+    t("Research library", "مكتبة الأبحاث"),
+    t("My workspace", "مساحة العمل"),
   ];
   useEffect(() => {
     const read = () => {
@@ -233,8 +261,9 @@ function Shell({ toggle }: { toggle: () => void }) {
         </a>
         <nav>
           {[
-            0, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 23, 9, 16, 10, 11,
-            12, 15, 22, 24, 19, 25, 17, 13, 27, 28, 29, 30, 31, 32,
+            0, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 23,
+            9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24, 19, 25, 17, 13,
+            27, 28, 29, 30, 31, 32,
           ].map((i) => {
             const label = labels[i];
             const Icon = icons[i];
@@ -269,7 +298,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 6.0</small>
+            <small>GulfSignal / 7.6</small>
           </div>
         </div>
       </aside>
@@ -360,8 +389,11 @@ function Shell({ toggle }: { toggle: () => void }) {
                 .slice(21, 26)
                 .map((id) => <Five key={id} id={id} {...props} />),
               ...pages
-                .slice(26)
+                .slice(26, 33)
                 .map((id) => <Six key={id} id={id} {...props} />),
+              ...pages
+                .slice(33)
+                .map((id) => <Seven key={id} id={id} {...props} />),
             ][page]
           }
           <footer>

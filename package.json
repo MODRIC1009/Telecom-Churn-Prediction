@@ -1,6 +1,6 @@
 {
   "name": "gulfsignal",
-  "version": "6.0.0",
+  "version": "7.6.0",
   "description": "GCC telecom markets and customer retention research",
   "scripts": {
     "dev": "next dev --webpack",
@@ -20,24 +20,28 @@
   },
   "homepage": "https://gulfsignal.vercel.app/",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/papaparse": "^5.5.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
+    "fast-check": "^5.0.1",
     "prettier": "^3.10.3",
     "topojson-client": "^3.1.0",
     "typescript": "5.9",
     "world-atlas": "^2.0.2"
   },
   "dependencies": {
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/ibm-plex-sans-arabic": "^6.0.1",
     "@huggingface/transformers": "^4.4.0",
     "@types/d3-geo": "^3.1.1",
     "@types/topojson-client": "^3.1.5",
     "@vercel/analytics": "^2.0.1",
+    "apache-arrow": "^17.0.0",
     "d3-geo": "^3.1.2",
     "exceljs": "^4.4.0",
     "h3-js": "^4.5.0",

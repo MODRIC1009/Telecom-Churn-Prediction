@@ -9,5 +9,8 @@
 
 !scripts/
 !scripts/offline.cjs
+!scripts/engine.cjs
+!data/
+!data/tariff-review.json
 !public/
 !public/**

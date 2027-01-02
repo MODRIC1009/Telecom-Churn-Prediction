@@ -3,7 +3,8 @@ WORKDIR /site
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package*.json ./
 RUN npm ci
-COPY scripts/offline.cjs scripts/offline.cjs
+COPY scripts scripts
+COPY data/tariff-review.json data/tariff-review.json
 COPY public public
 COPY app app
 COPY lib lib

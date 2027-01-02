@@ -2,6 +2,9 @@
 import json
 import math
 from pathlib import Path
+import asyncio
+import random
+from fastapi.responses import StreamingResponse
 from fastapi import FastAPI, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -34,6 +37,22 @@ class Customer(BaseModel):
             if (v=="No internet service") != (self.InternetService=="No"):
                 raise ValueError("Inconsistent internet services")
         return self
+
+
+async def events(count, rate, seed):
+    rng=random.Random(seed)
+    for i in range(count):
+        outage=0.4<=i/count<0.6
+        yield json.dumps(dict(seq=i,account=rng.randrange(256),synthetic=True,
+                              outage=outage,drop=int(rng.random() < (.65 if outage else .08))))+"\n"
+        await asyncio.sleep(1/rate)
+
+
+@app.get("/v1/demo/events")
+async def stream(count:int=100,rate:int=25,seed:int=74):
+    if not 1<=count<=10000 or not 1<=rate<=500:
+        raise HTTPException(422,"Choose 1-10000 events and 1-500 events per second")
+    return StreamingResponse(events(count,rate,seed),media_type="application/x-ndjson")
 
 
 @app.get("/health")
