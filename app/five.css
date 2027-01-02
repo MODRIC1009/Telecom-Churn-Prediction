@@ -1,0 +1,133 @@
+.five {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.five .card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.five h2,
+.five h3 {
+  margin: 0 0 12px;
+}
+.five p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.five .flex5 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 12px;
+}
+.flex5 label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: 1;
+  min-width: 130px;
+}
+.flex5 input {
+  width: 100%;
+  accent-color: #3469ed;
+}
+.stat5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(142px, 100%), 1fr));
+  gap: 10px;
+  margin-block: 16px;
+}
+.stat5 > div {
+  border-radius: 14px;
+  padding: 14px;
+  background: linear-gradient(115deg, #157bff11, #27c5b514);
+  border: 1px solid var(--border);
+}
+.stat5 b {
+  display: block;
+  font-size: clamp(18px, 2vw, 26px);
+  margin-top: 8px;
+  letter-spacing: -0.035em;
+}
+.five small {
+  display: block;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.five .sheet5 {
+  overflow: auto;
+}
+.five table {
+  width: 100%;
+  white-space: nowrap;
+}
+.five th,
+.five td {
+  padding: 10px;
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+}
+.five .map5 {
+  background: radial-gradient(ellipse at 55% 30%, #143653, #07192c);
+  display: block;
+  width: 100%;
+  border-radius: 15px;
+  touch-action: pan-y;
+}
+.five .pill5 {
+  border-radius: 30px;
+  background: #05948619;
+  color: inherit;
+  padding: 7px 12px;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-block;
+}
+.five .bar5 {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(55px, 1fr) 3fr minmax(72px, 1fr);
+  gap: 12px;
+  margin-block: 14px;
+}
+.bar5 > i {
+  background: #7491ac30;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.bar5 i i {
+  display: block;
+  background: linear-gradient(100deg, #3567f6, #20b9b2);
+  height: 12px;
+  border-radius: 6px;
+}
+.five .chart5 {
+  width: 100%;
+  max-height: 290px;
+  background: #457de308;
+  border-radius: 12px;
+}
+.five .ask5 {
+  flex: 1 1 300px;
+}
+.five .panel5 {
+  border-inline-start: 3px solid #28aaa8;
+  padding-inline-start: 15px;
+  margin: 16px 0;
+}
+.five .map5 polygon:hover {
+  stroke: white;
+  stroke-width: 2px;
+}
+.five .controls5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+.five .controls5 select {
+  width: 100%;
+}

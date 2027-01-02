@@ -3,6 +3,8 @@ const fs = require("node:fs"),
 const files = [
   "/",
   "/site.webmanifest",
+  "/assistant.js",
+  "/champion.json",
   "/icon192.png",
   "/icon512.png",
   "/favicon.ico",
@@ -15,6 +17,8 @@ const id = crypto
   .createHash("sha256")
   .update(JSON.stringify(files))
   .update(fs.readFileSync("out/index.html"))
+  .update(fs.readFileSync("out/assistant.js"))
+  .update(fs.readFileSync("out/engine/transformers.min.js"))
   .digest("hex")
   .slice(0, 16);
 fs.writeFileSync(
@@ -23,6 +27,9 @@ fs.writeFileSync(
 self.addEventListener("install",e=>e.waitUntil(caches.open(id).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("gs-")&&k!==id).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener("fetch",e=>{
+ if(new URL(e.request.url).origin===location.origin && new URL(e.request.url).pathname.startsWith("/engine/")){
+ e.respondWith((async()=>{const c=await caches.open(id);const hit=await c.match(e.request);if(hit)return hit;const res=await fetch(e.request);if(res.ok)await c.put(e.request,res.clone()).catch(()=>{});return res})());return
+ }
  const u=new URL(e.request.url)
  if(e.request.method!=="GET"||u.origin!==location.origin||!files.includes(u.pathname))return
  e.respondWith((async()=>{const c=await caches.open(id);

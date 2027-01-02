@@ -1,0 +1,66 @@
+[
+  {
+    "source": "IBM",
+    "target": "IBM",
+    "adapted": false,
+    "n": 2113,
+    "auc": 0.7406250574269071,
+    "brier": 0.1691284484279662
+  },
+  {
+    "source": "IBM",
+    "target": "IBM",
+    "adapted": true,
+    "n": 2113,
+    "auc": 0.7406250574269071,
+    "brier": 0.1691284484279662
+  },
+  {
+    "source": "IBM",
+    "target": "UCI",
+    "adapted": false,
+    "n": 945,
+    "auc": 0.5070873885177524,
+    "brier": 0.1408126504152963
+  },
+  {
+    "source": "IBM",
+    "target": "UCI",
+    "adapted": true,
+    "n": 945,
+    "auc": 0.5070873885177524,
+    "brier": 0.1385497063086523
+  },
+  {
+    "source": "UCI",
+    "target": "IBM",
+    "adapted": false,
+    "n": 2113,
+    "auc": 0.7406250574269071,
+    "brier": 0.19453103264307287
+  },
+  {
+    "source": "UCI",
+    "target": "IBM",
+    "adapted": true,
+    "n": 2113,
+    "auc": 0.7406250574269071,
+    "brier": 0.17517198663200198
+  },
+  {
+    "source": "UCI",
+    "target": "UCI",
+    "adapted": false,
+    "n": 945,
+    "auc": 0.5070873885177524,
+    "brier": 0.13215926198797087
+  },
+  {
+    "source": "UCI",
+    "target": "UCI",
+    "adapted": true,
+    "n": 945,
+    "auc": 0.5070873885177524,
+    "brier": 0.13215926198797087
+  }
+]

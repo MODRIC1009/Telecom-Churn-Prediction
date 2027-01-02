@@ -9,6 +9,11 @@ import {
   ChartNetwork,
   PanelsTopLeft,
   FolderSearch,
+  Hexagon,
+  Split,
+  Bot,
+  Workflow,
+  UsersRound,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
@@ -57,6 +62,7 @@ import { Directory, Forecast, Sources } from "./markets";
 import { Predict, Batch, Retention, Research } from "./lab";
 const Atlas = dynamic(() => import("./atlas"), { ssr: false });
 const Desk = dynamic(() => import("./desk"));
+const Five = dynamic(() => import("./five"), { ssr: false });
 const pages = [
   "overview",
   "operators",
@@ -79,6 +85,11 @@ const pages = [
   "segments",
   "desk",
   "profile",
+  "cells",
+  "causal",
+  "cohorts",
+  "copilot",
+  "pipeline",
 ];
 const icons = [
   LayoutDashboard,
@@ -102,6 +113,11 @@ const icons = [
   ChartNetwork,
   PanelsTopLeft,
   FolderSearch,
+  Hexagon,
+  Split,
+  UsersRound,
+  Bot,
+  Workflow,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -155,6 +171,11 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("Segmentation", "التجميع"),
     t("Briefing studio", "استوديو التقارير"),
     t("Dataset studio", "تحليل البيانات"),
+    t("Cell atlas", "أطلس الخلايا"),
+    t("Causal lab", "مختبر الأثر"),
+    t("Subscriber simulator", "محاكي المشتركين"),
+    t("AI copilot", "المساعد الذكي"),
+    t("Model operations", "تشغيل النماذج"),
   ];
   useEffect(() => {
     const read = () => {
@@ -183,8 +204,8 @@ function Shell({ toggle }: { toggle: () => void }) {
         </a>
         <nav>
           {[
-            0, 14, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 9, 16, 10, 11, 12, 15, 19,
-            17, 13,
+            0, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20, 18, 23, 9, 16, 10, 11, 12,
+            15, 22, 24, 19, 25, 17, 13,
           ].map((i) => {
             const label = labels[i];
             const Icon = icons[i];
@@ -217,7 +238,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 4.0</small>
+            <small>GulfSignal / 5.0</small>
           </div>
         </div>
       </aside>
@@ -254,7 +275,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <div className="title">
             <div>
               <small className="eyebrow">
-                {page < 7 || page === 14
+                {page < 7 || page === 14 || page === 21
                   ? t("GCC telecom intelligence", "اتصالات الخليج")
                   : page !== 13 && page !== 17
                     ? t("Research workspace", "مساحة الأبحاث")
@@ -302,8 +323,11 @@ function Shell({ toggle }: { toggle: () => void }) {
               <Sources key="s" />,
               <Atlas key="atlas" {...props} />,
               ...pages
-                .slice(15)
+                .slice(15, 21)
                 .map((id) => <Desk key={id + route} id={id} {...props} />),
+              ...pages
+                .slice(21)
+                .map((id) => <Five key={id} id={id} {...props} />),
             ][page]
           }
           <footer>

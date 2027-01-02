@@ -3,6 +3,7 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-500.css";
 import "./globals.css";
 import "./studio.css";
 import "./upgrades.css";
+import "./five.css";
 import { Analytics } from "@vercel/analytics/next";
 export const metadata = {
   openGraph: {

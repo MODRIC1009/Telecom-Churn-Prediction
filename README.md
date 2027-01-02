@@ -6,6 +6,14 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 5.0
+
+[Historical cell atlas](https://gulfsignal.vercel.app/#cells) · [Causal lab](https://gulfsignal.vercel.app/#causal) · [Subscriber simulator](https://gulfsignal.vercel.app/#cohorts) · [AI copilot](https://gulfsignal.vercel.app/#copilot) · [Model operations](https://gulfsignal.vercel.app/#pipeline)
+
+Explore 673,069 historical OpenCellID records across six markets. Compare five uplift estimators on a randomized Belgian telecom experiment, test synthetic GCC scenarios and inspect the simulator's independently updated scoring model. The optional local assistant downloads about 550 MB on request. The [methods and reproduction guide](docs/V5.md) covers the evidence, licensing and limitations.
+
+Cell aggregates use [OpenCellID](https://opencellid.org/) via ClickHouse, rounded and grouped under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Belgian experiment by [Verhelst et al.](https://arxiv.org/abs/2312.07206) is a noncommercial study. Only statistical results are included. Neither study measures current GCC subscriber churn.
+
 ## GulfSignal 4.0
 
 [Release guide](docs/ROADMAP.md) · [Forecast ranges](https://gulfsignal.vercel.app/#forecast) · [Uplift experiment](https://gulfsignal.vercel.app/#twin) · [Model reliability](https://gulfsignal.vercel.app/#frontier)

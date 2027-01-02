@@ -1,0 +1,78 @@
+name: Simulator champion
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 4 * * 1'
+permissions:
+  contents: read
+concurrency: simulator-champion
+jobs:
+  train:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: pip install -r requirements.txt
+      - run: python -m backend.pipeline --refresh
+      - id: diff
+        run: |
+          if ! git diff --quiet public/champion.json; then echo 'changed=yes' >> "$GITHUB_OUTPUT"; fi
+      - run: python -m pytest tests -q && python -m backend.registry --verify
+      - uses: actions/setup-node@v6
+        if: steps.diff.outputs.changed == 'yes'
+        with:
+          node-version: '24'
+      - if: steps.diff.outputs.changed == 'yes'
+        run: npm ci && npm run build && npx playwright install --with-deps chromium && npm test
+      - if: steps.diff.outputs.changed == 'yes'
+        uses: actions/upload-artifact@v4
+        with:
+          name: approved
+          path: public/champion.json
+          retention-days: 7
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: experiment
+          path: .tmp/candidate.json
+          if-no-files-found: ignore
+          retention-days: 30
+  publish:
+    needs: train
+    if: needs.train.outputs.changed == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved
+      - name: Promote simulator and verify production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          target="$repo/contents/public/champion.json"
+          [ "$(gh api "$repo/commits/main" --jq .sha)" = "$GITHUB_SHA" ]
+          gh api "$target?ref=$GITHUB_SHA" > old.json
+          jq -e '(.weights|length)>10 and .test.auc>=0.8 and .test.brier<=0.16 and .test.group<=0.07 and .drift<=0.25' champion.json
+          gh api --method PUT "$target" -f branch=main -f sha="$(jq -r .sha old.json)" -f content="$(base64 -w0 champion.json)" -f message="Promote validated simulator champion" > release.json
+          commit=$(jq -r .commit.sha release.json)
+          site=https://gulfsignal.vercel.app
+          for i in {1..18}; do
+            sleep 20
+            if curl -fsS --max-time 8 "$site/champion.json?rev=$commit-$i" -o live.json && cmp -s live.json champion.json && curl -fsS --max-time 8 "$site/" -o home && grep -q GulfSignal home; then exit 0; fi
+          done
+          [ "$(gh api "$repo/commits/main" --jq .sha)" = "$commit" ]
+          gh api --method PUT "$target" -f branch=main -f sha="$(jq -r .content.sha release.json)" -f content="$(jq -r .content old.json | tr -d '\n')" -f message="Roll back simulator after failed production probe" --silent
+          exit 1

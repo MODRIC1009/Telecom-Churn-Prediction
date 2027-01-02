@@ -7,6 +7,8 @@ const types = {
   ".png": "image/png",
   ".ico": "image/x-icon",
   ".css": "text/css",
+  ".mjs": "application/javascript",
+  ".wasm": "application/wasm",
   ".js": "application/javascript",
   ".html": "text/html",
   ".woff2": "font/woff2",
