@@ -314,6 +314,9 @@ export default function Globe({
       </div>
       <div className="console7">
         <Country code={code} onChange={pick} />
+        <a href={"#universe?market=" + code}>
+          {t("Network universe", "عالم الشبكات")} ↗
+        </a>
         <button
           aria-label="Fullscreen"
           onClick={() =>

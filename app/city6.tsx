@@ -273,6 +273,9 @@ export default function City({
       <section className="card">
         <div className="flex5">
           <Country code={code} onChange={pick} />
+          <a href={"#universe?market=" + code}>
+            {t("Network universe", "عالم الشبكات")} ↗
+          </a>
           <strong>
             {cities[code]} · {year}
           </strong>

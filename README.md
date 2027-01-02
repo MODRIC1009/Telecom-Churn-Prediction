@@ -6,6 +6,12 @@
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
 
+## GulfSignal 8.5 · Network universe
+
+[Explore a Dubai outage](https://gulfsignal.vercel.app/#universe?market=ARE&month=14) · [Replay Muscat weather](https://gulfsignal.vercel.app/#universe?market=OMN&weather=3) · [Model and methods](docs/V85.md)
+
+Compare 2D and 3D city scenarios across all six GCC markets. Change site budgets, frequency, weather, sector orientation and capacity. Replay a simulated outage, examine the same month with all sites online and save up to four scenarios. Historical population grids and weather snapshots support a fictional network experiment. The display does not establish real carrier coverage.
+
 ## GulfSignal 8.0 · Oracle
 
 [Ask Oracle](https://gulfsignal.vercel.app/#oracle) · [Final roadmap through 10.0](docs/FINAL-ROADMAP.md)

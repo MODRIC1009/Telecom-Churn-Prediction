@@ -136,11 +136,24 @@ function Save({ name, value }: { name: string; value: unknown }) {
     </button>
   );
 }
+function universeParam(k: string, fallback: number, min: number, max: number) {
+  const p = new URLSearchParams(location.hash.split("?")[1]);
+  const x = Number(p.get(k));
+  return p.has(k) && Number.isInteger(x) && x >= min && x <= max ? x : fallback;
+}
 const defaults = [20, 7, 4, 3, 12, 42, 1];
 function Economy({ code, pick }: Props) {
   const t = useT(),
-    [v, change] = useState(defaults),
-    [month, date] = useState(60),
+    [v, change] = useState(() =>
+      defaults.map((x, i) =>
+        i === 0
+          ? universeParam("discount", x, 0, 40)
+          : i === 5
+            ? universeParam("seed", x, 1, 99)
+            : x,
+      ),
+    ),
+    [month, date] = useState(() => universeParam("month", 60, 0, 60)),
     [key, metric] = useState<"share" | "profit" | "quality" | "price">("share"),
     [playing, play] = useState(false),
     [past, back] = useState<number[][]>([]),
@@ -188,6 +201,20 @@ function Economy({ code, pick }: Props) {
         <h2>{t("Run a five-year price war", "محاكاة المنافسة لخمس سنوات")}</h2>
         <div className="flex5">
           <Country code={code} onChange={pick} />
+          <a
+            href={
+              "#universe?market=" +
+              code +
+              "&seed=" +
+              v[5] +
+              "&discount=" +
+              v[0] +
+              "&month=" +
+              month
+            }
+          >
+            {t("Simulate network demand", "محاكاة طلب الشبكة")} ↗
+          </a>
           <button
             aria-pressed={!!v[6]}
             onClick={() => set([...v.slice(0, 6), 1 - v[6]])}
@@ -551,7 +578,7 @@ function Stream() {
 }
 function Placement({ code, pick }: Props) {
   const t = useT(),
-    [step, budget] = useState(1),
+    [step, budget] = useState(() => universeParam("budget", 1, 0, 4)),
     [solver, choose] = useState("MILP"),
     [carbon, factor] = useState(400),
     [power, watts] = useState(3);
@@ -581,6 +608,9 @@ function Placement({ code, pick }: Props) {
       <h2>{t("Maximum coverage challenge", "تحدي التغطية القصوى")}</h2>
       <div className="flex5">
         <Country code={code} onChange={pick} />
+        <a href={"#universe?market=" + code + "&budget=" + step}>
+          {t("Test MILP sites", "اختبار المواقع")} ↗
+        </a>
         <select
           aria-label="Site budget"
           value={step}

@@ -33,6 +33,8 @@ Extend the existing browser language model, semantic search and guided SQL with 
 
 ## 8.5 · Universe
 
+[Implementation record and limitations](V85.md). Public elevation and population grids drive the procedural city view. No surveyed building footprints are included.
+
 Bring the globe, city twin, siting and operator economy together around one shared seed, market and timeline.
 
 - Build procedural city blocks on the population grid. Use openly licensed terrain and building extracts where available. Provide a labelled schematic alternative and static 2D fallback.

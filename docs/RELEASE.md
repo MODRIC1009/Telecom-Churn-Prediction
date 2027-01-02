@@ -1,4 +1,6 @@
-# GulfSignal 8.0 release
+# GulfSignal 8.5 release
+
+Run `npx playwright test universe.spec.ts` after the static build. See [simulation assumptions and weather refresh](V85.md).
 
 See the [preservation inventory and release criteria](FINAL-ROADMAP.md). Run the Oracle checks with `npx playwright test eight.spec.ts`.
 

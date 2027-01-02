@@ -1,0 +1,32 @@
+{
+  "ARE": {
+    "heat": 27.22,
+    "rain": 53.39,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CPRECTOTCORR&community=AG&longitude=55.27&latitude=25.2&start=20240416&end=20240416&format=JSON"
+  },
+  "SAU": {
+    "heat": 26.27,
+    "rain": 0.66,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CPRECTOTCORR&community=AG&longitude=46.71&latitude=24.71&start=20240416&end=20240416&format=JSON"
+  },
+  "OMN": {
+    "heat": 29.77,
+    "rain": 26.46,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CPRECTOTCORR&community=AG&longitude=58.43&latitude=23.58&start=20240416&end=20240416&format=JSON"
+  },
+  "QAT": {
+    "heat": 27.53,
+    "rain": 21.69,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CPRECTOTCORR&community=AG&longitude=51.53&latitude=25.28&start=20240416&end=20240416&format=JSON"
+  },
+  "BHR": {
+    "heat": 25.17,
+    "rain": 35.46,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CPRECTOTCORR&community=AG&longitude=50.58&latitude=26.22&start=20240416&end=20240416&format=JSON"
+  },
+  "KWT": {
+    "heat": 26.99,
+    "rain": 1.11,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CPRECTOTCORR&community=AG&longitude=47.98&latitude=29.37&start=20240416&end=20240416&format=JSON"
+  }
+}
