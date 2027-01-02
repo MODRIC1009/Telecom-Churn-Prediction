@@ -1,4 +1,6 @@
-# GulfSignal 8.5 release
+# GulfSignal 9.0 release
+
+Run `python -m backend.scientist9 --verify` and review [the study protocol](V9.md). Run `npx playwright test scientist.spec.ts` against the build.
 
 Run `npx playwright test universe.spec.ts` after the static build. See [simulation assumptions and weather refresh](V85.md).
 

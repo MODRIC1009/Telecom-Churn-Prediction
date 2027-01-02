@@ -44,6 +44,8 @@ Bring the globe, city twin, siting and operator economy together around one shar
 
 ## 9.0 · Scientist
 
+[Implementation record and study limits](V9.md). The CPU reference uses a locally trained synthetic-task prior. No gated weights are required.
+
 Unify existing benchmarks, privacy, uplift and online learning experiments behind one reproducible local runner.
 
 - Register data lineage, split IDs, code revision, random seeds, preprocessing, latency, memory, model size and metrics. Compare baselines with bounded automated feature search, Bayesian optimisation and feature ablation using training folds only.

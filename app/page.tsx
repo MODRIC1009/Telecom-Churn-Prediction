@@ -2,6 +2,7 @@
 import { Hero, Controls } from "./controls";
 import dynamic from "next/dynamic";
 import {
+  Atom,
   Building2,
   ScanLine,
   Orbit,
@@ -73,6 +74,7 @@ const Atlas = dynamic(() => import("./atlas"), { ssr: false });
 const Desk = dynamic(() => import("./desk"));
 const Five = dynamic(() => import("./five"), { ssr: false });
 const Six = dynamic(() => import("./six"), { ssr: false });
+const Scientist = dynamic(() => import("./scientist9"), { ssr: false });
 const Universe = dynamic(() => import("./universe85"), { ssr: false });
 const Oracle = dynamic(() => import("./oracle8"), { ssr: false });
 const Seven = dynamic(() => import("./seven"), { ssr: false });
@@ -121,6 +123,7 @@ const pages = [
   "workspace",
   "oracle",
   "universe",
+  "scientist",
 ];
 const icons = [
   LayoutDashboard,
@@ -167,6 +170,7 @@ const icons = [
   PanelsTopLeft,
   ScanLine,
   Building2,
+  Atom,
 ];
 export default function Page() {
   const [ar, toggle] = useState(false);
@@ -243,6 +247,7 @@ function Shell({ toggle }: { toggle: () => void }) {
     t("My workspace", "مساحة العمل"),
     t("Oracle analyst", "محلل أوراكل"),
     t("Network universe", "عالم الشبكات"),
+    t("Research scientist", "مختبر الباحث"),
   ];
   useEffect(() => {
     const read = () => {
@@ -271,9 +276,9 @@ function Shell({ toggle }: { toggle: () => void }) {
         </a>
         <nav>
           {[
-            0, 43, 42, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8, 20,
-            18, 23, 9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24, 19, 25,
-            17, 13, 27, 28, 29, 30, 31, 32,
+            0, 44, 43, 42, 33, 34, 41, 38, 26, 14, 21, 1, 2, 3, 4, 5, 6, 7, 8,
+            20, 18, 23, 9, 16, 10, 11, 12, 40, 35, 36, 37, 39, 15, 22, 24, 19,
+            25, 17, 13, 27, 28, 29, 30, 31, 32,
           ].map((i) => {
             const label = labels[i];
             const Icon = icons[i];
@@ -308,7 +313,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 8.5</small>
+            <small>GulfSignal / 9.0</small>
           </div>
         </div>
       </aside>
@@ -406,6 +411,7 @@ function Shell({ toggle }: { toggle: () => void }) {
                 .map((id) => <Seven key={id} id={id} {...props} />),
               <Oracle key="oracle" code={code} />,
               <Universe key="universe" {...props} />,
+              <Scientist key="scientist" />,
             ][page]
           }
           <footer>

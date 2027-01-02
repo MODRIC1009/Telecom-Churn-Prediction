@@ -1,10 +1,16 @@
-﻿# GulfSignal · GCC telecom intelligence
+# GulfSignal · GCC telecom intelligence
 
 [Open GulfSignal](https://gulfsignal.vercel.app/) · [Coverage](https://gulfsignal.vercel.app/#coverage) · [Compare plans](https://gulfsignal.vercel.app/#plans) · [Retention lab](https://gulfsignal.vercel.app/#retention) · [Measured results](docs/RESULTS.md)
 
 ![GulfSignal market overview](docs/dashboard.png)
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
+
+## GulfSignal 9.0 · Scientist
+
+[Explore the study](https://gulfsignal.vercel.app/#scientist) · [Methods and replay instructions](docs/V9.md) · [Aggregate record](lib/scientist9.json)
+
+Compare five models on the same sample, inspect the feature search, test decision costs and audit calibration. Explore federated dropout, forgetting, synthetic data, cross-dataset transfer, rolling coverage and randomized retention evidence. Export a research brief in English or Arabic or download the JSON study. Training runs locally with Python. The public dashboard uses recorded results.
 
 ## GulfSignal 8.5 · Network universe
 
