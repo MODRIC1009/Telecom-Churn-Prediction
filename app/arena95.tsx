@@ -1,3 +1,4 @@
+import { active10, record10 } from "../lib/case10";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { Code, markets } from "../lib/catalog";
 import { Country, download, num, pct, useT } from "./common";
@@ -27,12 +28,17 @@ export default function Arena({
   pick: (c: Code) => void;
 }) {
   const t = useT();
-  const [seed, seedSet] = useState(42),
-    [entry, enter] = useState(false),
-    [move, plan] = useState<Move>(setup95),
-    [turns, log] = useState<Turn[]>([]),
-    [note, write] = useState(""),
+  const restored = active10()?.arena;
+  const [seed, seedSet] = useState(restored?.seed ?? 42),
+    [entry, enter] = useState(restored?.entry ?? false),
+    [move, plan] = useState<Move>(restored?.move ?? setup95),
+    [turns, log] = useState<Turn[]>(restored?.turns ?? []),
+    [note, write] = useState(restored?.note ?? ""),
     [slide, show] = useState(0);
+  useEffect(
+    () => record10("arena", { seed, entry, move, turns, note }, code),
+    [seed, entry, move, turns, note, code],
+  );
   const dialog = useRef<HTMLDialogElement>(null);
   const game = useMemo(
     () => ({ market: code, seed, entry }),
@@ -598,7 +604,7 @@ export default function Arena({
             {ledger}
             <small>
               {t(
-                "* Preview. Export before leaving. The game resets on navigation.",
+                "* Preview. Export before leaving. Guided journeys keep decisions in this tab.",
                 "* معاينة. صدّر قبل المغادرة. تعاد اللعبة عند الانتقال.",
               )}
             </small>

@@ -1,3 +1,4 @@
+import { light10 } from "../lib/quality10";
 import { useEffect, useRef, useState } from "react";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -83,10 +84,8 @@ export default function Globe({
 }) {
   const t = useT(),
     host = useRef<HTMLDivElement>(null),
-    [low, quality] = useState(false),
-    [paused, pause] = useState(
-      matchMedia("(prefers-reduced-motion: reduce)").matches,
-    ),
+    [low, quality] = useState(light10),
+    [paused, pause] = useState(light10()),
     [hour, set] = useState(8),
     [zoom, focus] = useState(false),
     [failed, fail] = useState(false),

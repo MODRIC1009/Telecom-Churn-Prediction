@@ -1,3 +1,4 @@
+import { active10, record10 } from "../lib/case10";
 import { useEffect, useRef, useState } from "react";
 import { Code, codes } from "../lib/catalog";
 import { useT, Country, download } from "./common";
@@ -5,6 +6,8 @@ import { choices, initial95, Layout95, readLayout95 } from "../lib/studio95";
 import { GripVertical, Link2, Undo2, Redo2 } from "lucide-react";
 
 function firstLayout() {
+  const saved = active10();
+  if (saved) return saved.workspace;
   const p = new URLSearchParams(location.hash.split("?")[1]),
     market = p.get("market") as Code;
   return {
@@ -23,6 +26,7 @@ export default function Workspace() {
     [future, next] = useState<Layout95[]>([]),
     [notice, notify] = useState(""),
     [wide, present] = useState(false);
+  useEffect(() => record10("workspace", dock), [dock]);
   const exit = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     try {
@@ -304,7 +308,12 @@ export default function Workspace() {
         {(["left", "right"] as const).map((side) => {
           const market =
             side === "left" || dock.linked ? dock.code : dock.other;
-          const url = "/#" + dock[side] + "?market=" + market;
+          const url =
+            "/#" +
+            dock[side] +
+            "?market=" +
+            market +
+            (active10() ? "&case=10" : "");
           return (
             <div key={side} hidden={!!focus && focus !== side}>
               <div

@@ -1,3 +1,5 @@
+import { active10, record10 } from "../lib/case10";
+import { light10 } from "../lib/quality10";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Code, codes } from "../lib/catalog";
@@ -52,17 +54,19 @@ export default function Universe({
   pick: (c: Code) => void;
 }) {
   const t = useT(),
-    [s, set] = useState(route),
+    [s, set] = useState(() => active10()?.universe ?? route()),
     [playing, play] = useState(false),
     [layer, view] = useState(0),
     [flat, mode] = useState(
       () =>
+        light10() ||
         matchMedia("(max-width:700px), (prefers-reduced-motion:reduce)")
           .matches,
     ),
     [failed, fail] = useState(false),
     [pins, store] = useState(saved),
     [privateMode, temporary] = useState(false);
+  useEffect(() => record10("universe", s, code), [s, code]);
   const svg = useRef<SVGSVGElement>(null);
   const history = s.month < 0;
   const track = useMemo(
@@ -228,10 +232,19 @@ export default function Universe({
         <Country
           code={code}
           onChange={(c) => {
+            if (active10()?.arena.turns.length) return;
             pick(c);
             play(false);
           }}
         />
+        {!!active10()?.arena.turns.length && (
+          <small>
+            {t(
+              "Market locked while Arena has committed turns.",
+              "السوق مقفل أثناء وجود جولات معتمدة في الساحة.",
+            )}
+          </small>
+        )}
         <button aria-pressed={flat || failed} onClick={() => mode(true)}>
           2D
         </button>

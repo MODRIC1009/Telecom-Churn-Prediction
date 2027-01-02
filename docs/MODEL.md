@@ -1,5 +1,7 @@
 # GulfSignal customer model
 
+See the [10.0 research report](V10.md#research-report-and-data-cards) for paired comparisons and negative results. The reference classifier remains in use.
+
 ## Independent public subscriber study
 
 Source and attribution — [Iranian Churn, UCI Machine Learning Repository (2020)](https://doi.org/10.24432/C5JW3Z) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). GulfSignal derives aggregate metrics from the original records. The publisher describes nine months of features and churn status at the end of month twelve. This is a separate dataset, model and evaluation population. It does not feed the GCC disclosure experiment or interactive sample predictor.

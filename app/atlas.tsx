@@ -1,4 +1,5 @@
 "use client";
+import { light10 } from "../lib/quality10";
 import { useEffect, useRef, useState } from "react";
 import { Geography } from "./charts";
 import { renderer } from "../lib/planet";
@@ -72,7 +73,7 @@ export default function Atlas({
           (a) => a[0] === c && a[1] === year && a[2] === metric - 3,
         )?.[3] as number | undefined);
   useEffect(() => {
-    if (mini) return;
+    if (mini || light10()) return;
     const el = gpu.current!;
     function lost() {
       enable(false);

@@ -10,6 +10,7 @@ import "./oracle8.css";
 import "./universe85.css";
 import "./scientist9.css";
 import "./arena95.css";
+import "./final10.css";
 import { Analytics } from "@vercel/analytics/next";
 export const metadata = {
   openGraph: {

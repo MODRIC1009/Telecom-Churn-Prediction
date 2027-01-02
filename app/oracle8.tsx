@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { active10, record10 } from "../lib/case10";
+import { useState, useEffect } from "react";
 import { codes, Code, markets } from "../lib/catalog";
 import {
   metrics,
@@ -17,7 +18,13 @@ export default function Oracle({ code }: { code: Code }) {
   const [query, type] = useState(""),
     [error, warn] = useState(false);
   const [history, save] = useState<Request8[]>([
-    { year: 2025, base: 2024, scope: codes, metric: 0, sort: "level" },
+    active10()?.oracle ?? {
+      year: 2025,
+      base: 2024,
+      scope: codes,
+      metric: 0,
+      sort: "level",
+    },
   ]);
   const r = history[0],
     { rows, observed, source } = investigate(r),
@@ -27,6 +34,17 @@ export default function Oracle({ code }: { code: Code }) {
     r.scope.length === 1 && r.sort === "change" && r.base === r.year - 1
       ? scan.find((x) => x.c === r.scope[0] && x.metric === r.metric)
       : undefined;
+  useEffect(
+    () =>
+      record10(
+        "oracle",
+        r,
+        r.scope.length === 1 && !active10()?.arena.turns.length
+          ? r.scope[0]
+          : undefined,
+      ),
+    [r],
+  );
   const amount = (v: number | null) => (v === null ? "—" : num(v));
   const range = Math.max(...observed.map((x) => Math.abs(x.score!)), 0.00001);
   const time = (s: Request8) =>

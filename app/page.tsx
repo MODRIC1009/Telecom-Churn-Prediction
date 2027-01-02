@@ -1,4 +1,5 @@
 "use client";
+import { Journeys, CaseRail } from "./journeys10";
 import { Hero, Controls } from "./controls";
 import dynamic from "next/dynamic";
 import {
@@ -180,6 +181,10 @@ export default function Page() {
   const [ar, toggle] = useState(false);
   useEffect(() => {
     try {
+      document.documentElement.classList.toggle(
+        "calm10",
+        localStorage.getItem("gsCalm10") === "1",
+      );
       toggle(localStorage.getItem("lang") === "ar");
     } catch {}
   }, []);
@@ -261,7 +266,11 @@ function Shell({ toggle }: { toggle: () => void }) {
       const market = new URLSearchParams(location.hash.split("?")[1]).get(
         "market",
       ) as Code;
-      if (codes.includes(market)) pick(market);
+      const guided =
+        new URLSearchParams(location.hash.split("?")[1]).get("case") === "10" &&
+        window.gsCase10;
+      if (guided) pick(guided.market);
+      else if (codes.includes(market)) pick(market);
       menu(false);
       window.scrollTo(0, 0);
     };
@@ -318,7 +327,7 @@ function Shell({ toggle }: { toggle: () => void }) {
           <Globe2 size={19} />
           <div>
             GCC · 6 {t("markets", "أسواق")}
-            <small>GulfSignal / 9.5</small>
+            <small>GulfSignal / 10.0</small>
           </div>
         </div>
       </aside>
@@ -361,7 +370,7 @@ function Shell({ toggle }: { toggle: () => void }) {
                     ? t("Research workspace", "مساحة الأبحاث")
                     : t("Evidence library", "مكتبة البيانات")}
               </small>
-              <h1>{labels[page]}</h1>
+              <h1 aria-live="polite">{labels[page]}</h1>
             </div>
             {page === 0 && (
               <button
@@ -385,6 +394,7 @@ function Shell({ toggle }: { toggle: () => void }) {
               </button>
             )}
           </div>
+          <CaseRail route={route} />
           {
             [
               <Overview key="o" {...props} />,
@@ -414,10 +424,10 @@ function Shell({ toggle }: { toggle: () => void }) {
               ...pages
                 .slice(33, 42)
                 .map((id) => <Seven key={id} id={id} {...props} />),
-              <Oracle key="oracle" code={code} />,
+              <Oracle key={"oracle" + route} code={code} />,
               <Universe key="universe" {...props} />,
-              <Scientist key="scientist" />,
-              <Arena key="arena" {...props} />,
+              <Scientist key={"scientist" + route} />,
+              <Arena key={"arena" + route} {...props} />,
             ][page]
           }
           <footer>
@@ -473,6 +483,7 @@ function Overview({ code, pick }: { code: Code; pick: (c: Code) => void }) {
   return (
     <>
       <Hero code={code} pick={pick} />
+      <Journeys code={code} />
       <div className="toolbar">
         <select
           aria-label="Region"

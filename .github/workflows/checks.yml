@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/budget7.cjs
+      - run: node scripts/verify10.cjs
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
       - run: npx playwright test --config playwright.engines.ts

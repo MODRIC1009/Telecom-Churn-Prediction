@@ -1,0 +1,232 @@
+[
+  {
+    "route": "overview",
+    "limitation": "Subscriptions can exceed population",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "operators",
+    "limitation": "Directory coverage is a dated sample",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "compare",
+    "limitation": "Compare equivalent units and years",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "coverage",
+    "limitation": "Reported coverage differs from measured signal",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "plans",
+    "limitation": "Prices can change after review",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "roaming",
+    "limitation": "Pass terms and destinations change",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "forecast",
+    "limitation": "Forecasts depend on short annual series",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "predict",
+    "limitation": "IBM sample risk only",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "batch",
+    "limitation": "Use de-identified inputs",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "retention",
+    "limitation": "Response and cost assumptions drive value",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "value",
+    "limitation": "Lifetime value depends on retention assumptions",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "feedback",
+    "limitation": "Sentiment rules can miss context",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "research",
+    "limitation": "Shared test split is exploratory",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "sources",
+    "limitation": "Availability follows release dates",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "atlas",
+    "limitation": "Geographic boundaries are illustrative",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "frontier",
+    "limitation": "Scores depend on the sample split",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "twin",
+    "limitation": "Simulated intervention effects",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "trust",
+    "limitation": "Audit checks cannot establish deployment readiness",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "segments",
+    "limitation": "Clusters are descriptive",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "desk",
+    "limitation": "Exports are local snapshots",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "profile",
+    "limitation": "File profiling cannot ensure anonymity",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "cells",
+    "limitation": "2021 observations cannot establish current tower locations",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "causal",
+    "limitation": "Belgian results cannot establish Gulf treatment effects",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "cohorts",
+    "limitation": "Synthetic cohorts",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "copilot",
+    "limitation": "Optional model downloads require initial connectivity",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "pipeline",
+    "limitation": "Workflow demonstration only",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "terrain",
+    "limitation": "Procedural buildings and terrain estimates",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "neural",
+    "limitation": "Offline benchmark only",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "policy",
+    "limitation": "Simulated rewards",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "privacy",
+    "limitation": "Virtual clients do not guarantee privacy",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "drift",
+    "limitation": "Drift alone cannot explain causes",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "tests",
+    "limitation": "Statistical results depend on assumptions",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "strategy",
+    "limitation": "Fictional cash flows",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "command",
+    "limitation": "Satellite paths are schematic",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "economy",
+    "limitation": "Synthetic operator behavior",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "graph",
+    "limitation": "Inferred links are fictional",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "stream",
+    "limitation": "Simulated stream",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "placement",
+    "limitation": "Coverage objective ignores real site feasibility",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "world",
+    "limitation": "National data have missing years",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "query",
+    "limitation": "Restricted SQL and bounded exports",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "papers",
+    "limitation": "Earlier results use different target definitions",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "workspace",
+    "limitation": "Layouts contain settings only",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "oracle",
+    "limitation": "Bounded vocabulary and annual snapshots",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "universe",
+    "limitation": "No carrier radio measurements",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "scientist",
+    "limitation": "No automatic model promotion",
+    "test": "tests/final.spec.ts"
+  },
+  {
+    "route": "arena",
+    "limitation": "Fictional competition and unit costs",
+    "test": "tests/final.spec.ts"
+  }
+]

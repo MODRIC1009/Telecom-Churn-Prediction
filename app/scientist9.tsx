@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { active10, record10 } from "../lib/case10";
+import { useState, useEffect } from "react";
 import { Atom, Download } from "lucide-react";
 import study from "../lib/scientist9.json";
 import { download, useT, num, pct } from "./common";
@@ -95,19 +96,36 @@ function Trace9({
 }
 export default function Scientist() {
   const t = useT(),
-    [tab, open] = useState(0),
-    [idx, select] = useState(2),
-    [cut, threshold] = useState(50),
-    [cost, price] = useState(4),
-    [contactCost, setContactCost] = useState(1),
-    [drop, choose] = useState(2),
-    [nominal, level] = useState(0.8),
+    [tab, open] = useState(active10()?.scientist.tab ?? 0),
+    [idx, select] = useState(active10()?.scientist.idx ?? 2),
+    [cut, threshold] = useState(active10()?.scientist.cut ?? 50),
+    [cost, price] = useState(active10()?.scientist.cost ?? 4),
+    [contactCost, setContactCost] = useState(
+      active10()?.scientist.contactCost ?? 1,
+    ),
+    [drop, choose] = useState(active10()?.scientist.drop ?? 2),
+    [nominal, level] = useState(active10()?.scientist.nominal ?? 0.8),
     [run, trial] = useState(
-      study.trials.findIndex(
-        (x) =>
-          x.mode === study.selected.mode && x.power === study.selected.power,
-      ),
+      active10()?.scientist.run ??
+        study.trials.findIndex(
+          (x) =>
+            x.mode === study.selected.mode && x.power === study.selected.power,
+        ),
     );
+  useEffect(
+    () =>
+      record10("scientist", {
+        tab,
+        idx,
+        cut,
+        cost,
+        contactCost,
+        drop,
+        nominal,
+        run,
+      }),
+    [tab, idx, cut, cost, contactCost, drop, nominal, run],
+  );
   const tabs = [
     t("Models", "النماذج"),
     t("Feature search", "بحث السمات"),

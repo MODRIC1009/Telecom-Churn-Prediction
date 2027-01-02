@@ -66,6 +66,8 @@ Unify existing benchmarks, privacy, uplift and online learning experiments behin
 
 ## 10.0 · Final integration
 
+[Final edition guide and evidence](V10.md) · [Frozen inventory](CHECKLIST.md)
+
 - Freeze the capability inventory. Connect Oracle → Universe → Scientist → Arena → Studio using a versioned scenario file. Carry units, source IDs, observation dates, assumptions and uncertainty across every handoff. Support old layouts and links.
 - Curate three guided journeys for market comparison, model evaluation and investment planning. Publish a research report, model and dataset cards, limitations, negative results, reproducibility notebook, dependency licenses and machine-readable artifact manifest.
 - Refine visual hierarchy with translucent panels where contrast permits, motion controls, adaptive 3D, RTL, keyboard navigation, high contrast, screen reader announcements and print views. Prioritize clarity and responsiveness over effects.

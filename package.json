@@ -1,10 +1,10 @@
 {
   "name": "gulfsignal",
-  "version": "9.5.0",
+  "version": "10.0.0",
   "description": "GCC telecom markets and customer retention research",
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack && node scripts/engine.cjs && node scripts/offline.cjs",
+    "build": "next build --webpack && node scripts/engine.cjs && node scripts/offline.cjs && node scripts/release10.cjs",
     "tariffs": "tsc lib/feed.ts --outDir .tmp/quotes --target es2022 --module commonjs --skipLibCheck && node --test tests/tariffs.test.cjs && node scripts/tariffs.cjs",
     "check": "tsc --noEmit",
     "test": "playwright test",

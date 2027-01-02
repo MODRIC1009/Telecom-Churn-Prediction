@@ -1,3 +1,4 @@
+import { light10 } from "../lib/quality10";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Code } from "../lib/catalog";
 import { Country, useT, num, compact, pct, download } from "./common";
@@ -250,10 +251,8 @@ export default function City({
     [outage, cut] = useState(2),
     [sites, build] = useState(2),
     [layer, choose] = useState(0),
-    [flat, map] = useState(false),
-    [animate, motion] = useState(
-      !matchMedia("(prefers-reduced-motion: reduce)").matches,
-    ),
+    [flat, map] = useState(light10),
+    [animate, motion] = useState(!light10()),
     [play, start] = useState(false);
   useEffect(() => {
     if (play) {

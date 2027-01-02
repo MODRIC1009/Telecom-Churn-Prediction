@@ -24,7 +24,7 @@ export function Hero({ code, pick }: { code: Code; pick: (c: Code) => void }) {
       <Atlas code={code} pick={pick} mini />
       <div className="launchText">
         <small>
-          GULFSIGNAL &nbsp; / &nbsp; 07 &nbsp; &nbsp; • &nbsp; &nbsp; GCC
+          GULFSIGNAL &nbsp; / &nbsp; 10 &nbsp; &nbsp; • &nbsp; &nbsp; GCC
         </small>
         <h2>
           {t("Six markets.", "ستة أسواق.")}

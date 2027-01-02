@@ -2,9 +2,15 @@
 
 [Open GulfSignal](https://gulfsignal.vercel.app/) · [Coverage](https://gulfsignal.vercel.app/#coverage) · [Compare plans](https://gulfsignal.vercel.app/#plans) · [Retention lab](https://gulfsignal.vercel.app/#retention) · [Measured results](docs/RESULTS.md)
 
-![GulfSignal market overview](docs/dashboard.png)
+![GulfSignal market overview](docs/dashboard10.png)
 
 Explore GCC telecommunications markets, compare mobile packages and investigate churn and retention on a separate sample dataset. The Next.js dashboard runs entirely in a browser after loading. No credentials, external tiles, remote fonts or paid services are required.
+
+## GulfSignal 10.0 · Final edition
+
+Start on Overview to compare markets, evaluate a model or plan an investment. Save a scenario across Oracle, Universe, Scientist, Arena and Studio. The 46 workspaces remain directly accessible.
+
+[Guide and research report](docs/V10.md) · [Capability checklist](docs/CHECKLIST.md) · [Build manifest](https://gulfsignal.vercel.app/artifacts.json) · [Notebook](public/research.ipynb)
 
 ## GulfSignal 9.5 · Arena and Studio
 

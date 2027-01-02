@@ -1,4 +1,6 @@
-# GulfSignal 9.5 release
+# GulfSignal 10.0 release
+
+After building, run `node scripts/verify10.cjs` and `npx playwright test final.spec.ts`. Check freshness warnings, all [46 routes](CHECKLIST.md), offline startup after installation, accessibility, low-memory rendering and scenario recovery. Compare the deployed manifest version to package.json and repeat the browser suite against production. See [recovery and rollback](V10.md#reproduction-and-recovery).
 
 Run `npx playwright test arena.spec.ts` and check the [Arena and Studio guide](V95.md).
 

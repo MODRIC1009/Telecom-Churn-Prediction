@@ -10,6 +10,7 @@
 !scripts/
 !scripts/offline.cjs
 !scripts/engine.cjs
+!scripts/release10.cjs
 !data/
 !data/tariff-review.json
 !public/

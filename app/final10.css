@@ -1,0 +1,192 @@
+.journeys10,
+.rail10 {
+  margin: 18px 0 22px;
+  min-width: 0;
+}
+.actions10,
+.file10,
+.actions10 button,
+.trips10 span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions10 h2 {
+  margin: 0;
+  margin-inline-end: auto;
+  font-size: 20px;
+}
+.actions10 button,
+.file10 {
+  min-height: 39px;
+  font-size: 13px;
+}
+.file10 {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.file10 input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file10:focus-within,
+.trips10 button:focus-visible {
+  outline: 3px solid #378dff;
+  outline-offset: 2px;
+}
+.trips10 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.trips10 button,
+.rail10 {
+  height: auto;
+  white-space: normal;
+  text-align: start;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fffffff5, #eff6ffe6);
+  border: 1px solid #cedff5;
+  box-shadow: 0 8px 28px #2246780a;
+  backdrop-filter: blur(14px);
+}
+.trips10 button {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  color: #132d52;
+}
+.trips10 button:hover {
+  border-color: #4485e9;
+  box-shadow: 0 6px 20px #1c68cc1c;
+}
+.trips10 span {
+  color: #125ac2;
+  font-size: 12px;
+}
+.trips10 button:nth-child(2) span {
+  color: #007261;
+}
+.trips10 button:nth-child(3) span {
+  color: #7142ae;
+}
+.trips10 span svg:last-child {
+  margin-inline-start: auto;
+}
+.trips10 strong {
+  font-size: 17px;
+}
+.trips10 small,
+.journeys10 p {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.rail10 summary {
+  cursor: pointer;
+  margin-top: 12px;
+  font-weight: bold;
+}
+.rail10 p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.actions10 button:is([aria-current], [aria-pressed="true"]) {
+  background: #1253ca;
+  color: #fff;
+  border-color: transparent;
+}
+.night :is(.rail10, .trips10 button) {
+  background: #122942;
+  color: white;
+  border-color: #465b75;
+}
+.night .trips10 button span {
+  color: #91e2ff;
+}
+.contrast :is(.trips10 button, .rail10) {
+  background: #fff;
+  color: #071a32;
+  border: 2px solid currentColor;
+  backdrop-filter: none;
+}
+.contrast .trips10 button span {
+  color: #123252;
+}
+.calm10 *,
+.calm10 *:before,
+.calm10 *:after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 780px) {
+  .trips10 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trips10 button {
+    padding: 14px;
+    gap: 5px;
+  }
+  .rail10 {
+    padding: 12px;
+  }
+  .actions10 h2 {
+    width: 100%;
+  }
+  .actions10 button {
+    font-size: 12px;
+  }
+}
+@media print {
+  .actions10,
+  .journeys10,
+  .launch,
+  .nav7,
+  .overlay,
+  .dock7 iframe {
+    display: none !important;
+  }
+  .rail10,
+  .card,
+  .hero95,
+  .banner9 {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .rail10,
+  .stat5 > div,
+  tr {
+    break-inside: avoid;
+  }
+  .scroll9,
+  .scroll95,
+  .sheet5 {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  table {
+    font-size: 10pt;
+    white-space: normal !important;
+  }
+  article {
+    padding: 0 !important;
+  }
+  .hero95 *,
+  .banner9 * {
+    color: black !important;
+  }
+}
