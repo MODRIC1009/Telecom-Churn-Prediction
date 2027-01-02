@@ -54,7 +54,7 @@ test("briefing and private tabular exports", async ({ page }) => {
     if (name === "PowerPoint") await dl.saveAs(".tmp/brief-test.pptx");
   }
   await page.goto("./#profile");
-  await page.locator("input[type=file]").setInputFiles({
+  await page.locator("input[type=file][accept*='.csv']").setInputFiles({
     name: "sample.csv",
     mimeType: "text/csv",
     buffer: Buffer.from(

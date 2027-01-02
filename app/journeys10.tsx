@@ -30,9 +30,11 @@ function go(c: Case10, step: number) {
 export function Journeys({ code }: { code: Code }) {
   const t = useT(),
     [notice, text] = useState(""),
+    [ready, setReady] = useState(false),
     [resume, set] = useState<Case10>(),
     [calm, mode] = useState(false);
   useEffect(() => {
+    setReady(true);
     set(window.gsCase10);
     mode(document.documentElement.classList.contains("calm10"));
   }, []);
@@ -83,19 +85,21 @@ export function Journeys({ code }: { code: Code }) {
             {t("Resume", "متابعة")} · {resume.market}
           </button>
         )}
-        <label className="file10">
-          <FolderOpen size={15} />
-          {t("Import scenario", "استيراد سيناريو")}
-          <input
-            aria-label={t("Import scenario", "استيراد سيناريو")}
-            type="file"
-            accept=".json"
-            onChange={(e) => {
-              load(e.target.files?.[0]);
-              e.target.value = "";
-            }}
-          />
-        </label>
+        {ready && (
+          <label className="file10">
+            <FolderOpen size={15} />
+            {t("Import scenario", "استيراد سيناريو")}
+            <input
+              aria-label={t("Import scenario", "استيراد سيناريو")}
+              type="file"
+              accept=".json"
+              onChange={(e) => {
+                load(e.target.files?.[0]);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        )}
         <button
           aria-pressed={calm}
           onClick={() => {

@@ -88,7 +88,7 @@ test("scoring, CSV validation, exports and threshold changes", async ({
     page.getByRole("combobox", { name: "Tech support" }),
   ).toHaveValue("No internet service");
   await page.locator('nav a[href="#batch"]').click();
-  const csv = page.locator("input[type=file]");
+  const csv = page.locator("input[type=file][accept*='.csv']");
   await csv.setInputFiles({
     name: "test.csv",
     mimeType: "text/csv",

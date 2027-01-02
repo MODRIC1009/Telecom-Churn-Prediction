@@ -62,7 +62,7 @@ test("private study runs without requests and exports row numbers only", async (
   await page.waitForLoadState("networkidle");
   const requests: string[] = [];
   page.on("request", (r) => requests.push(r.url()));
-  const input = page.locator("input[type=file]");
+  const input = page.locator("input[type=file][accept*='.csv']");
   await input.setInputFiles({
     name: "demo.csv",
     mimeType: "text/csv",

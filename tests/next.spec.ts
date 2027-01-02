@@ -56,7 +56,7 @@ test("follow up queries, dashboard layout and narrative", async ({ page }) => {
 test("outcome monitoring on a local example", async ({ page }) => {
   await page.goto("./#profile");
   await page
-    .locator("input[type=file]")
+    .locator("input[type=file][accept*='.csv']")
     .setInputFiles({
       name: "outcomes.csv",
       mimeType: "text/csv",
